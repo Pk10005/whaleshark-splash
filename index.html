@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Whale Shark Splash!</title>
+  <title>Oliver's Whale Shark Splash!</title>
   <style>
     * {
       box-sizing: border-box;
@@ -19,7 +19,7 @@
       height: 100%;
       min-height: 540px;
       overflow: hidden;
-      background: #062847;
+      background: #073054;
       font-family: "Fredoka", "Nunito", "Quicksand", "Comic Sans MS", system-ui, -apple-system, sans-serif;
       touch-action: none;
     }
@@ -39,148 +39,144 @@
       cursor: pointer;
     }
 
-    /* Top HUD */
+    /* Top Clean HUD */
     #hud {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      right: 14px;
+      top: 12px;
+      left: 12px;
+      right: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       pointer-events: none;
       z-index: 10;
     }
 
-    .hud-group {
+    .hud-left {
       display: flex;
       align-items: center;
       gap: 10px;
       pointer-events: auto;
+      flex-wrap: wrap;
     }
 
-    .pill-score {
+    .hud-right {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 3px solid rgba(255, 255, 255, 0.55);
-      border-radius: 999px;
-      padding: 6px 16px 6px 10px;
-      color: #fff;
-      font-weight: 800;
-      font-size: 24px;
-      text-shadow: 0 2px 6px rgba(0, 30, 60, 0.55);
-      box-shadow: 0 6px 18px rgba(0, 20, 45, 0.22);
-      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: auto;
     }
 
-    .pill-score.pop {
-      transform: scale(1.16);
-    }
-
-    .star-icon {
-      font-size: 28px;
-      line-height: 1;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
-    }
-
-    /* Rainbow Belly / Party Meter */
-    .meter-wrap {
-      flex: 1;
-      max-width: 280px;
-      min-width: 120px;
-      height: 36px;
-      background: rgba(8, 32, 62, 0.45);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 3px solid rgba(255, 255, 255, 0.65);
-      border-radius: 999px;
-      padding: 4px;
-      position: relative;
-      box-shadow: 0 6px 18px rgba(0, 20, 45, 0.25);
-      pointer-events: none;
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #ff6b9d, #ffd166, #06d6a0, #4cc9f0, #b5179e);
-      background-size: 200% 100%;
-      animation: rainbowSlide 2.2s linear infinite;
-      transition: width 0.18s ease-out;
-      box-shadow: 0 0 12px rgba(255, 220, 120, 0.7);
-    }
-
-    .meter-badge {
-      position: absolute;
-      right: -10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fff8b8, #ffb703);
+    .level-badge {
+      background: linear-gradient(180deg, #fde047, #f59e0b);
+      color: #451a03;
       border: 3px solid #fff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: 0 5px 14px rgba(0, 20, 45, 0.3);
+      white-space: nowrap;
+    }
+
+    /* 10-Snack Clear Target Basket */
+    .basket-pill {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      gap: 8px;
+      background: rgba(6, 36, 68, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 3px solid rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      padding: 6px 14px;
+      box-shadow: 0 6px 18px rgba(0, 20, 45, 0.28);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
     }
 
-    .meter-wrap.party-active {
-      animation: pulseGlow 0.55s ease-in-out infinite alternate;
+    .basket-pill.pop {
+      transform: scale(1.1);
+      border-color: #fde047;
     }
 
-    @keyframes rainbowSlide {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
+    .basket-pill.oops {
+      transform: scale(0.92);
+      border-color: #fb7185;
     }
 
-    @keyframes pulseGlow {
-      from { transform: scale(1); box-shadow: 0 0 14px rgba(255, 230, 100, 0.75); }
-      to { transform: scale(1.06); box-shadow: 0 0 28px rgba(255, 110, 220, 0.95); }
+    .basket-label {
+      font-size: 22px;
+      line-height: 1;
     }
 
-    /* Big Toddler-Friendly Action Buttons */
-    .icon-btn {
-      width: 56px;
-      height: 56px;
+    .pips {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pip {
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      border: 3px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+    }
+
+    .pip.filled {
+      background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b);
+      border-color: #fff;
+      transform: scale(1.18);
+      box-shadow: 0 0 10px rgba(253, 224, 71, 0.85);
+    }
+
+    .basket-count {
+      color: #fff;
+      font-weight: 900;
+      font-size: 18px;
+      min-width: 44px;
+      text-align: right;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .icon-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.85);
       background: rgba(255, 255, 255, 0.24);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       color: #fff;
-      font-size: 28px;
+      font-size: 26px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 20, 45, 0.28);
-      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
+      box-shadow: 0 6px 16px rgba(0, 20, 45, 0.3);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+      padding: 0;
     }
 
-    .icon-btn:hover {
-      transform: scale(1.08);
-      background: rgba(255, 255, 255, 0.34);
+    .icon-btn:hover { transform: scale(1.08); }
+    .icon-btn:active { transform: scale(0.9); }
+
+    .icon-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
     }
 
-    .icon-btn:active {
-      transform: scale(0.9);
-    }
-
-    /* Bottom Action Controls */
+    /* Bottom Action Button */
     #bottom-controls {
       position: absolute;
-      bottom: 18px;
-      left: 18px;
-      right: 18px;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -190,140 +186,30 @@
 
     .big-toy-btn {
       pointer-events: auto;
-      height: 74px;
-      min-width: 74px;
-      padding: 0 20px;
+      height: 68px;
+      padding: 0 22px;
       border-radius: 999px;
-      border: 4px solid rgba(255, 255, 255, 0.85);
-      font-size: 30px;
+      border: 4px solid rgba(255, 255, 255, 0.9);
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      font-size: 26px;
       font-weight: 900;
       color: #fff;
       display: flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
       cursor: pointer;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-      box-shadow: 0 10px 24px rgba(0, 18, 42, 0.35), inset 0 4px 0 rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 22px rgba(0, 18, 42, 0.35), inset 0 4px 0 rgba(255, 255, 255, 0.35);
       transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .big-toy-btn:active, .big-toy-btn.pressed {
-      transform: scale(0.91);
+      transform: scale(0.92);
     }
 
-    #gulp-btn {
-      background: linear-gradient(180deg, #38bdf8, #0284c7);
-    }
+    .btn-label { font-size: 17px; }
 
-    #flip-btn {
-      background: linear-gradient(180deg, #fb7185, #e11d48);
-    }
-
-    .btn-label {
-      font-size: 18px;
-      letter-spacing: 0.4px;
-    }
-
-    @media (max-width: 560px) {
-      .btn-label { display: none; }
-      .big-toy-btn { padding: 0; width: 72px; }
-      .pill-score { font-size: 20px; padding: 5px 12px 5px 8px; }
-      .icon-btn { width: 48px; height: 48px; font-size: 24px; }
-    }
-
-    /* Title Overlay */
-    #title-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      background: radial-gradient(circle at 50% 45%, rgba(12, 74, 130, 0.25), rgba(4, 24, 48, 0.62));
-      z-index: 20;
-      transition: opacity 0.45s ease, transform 0.45s ease;
-      padding: 20px;
-      text-align: center;
-    }
-
-    #title-overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(1.06);
-    }
-
-    .game-title {
-      font-size: clamp(38px, 7vw, 72px);
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.05;
-      letter-spacing: 1px;
-      text-shadow:
-        0 4px 0 #0369a1,
-        0 8px 0 #0c4a6e,
-        0 14px 28px rgba(0, 15, 35, 0.55);
-      animation: titleBob 2.6s ease-in-out infinite;
-    }
-
-    .title-sub {
-      font-size: clamp(16px, 2.5vw, 22px);
-      font-weight: 700;
-      color: #e0f2fe;
-      text-shadow: 0 2px 8px rgba(0, 20, 45, 0.65);
-      max-width: 480px;
-    }
-
-    .play-btn {
-      margin-top: 8px;
-      padding: 18px 46px;
-      border-radius: 999px;
-      border: 5px solid #fff;
-      background: linear-gradient(180deg, #fde047, #f59e0b);
-      color: #451a03;
-      font-size: clamp(28px, 4.5vw, 40px);
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow:
-        0 10px 0 #b45309,
-        0 18px 34px rgba(0, 15, 35, 0.45);
-      animation: playPulse 1.6s ease-in-out infinite;
-      transition: transform 0.12s;
-    }
-
-    .play-btn:hover {
-      filter: brightness(1.06);
-    }
-
-    .play-btn:active {
-      transform: translateY(6px);
-      box-shadow: 0 4px 0 #b45309, 0 8px 16px rgba(0, 15, 35, 0.45);
-    }
-
-    .hint-chips {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
-    .hint-chip {
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      border-radius: 999px;
-      padding: 6px 14px;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    /* Celebration Banner */
+    /* Celebration / Feedback Banner */
     #banner {
       position: absolute;
       top: 78px;
@@ -332,17 +218,21 @@
       opacity: 0;
       pointer-events: none;
       z-index: 15;
-      background: linear-gradient(90deg, #ff5e99, #ffb703, #06d6a0, #38bdf8);
+      background: linear-gradient(90deg, #22c55e, #06b6d4, #f59e0b);
       border: 4px solid #fff;
       border-radius: 999px;
-      padding: 10px 28px;
+      padding: 10px 26px;
       color: #fff;
-      font-size: clamp(22px, 4vw, 34px);
+      font-size: clamp(20px, 4vw, 32px);
       font-weight: 900;
       white-space: nowrap;
       text-shadow: 0 3px 6px rgba(0, 0, 0, 0.32);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+
+    #banner.danger {
+      background: linear-gradient(90deg, #ef4444, #a855f7);
     }
 
     #banner.show {
@@ -350,9 +240,167 @@
       transform: translateX(-50%) scale(1);
     }
 
+    /* Title & Clear Visual Guide Overlay */
+    #title-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at 50% 42%, rgba(12, 82, 138, 0.38), rgba(4, 24, 52, 0.78));
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 20;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      padding: 16px;
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    #title-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.05);
+    }
+
+    .game-title {
+      font-size: clamp(30px, 6vw, 56px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.05;
+      text-shadow:
+        0 4px 0 #0369a1,
+        0 7px 0 #0c4a6e,
+        0 12px 24px rgba(0, 15, 35, 0.55);
+      animation: titleBob 2.6s ease-in-out infinite;
+    }
+
+    /* Family Shark Picker */
+    .family-picker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .shark-card {
+      background: rgba(255, 255, 255, 0.16);
+      border: 4px solid rgba(255, 255, 255, 0.45);
+      border-radius: 24px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      min-width: 108px;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.18s, background 0.18s;
+      color: #fff;
+    }
+
+    .shark-card:hover { transform: scale(1.06); }
+
+    .shark-card.selected {
+      background: rgba(253, 224, 71, 0.28);
+      border-color: #fde047;
+      transform: scale(1.09);
+      box-shadow: 0 0 22px rgba(253, 224, 71, 0.6);
+    }
+
+    .shark-avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      object-fit: cover;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .shark-card-name {
+      font-size: 16px;
+      font-weight: 900;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Crystal Clear EAT vs AVOID Guide */
+    .rules-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .rule-box {
+      flex: 1;
+      min-width: 205px;
+      border-radius: 20px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .rule-eat {
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.88), rgba(21, 128, 61, 0.9));
+      border: 3px solid #bbf7d0;
+    }
+
+    .rule-avoid {
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.88), rgba(153, 27, 27, 0.92));
+      border: 3px solid #fecaca;
+    }
+
+    .rule-title { font-size: 18px; letter-spacing: 0.3px; }
+    .rule-icons { font-size: 28px; line-height: 1.15; }
+    .rule-desc { font-size: 13px; opacity: 0.95; font-weight: 700; }
+
+    .play-btn {
+      padding: 14px 46px;
+      border-radius: 999px;
+      border: 5px solid #fff;
+      background: linear-gradient(180deg, #fde047, #f59e0b);
+      color: #451a03;
+      font-size: clamp(26px, 4.5vw, 36px);
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 9px 0 #b45309, 0 16px 30px rgba(0, 15, 35, 0.45);
+      animation: playPulse 1.5s ease-in-out infinite;
+      transition: transform 0.12s;
+    }
+
+    .play-btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 4px 0 #b45309, 0 8px 16px rgba(0, 15, 35, 0.45);
+    }
+
+    @media (max-width: 640px) {
+      .pip { width: 12px; height: 12px; }
+      .pips { gap: 3px; }
+      .basket-pill { padding: 5px 10px; gap: 6px; }
+      .icon-btn { width: 46px; height: 46px; font-size: 22px; }
+      .level-badge { font-size: 15px; padding: 5px 10px; }
+      .btn-label { display: none; }
+      .big-toy-btn { width: 64px; height: 64px; padding: 0; justify-content: center; }
+      .shark-avatar { width: 54px; height: 54px; }
+      .shark-card { min-width: 92px; padding: 8px 10px; }
+    }
+
     @keyframes titleBob {
-      0%, 100% { transform: translateY(0) rotate(-1deg); }
-      50% { transform: translateY(-10px) rotate(1deg); }
+      0%, 100% { transform: translateY(0) rotate(-0.8deg); }
+      50% { transform: translateY(-7px) rotate(0.8deg); }
     }
 
     @keyframes playPulse {
@@ -365,61 +413,133 @@
   <div id="game-wrap">
     <canvas id="game"></canvas>
 
-    <!-- HUD -->
+    <!-- Clean Visual HUD -->
     <div id="hud" style="display:none;">
-      <div class="hud-group">
-        <div class="pill-score" id="score-pill" title="Snacks & Stars">
-          <span class="star-icon">⭐</span>
-          <span id="score-val">0</span>
-        </div>
-        <div class="pill-score" id="friends-pill" title="Ocean Friends">
-          <span class="star-icon">🦈</span>
-          <span id="friends-val">0</span>
+      <div class="hud-left">
+        <div class="level-badge" id="level-badge">🌊 Lv 1</div>
+        <div class="basket-pill" id="basket-pill" title="Eat 10 Yummy Snacks!">
+          <span class="basket-label">🐠</span>
+          <div class="pips" id="pips"></div>
+          <span class="basket-count" id="basket-count">0/10</span>
         </div>
       </div>
 
-      <div class="meter-wrap" id="party-meter" title="Rainbow Party Meter">
-        <div class="meter-fill" id="meter-fill"></div>
-        <div class="meter-badge" id="meter-badge">🌈</div>
-      </div>
-
-      <div class="hud-group">
-        <button class="icon-btn" id="hat-btn" title="Change Silly Hat" aria-label="Change Silly Hat">👑</button>
-        <button class="icon-btn" id="zone-btn" title="Change Ocean Zone" aria-label="Change Ocean Zone">🌊</button>
+      <div class="hud-right">
+        <button class="icon-btn" id="family-btn" title="Switch Shark: Oliver / Mommy / Daddy" aria-label="Switch Family Shark">
+          <img id="family-btn-img" alt="Active Shark" />
+        </button>
+        <button class="icon-btn" id="hat-btn" title="Silly Hat" aria-label="Change Hat">👑</button>
         <button class="icon-btn" id="sound-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
       </div>
     </div>
 
-    <!-- Celebration Banner -->
-    <div id="banner">🌈 RAINBOW PARTY! 🌈</div>
+    <!-- Big Clear Feedback Banner -->
+    <div id="banner">🎉 YAY OLIVER! 🎉</div>
 
-    <!-- Bottom Big Controls -->
+    <!-- Simple Big Gulp Button -->
     <div id="bottom-controls" style="display:none;">
-      <button class="big-toy-btn" id="gulp-btn" aria-label="Big Gulp Boost">
+      <button class="big-toy-btn" id="gulp-btn" aria-label="Big Gulp Suction">
         <span>😮</span><span class="btn-label">BIG GULP!</span>
-      </button>
-      <button class="big-toy-btn" id="flip-btn" aria-label="Bubble Trick">
-        <span>🫧</span><span class="btn-label">SPLASH TRICK!</span>
       </button>
     </div>
 
-    <!-- Start Title Overlay -->
+    <!-- Title Screen with Family Picker & Crystal-Clear Rules -->
     <div id="title-overlay">
-      <div class="game-title">🐋 Whale Shark Splash!</div>
-      <div class="title-sub">Swim, Big Gulp plankton, bounce on jellies, pop pufferfish & leap into the sky!</div>
-      <button class="play-btn" id="play-btn">▶ PLAY!</button>
-      <div class="hint-chips">
-        <div class="hint-chip">👆 Touch / Mouse to Swim</div>
-        <div class="hint-chip">😮 Hold or Space = Big Gulp</div>
-        <div class="hint-chip">🌈 Swim Up to Jump!</div>
-        <div class="hint-chip">⌨️ Any Key = Surprise!</div>
+      <div class="game-title">🐋 Oliver's Whale Shark Splash!</div>
+
+      <div class="family-picker" id="family-picker">
+        <div class="shark-card selected" data-who="oliver">
+          <img class="shark-avatar" id="card-img-oliver" alt="Oliver Shark" />
+          <div class="shark-card-name">Oliver Shark</div>
+        </div>
+        <div class="shark-card" data-who="mommy">
+          <img class="shark-avatar" id="card-img-mommy" alt="Mommy Shark" />
+          <div class="shark-card-name">Mommy Shark</div>
+        </div>
+        <div class="shark-card" data-who="daddy">
+          <img class="shark-avatar" id="card-img-daddy" alt="Daddy Shark" />
+          <div class="shark-card-name">Daddy Shark</div>
+        </div>
       </div>
+
+      <div class="rules-row">
+        <div class="rule-box rule-eat">
+          <div class="rule-title">✅ EAT 10 YUMMY SNACKS!</div>
+          <div class="rule-icons">🐠 🦐 ⭐</div>
+          <div class="rule-desc">Swim to golden fish, shrimp & stars!</div>
+        </div>
+        <div class="rule-box rule-avoid">
+          <div class="rule-title">❌ STAY AWAY! YUCK!</div>
+          <div class="rule-icons">😡🐙 ⚡🪼</div>
+          <div class="rule-desc">Angry Octopus & Zappy Jellyfish!</div>
+        </div>
+      </div>
+
+      <button class="play-btn" id="play-btn">▶ PLAY!</button>
     </div>
   </div>
 
   <script>
   (() => {
     'use strict';
+
+    // =========================================================
+    // EMBEDDED FAMILY PORTRAITS (SELF-CONTAINED)
+    // =========================================================
+    const PORTRAIT_SRC = {
+      oliver: 'data:image/jpeg;base64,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',
+      mommy: 'data:image/jpeg;base64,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',
+      daddy: 'data:image/jpeg;base64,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'
+    };
+
+    const FAMILY = {
+      oliver: {
+        id: 'oliver',
+        name: 'Oliver',
+        sharkName: 'Oliver Shark',
+        bodyTop: '#2c82b8',
+        bodyMid: '#1f6496',
+        bodyDark: '#164b75',
+        belly: '#f8fafc',
+        ringColor: '#38bdf8',
+        scale: 0.96,
+        accessory: 'star'
+      },
+      mommy: {
+        id: 'mommy',
+        name: 'Mommy',
+        sharkName: 'Mommy Shark',
+        bodyTop: '#3e7db8',
+        bodyMid: '#2e6299',
+        bodyDark: '#234b78',
+        belly: '#fdf2f8',
+        ringColor: '#f472b6',
+        scale: 1.04,
+        accessory: 'bow'
+      },
+      daddy: {
+        id: 'daddy',
+        name: 'Daddy',
+        sharkName: 'Daddy Shark',
+        bodyTop: '#215f94',
+        bodyMid: '#194a75',
+        bodyDark: '#113457',
+        belly: '#f1f5f9',
+        ringColor: '#fbbf24',
+        scale: 1.12,
+        accessory: 'none'
+      }
+    };
+    const FAMILY_ORDER = ['oliver', 'mommy', 'daddy'];
+
+    const portraits = {};
+    for (const key of FAMILY_ORDER) {
+      const img = new Image();
+      img.src = PORTRAIT_SRC[key];
+      portraits[key] = img;
+      const cardEl = document.getElementById('card-img-' + key);
+      if (cardEl) cardEl.src = PORTRAIT_SRC[key];
+    }
 
     // =========================================================
     // CANVAS & RESPONSIVE SETUP
@@ -430,7 +550,7 @@
     let W = 960;
     let H = 600;
     let DPR = 1;
-    let surfaceY = 135;
+    let surfaceY = 128;
 
     function resize() {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -440,13 +560,24 @@
       canvas.width = Math.floor(W * DPR);
       canvas.height = Math.floor(H * DPR);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      surfaceY = Math.max(105, Math.min(175, H * 0.22));
+      surfaceY = Math.max(96, Math.min(165, H * 0.21));
     }
     window.addEventListener('resize', resize);
     resize();
 
+    // Build 10 visual snack pips in HUD
+    const GOAL_COUNT = 10;
+    const pipsEl = document.getElementById('pips');
+    const pipNodes = [];
+    for (let i = 0; i < GOAL_COUNT; i++) {
+      const d = document.createElement('div');
+      d.className = 'pip';
+      pipsEl.appendChild(d);
+      pipNodes.push(d);
+    }
+
     // =========================================================
-    // WEB AUDIO PROCEDURAL SOUND ENGINE (ZERO EXTERNAL FILES)
+    // PROCEDURAL WEB AUDIO ENGINE (CLEAR YUMMY vs OUCH/YUCK SFX!)
     // =========================================================
     class SoundEngine {
       constructor() {
@@ -454,9 +585,7 @@
         this.enabled = true;
         this.scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
         this.comboIdx = 0;
-        this.lastNoteTime = 0;
-        this.partyStep = 0;
-        this.partyTimer = 0;
+        this.lastNote = 0;
       }
 
       init() {
@@ -473,129 +602,156 @@
         this.enabled = !this.enabled;
         if (this.enabled) {
           this.init();
-          this.playChime(523.25, 0.16);
+          this.playChime(523.25, 0.14);
         }
         return this.enabled;
       }
 
-      playGulpNote() {
+      playYummy(stepIndex) {
         if (!this.enabled || !this.ctx) return;
         const now = this.ctx.currentTime;
-        if (now - this.lastNoteTime > 0.65) this.comboIdx = 0;
-        else this.comboIdx = (this.comboIdx + 1) % this.scale.length;
-        this.lastNoteTime = now;
+        const idx = Math.min(this.scale.length - 1, Math.max(0, stepIndex));
+        const freq = this.scale[idx];
 
-        const freq = this.scale[this.comboIdx];
+        // Happy bubbly marimba ding!
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq * 0.92, now);
-        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.03);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.04, now + 0.14);
+        osc.frequency.setValueAtTime(freq * 0.9, now);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.035);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.06, now + 0.18);
 
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.18, now + 0.018);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
 
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.24);
+        osc.stop(now + 0.3);
+
+        // Sparkle overtone
+        this.playChime(freq * 1.5, 0.08, 0.04);
       }
 
-      playBoing() {
+      playZap() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Funny cartoon electric BZZT-ZAP!
+        const osc = this.ctx.createOscillator();
+        const lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.linearRampToValueAtTime(140, now + 0.34);
+
+        lfo.frequency.setValueAtTime(38, now);
+        lfoGain.gain.setValueAtTime(95, now);
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 1100;
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.2, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        lfo.start(now);
+        osc.stop(now + 0.4);
+        lfo.stop(now + 0.4);
+
+        // Silly descending "uh-oh!" boop
+        this.playSadBoop(0.18);
+      }
+
+      playInkSplat() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Silly squishy BLORP-SPLAT!
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(310, now);
+        osc.frequency.exponentialRampToValueAtTime(85, now + 0.22);
+        osc.frequency.exponentialRampToValueAtTime(150, now + 0.3);
+        osc.frequency.exponentialRampToValueAtTime(70, now + 0.42);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.28, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.46);
+
+        this.playSadBoop(0.22);
+      }
+
+      playSadBoop(delay = 0) {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(290, now);
+        osc.frequency.exponentialRampToValueAtTime(195, now + 0.25);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.16, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      }
+
+      playWarningBuzz() {
         if (!this.enabled || !this.ctx) return;
         const now = this.ctx.currentTime;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(170, now);
-        osc.frequency.exponentialRampToValueAtTime(490, now + 0.12);
-        osc.frequency.exponentialRampToValueAtTime(240, now + 0.24);
-        osc.frequency.exponentialRampToValueAtTime(380, now + 0.34);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.24, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-
+        osc.frequency.setValueAtTime(175, now);
+        osc.frequency.linearRampToValueAtTime(145, now + 0.11);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.4);
+        osc.stop(now + 0.13);
       }
 
-      playPufferPoof() {
+      playSplash() {
         if (!this.enabled || !this.ctx) return;
         const now = this.ctx.currentTime;
-        // Squeak up
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(260, now);
-        osc.frequency.exponentialRampToValueAtTime(920, now + 0.11);
-        osc.frequency.exponentialRampToValueAtTime(620, now + 0.2);
-
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.2, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.24);
-      }
-
-      playSplash(big = true) {
-        if (!this.enabled || !this.ctx) return;
-        const now = this.ctx.currentTime;
-        const dur = big ? 0.42 : 0.22;
-        const bufferSize = Math.floor(this.ctx.sampleRate * dur);
-        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        const dur = 0.38;
+        const bufSize = Math.floor(this.ctx.sampleRate * dur);
+        const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.35));
         }
-
         const src = this.ctx.createBufferSource();
-        src.buffer = buffer;
-
+        src.buffer = buf;
         const filter = this.ctx.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(big ? 950 : 1200, now);
-        filter.frequency.exponentialRampToValueAtTime(320, now + dur);
-        filter.Q.value = 0.9;
-
+        filter.frequency.setValueAtTime(900, now);
+        filter.frequency.exponentialRampToValueAtTime(300, now + dur);
         const gain = this.ctx.createGain();
-        gain.gain.setValueAtTime(big ? 0.28 : 0.14, now);
+        gain.gain.setValueAtTime(0.22, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
         src.connect(filter);
         filter.connect(gain);
         gain.connect(this.ctx.destination);
         src.start(now);
-
-        if (big) {
-          // Happy upward whoosh-chime
-          this.playChime(523.25, 0.14, 0.04);
-          this.playChime(659.25, 0.14, 0.11);
-        }
-      }
-
-      playBubblePop() {
-        if (!this.enabled || !this.ctx) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        const base = 360 + Math.random() * 340;
-        osc.frequency.setValueAtTime(base, now);
-        osc.frequency.exponentialRampToValueAtTime(base * 2.1, now + 0.065);
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.08);
       }
 
       playWhoosh() {
@@ -604,19 +760,19 @@
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.setValueAtTime(170, now);
         osc.frequency.exponentialRampToValueAtTime(340, now + 0.14);
-        osc.frequency.exponentialRampToValueAtTime(190, now + 0.26);
+        osc.frequency.exponentialRampToValueAtTime(200, now + 0.24);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.11, now + 0.05);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        gain.gain.linearRampToValueAtTime(0.1, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.3);
+        osc.stop(now + 0.28);
       }
 
-      playChime(freq, vol = 0.16, delay = 0) {
+      playChime(freq, vol = 0.15, delay = 0) {
         if (!this.enabled || !this.ctx) return;
         const now = this.ctx.currentTime + delay;
         const osc = this.ctx.createOscillator();
@@ -625,107 +781,58 @@
         osc.frequency.setValueAtTime(freq, now);
         gain.gain.setValueAtTime(0.001, now);
         gain.gain.linearRampToValueAtTime(vol, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.34);
+        osc.stop(now + 0.32);
       }
 
-      playFanfare() {
+      playVictoryFanfare() {
         if (!this.enabled || !this.ctx) return;
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((f, i) => this.playChime(f, 0.18, i * 0.085));
-      }
-
-      playWhaleToot() {
-        if (!this.enabled || !this.ctx) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(220, now);
-        osc.frequency.exponentialRampToValueAtTime(390, now + 0.14);
-        osc.frequency.exponentialRampToValueAtTime(280, now + 0.34);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.18, now + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.4);
-      }
-
-      tickPartyMusic(dt) {
-        if (!this.enabled || !this.ctx) return;
-        this.partyTimer -= dt;
-        if (this.partyTimer <= 0) {
-          const melody = [523.25, 659.25, 783.99, 659.25, 880.0, 783.99, 659.25, 587.33];
-          const freq = melody[this.partyStep % melody.length];
-          this.playChime(freq, 0.09);
-          this.partyStep++;
-          this.partyTimer = 0.22;
-        }
+        const notes = [523.25, 659.25, 783.99, 659.25, 1046.5];
+        const delays = [0, 0.1, 0.2, 0.32, 0.44];
+        notes.forEach((f, i) => this.playChime(f, 0.2, delays[i]));
       }
     }
-
     const sfx = new SoundEngine();
 
     // =========================================================
-    // OCEAN ZONES (DYNAMIC VISUALS SO IT NEVER GETS BORING)
+    // 3 BRIGHT, CLEAN OCEAN BACKGROUNDS (CYCLE EACH LEVEL)
     // =========================================================
     const ZONES = [
       {
-        name: 'Sunny Coral Reef',
-        icon: '☀️',
-        skyTop: '#38bdf8',
-        skyBot: '#bae6fd',
-        waterTop: '#0ea5e9',
-        waterMid: '#0284c7',
-        waterBot: '#075985',
-        sandTop: '#fde68a',
-        sandBot: '#f59e0b',
-        rayColor: 'rgba(255, 255, 220, 0.16)',
-        glowMode: false,
-        coralPalette: ['#fb7185', '#fb923c', '#facc15', '#c084fc', '#34d399']
+        name: 'Sunny Reef',
+        skyTop: '#38bdf8', skyBot: '#e0f2fe',
+        waterTop: '#0ea5e9', waterMid: '#0369a1', waterBot: '#0c4a6e',
+        sandTop: '#fde68a', sandBot: '#f59e0b',
+        rayColor: 'rgba(255, 255, 225, 0.14)',
+        night: false
       },
       {
-        name: 'Kelp Playground',
-        icon: '🌿',
-        skyTop: '#fb7185',
-        skyBot: '#fde68a',
-        waterTop: '#14b8a6',
-        waterMid: '#0d9488',
-        waterBot: '#115e59',
-        sandTop: '#fcd34d',
-        sandBot: '#d97706',
-        rayColor: 'rgba(255, 235, 190, 0.14)',
-        glowMode: false,
-        coralPalette: ['#34d399', '#2dd4bf', '#a3e635', '#f472b6', '#fbbf24']
+        name: 'Tropical Lagoon',
+        skyTop: '#fb7185', skyBot: '#fef08a',
+        waterTop: '#14b8a6', waterMid: '#0f766e', waterBot: '#134e4a',
+        sandTop: '#fcd34d', sandBot: '#d97706',
+        rayColor: 'rgba(255, 240, 200, 0.13)',
+        night: false
       },
       {
-        name: 'Starlight Deep',
-        icon: '✨',
-        skyTop: '#1e1b4b',
-        skyBot: '#4c1d95',
-        waterTop: '#1d4ed8',
-        waterMid: '#1e3a8a',
-        waterBot: '#0f172a',
-        sandTop: '#6366f1',
-        sandBot: '#312e81',
-        rayColor: 'rgba(125, 211, 252, 0.14)',
-        glowMode: true,
-        coralPalette: ['#38bdf8', '#e879f9', '#4ade80', '#facc15', '#818cf8']
+        name: 'Starry Ocean',
+        skyTop: '#1e1b4b', skyBot: '#4c1d95',
+        waterTop: '#2563eb', waterMid: '#1e3a8a', waterBot: '#0f172a',
+        sandTop: '#818cf8', sandBot: '#3730a3',
+        rayColor: 'rgba(186, 230, 253, 0.12)',
+        night: true
       }
     ];
 
     const HATS = [
       { id: 'none', icon: '👑', label: 'No Hat' },
-      { id: 'crown', icon: '👑', label: 'Royal Crown' },
+      { id: 'crown', icon: '👑', label: 'Crown' },
       { id: 'pirate', icon: '🏴‍☠️', label: 'Pirate Hat' },
       { id: 'party', icon: '🥳', label: 'Party Hat' },
-      { id: 'shades', icon: '😎', label: 'Cool Shades' },
-      { id: 'flower', icon: '🌺', label: 'Flower Crown' }
+      { id: 'shades', icon: '😎', label: 'Cool Shades' }
     ];
 
     // =========================================================
@@ -733,304 +840,182 @@
     // =========================================================
     let started = false;
     let time = 0;
-    let zoneIndex = 0;
-    let score = 0;
-    let meter = 0;
-    const METER_MAX = 100;
-    let partyTime = 0;
+    let level = 1;
+    let snacksEaten = 0;
+    let activeWho = 'oliver';
+    let celebrationTime = 0;
     let screenShake = 0;
-    let rainbowSkyTimer = 0;
+    let rainbowTimer = 0;
     let bannerTimer = 0;
+    let timeSinceLastEat = 0;
+    let lastWarnSound = 0;
 
-    // Input State
-    const pointer = {
-      active: false,
-      down: false,
-      x: W * 0.65,
-      y: H * 0.55
-    };
+    // Ink splats on screen when hit by grumpy octopus!
+    const screenInkSplats = [];
+    // Floating comic popups ("YUMMY!", "OUCH! ⚡", "YUCK! 🖤", "Yay Oliver! 💛")
+    const floatTexts = [];
+
+    const pointer = { active: false, down: false, x: W * 0.65, y: H * 0.55 };
     const keys = {};
     let gulpButtonHeld = false;
-    let lastGulpSound = 0;
 
-    // =========================================================
-    // WHALE SHARK HERO (ARTICULATED SPINE + SPOTTED BACK)
-    // =========================================================
-    const NUM_SEGMENTS = 10;
-    const shark = {
-      x: W * 0.35,
-      y: H * 0.55,
-      vx: 110,
-      vy: 0,
-      angle: 0,
-      targetAngle: 0,
-      speed: 0,
-      mouthOpen: 0,
-      gulping: false,
-      inAir: false,
-      flipSpin: 0,
-      happyTimer: 0,
-      hatIndex: 0,
-      tailPhase: 0,
-      segments: [],
-      spots: []
-    };
-
-    function initShark() {
-      shark.x = W * 0.38;
-      shark.y = H * 0.56;
-      shark.segments = [];
-      for (let i = 0; i < NUM_SEGMENTS; i++) {
-        shark.segments.push({
-          x: shark.x - i * 16,
-          y: shark.y,
-          angle: 0
-        });
-      }
-      // Characteristic Whale Shark starry spots & stripes pattern
-      shark.spots = [];
-      for (let i = 0; i < 28; i++) {
-        const t = 0.08 + (i / 28) * 0.72; // along body
-        const side = ((i % 3) - 1) * 0.42 + (Math.sin(i * 4.7) * 0.14);
-        shark.spots.push({
-          t,
-          side,
-          r: 2.3 + (i % 4) * 0.9,
-          hueOffset: i * 24
-        });
-      }
-    }
-    initShark();
-
-    // =========================================================
-    // WORLD ENTITIES
-    // =========================================================
-    const snacks = [];       // plankton, krill, stars, pearls
-    const jellies = [];      // bouncy jellyfish trampolines
-    const puffers = [];      // squeaky inflatable pufferfish
-    const chests = [];       // seabed treasure chests / clams
-    const geysers = [];      // bubble vents
-    const popBubbles = [];   // big rainbow poppable bubbles
-    const buddies = [];      // baby whale sharks & turtle friends
-    const bgFish = [];       // parallax ambient fish & manta rays
-    const particles = [];    // splashes, sparkles, confetti, micro-bubbles
-    const kelp = [];         // swaying seabed kelp & corals
-    const clouds = [];       // fluffy sky clouds
-    const birds = [];        // friendly seagulls
-
-    // Helpers
     const rand = (a, b) => a + Math.random() * (b - a);
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const dist = (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1);
 
-    function showBanner(text, duration = 2.6) {
-      const el = document.getElementById('banner');
-      el.textContent = text;
-      el.classList.add('show');
-      bannerTimer = duration;
-    }
+    // =========================================================
+    // PLAYER WHALE SHARK & FAMILY POD (MOMMY & DADDY / OLIVER)
+    // =========================================================
+    const player = {
+      x: W * 0.35,
+      y: H * 0.55,
+      vx: 80,
+      vy: 0,
+      angle: 0,
+      facing: 1, // 1 right, -1 left (smoothly flips)
+      swimPhase: 0,
+      mouthOpen: 0,
+      gulping: false,
+      inAir: false,
+      happyTimer: 0,
+      hurtType: null, // 'zap' | 'ink' | null
+      hurtTimer: 0,
+      invulnTimer: 0,
+      hatIndex: 0
+    };
 
-    function updateHUD(popScore = false) {
-      document.getElementById('score-val').textContent = score;
-      document.getElementById('friends-val').textContent = buddies.length;
-      const pct = partyTime > 0 ? (partyTime / 9.5) * 100 : (meter / METER_MAX) * 100;
-      document.getElementById('meter-fill').style.width = clamp(pct, 0, 100) + '%';
-      const mw = document.getElementById('party-meter');
-      if (partyTime > 0) mw.classList.add('party-active');
-      else mw.classList.remove('party-active');
+    // The other 2 family sharks swim happily nearby and cheer!
+    const familySwimmers = [];
 
-      if (popScore) {
-        const sp = document.getElementById('score-pill');
-        sp.classList.remove('pop');
-        void sp.offsetWidth;
-        sp.classList.add('pop');
-        setTimeout(() => sp.classList.remove('pop'), 160);
-      }
+    function syncFamilyPod() {
+      familySwimmers.length = 0;
+      const others = FAMILY_ORDER.filter(id => id !== activeWho);
+      others.forEach((id, idx) => {
+        familySwimmers.push({
+          who: id,
+          x: clamp(player.x + (idx === 0 ? -130 : 130), 80, W - 80),
+          y: clamp(player.y + (idx === 0 ? -75 : 75), surfaceY + 60, H - 90),
+          vx: 0,
+          vy: 0,
+          angle: 0,
+          facing: 1,
+          swimPhase: rand(0, 6.28),
+          happyTimer: 0,
+          mouthOpen: 0,
+          cheerCooldown: rand(1, 3),
+          offsetAngle: idx === 0 ? -2.35 : 2.35
+        });
+      });
+      document.getElementById('family-btn-img').src = PORTRAIT_SRC[activeWho];
     }
 
     // =========================================================
-    // SPAWNERS
+    // WORLD ENTITIES (CLEAN, FOCUSED: YUMMY TARGETS vs GRUMPY HAZARDS)
     // =========================================================
+    const targets = [];   // YUMMY golden fish, pink shrimp, golden stars
+    const hazards = [];   // ANGRY jellyfish & GRUMPY octopus
+    const particles = []; // sparkles, bubbles, hearts, sparks, ink drops
+    const kelp = [];
+    const clouds = [];
+
     function populateScenery() {
       kelp.length = 0;
-      const count = Math.max(10, Math.floor(W / 75));
+      const count = Math.max(8, Math.floor(W / 95));
       for (let i = 0; i < count; i++) {
         kelp.push({
-          x: (i + 0.5) * (W / count) + rand(-25, 25),
-          type: Math.random() < 0.55 ? 'kelp' : 'coral',
-          height: rand(55, 135),
-          phase: rand(0, Math.PI * 2),
-          colorIdx: i % 5,
-          sway: rand(0.8, 1.5)
+          x: (i + 0.5) * (W / count) + rand(-20, 20),
+          h: rand(48, 108),
+          phase: rand(0, 6.28),
+          type: i % 3 === 0 ? 'coral' : 'kelp',
+          color: ['#fb7185', '#fb923c', '#facc15', '#34d399', '#c084fc'][i % 5]
         });
       }
-
       clouds.length = 0;
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < 4; i++) {
         clouds.push({
           x: rand(0, W),
-          y: rand(22, surfaceY - 38),
-          scale: rand(0.65, 1.25),
-          speed: rand(8, 20)
-        });
-      }
-
-      birds.length = 0;
-      for (let i = 0; i < 3; i++) {
-        birds.push({
-          x: rand(0, W),
-          y: rand(28, surfaceY - 35),
-          vx: rand(30, 55) * (Math.random() < 0.5 ? 1 : -1),
-          vy: 0,
-          wing: rand(0, 6),
-          scared: 0
-        });
-      }
-
-      geysers.length = 0;
-      const gCount = W > 700 ? 3 : 2;
-      for (let i = 0; i < gCount; i++) {
-        geysers.push({
-          x: W * (0.2 + i * (0.6 / Math.max(1, gCount - 1))),
-          timer: rand(0, 4),
-          active: false,
-          activeTime: 0
-        });
-      }
-
-      chests.length = 0;
-      const cCount = W > 680 ? 2 : 1;
-      for (let i = 0; i < cCount; i++) {
-        chests.push({
-          x: W * (cCount === 1 ? 0.5 : (i === 0 ? 0.34 : 0.72)),
-          open: 0,
-          cooldown: 0,
-          kind: i % 2 === 0 ? 'chest' : 'clam'
-        });
-      }
-
-      bgFish.length = 0;
-      for (let i = 0; i < 8; i++) {
-        bgFish.push({
-          x: rand(0, W),
-          y: rand(surfaceY + 45, H - 90),
-          vx: rand(22, 48) * (Math.random() < 0.5 ? 1 : -1),
-          size: rand(12, 24),
-          isManta: i === 0,
-          phase: rand(0, 6.28)
+          y: rand(22, surfaceY - 34),
+          scale: rand(0.7, 1.2),
+          speed: rand(8, 16)
         });
       }
     }
 
-    function spawnPlanktonRibbon(cx, cy, count = 10, special = false) {
-      const startX = cx ?? rand(90, W - 90);
-      const startY = cy ?? rand(surfaceY + 60, H - 100);
-      const dir = Math.random() < 0.5 ? 1 : -1;
-      const colors = ['#fde047', '#fb923c', '#38bdf8', '#f472b6', '#4ade80', '#c084fc'];
-      const baseColor = colors[Math.floor(Math.random() * colors.length)];
-
-      for (let i = 0; i < count; i++) {
-        if (snacks.length > 130) break;
-        const kind = special
-          ? (i % 2 === 0 ? 'star' : 'krill')
-          : (Math.random() < 0.35 ? 'krill' : 'plankton');
-        snacks.push({
-          x: clamp(startX + dir * i * 24 + rand(-10, 10), 40, W - 40),
-          y: clamp(startY + Math.sin(i * 0.7) * 26 + rand(-8, 8), surfaceY + 35, H - 65),
-          vx: dir * rand(12, 28),
-          vy: rand(-10, 10),
-          r: kind === 'star' ? 14 : (kind === 'krill' ? 11 : 9),
-          kind,
-          color: special ? colors[i % colors.length] : baseColor,
-          phase: rand(0, Math.PI * 2),
-          sucked: false
-        });
+    function spawnYummyTarget(forceSafe = true) {
+      let x = rand(85, W - 85);
+      let y = rand(surfaceY + 65, H - 90);
+      if (forceSafe) {
+        // Keep away from hazards and not right on top of player
+        for (let tries = 0; tries < 10; tries++) {
+          const tooClosePlayer = dist(x, y, player.x, player.y) < 120;
+          const tooCloseHazard = hazards.some(h => dist(x, y, h.x, h.y) < 110);
+          if (!tooClosePlayer && !tooCloseHazard) break;
+          x = rand(85, W - 85);
+          y = rand(surfaceY + 65, H - 90);
+        }
       }
-    }
-
-    function spawnJelly() {
-      const colors = ['#f472b6', '#c084fc', '#38bdf8', '#fb7185', '#2dd4bf'];
-      jellies.push({
-        x: rand(80, W - 80),
-        y: rand(surfaceY + 80, H - 130),
-        vx: rand(-16, 16),
-        vy: rand(-12, 12),
-        r: rand(26, 34),
-        color: colors[Math.floor(Math.random() * colors.length)],
-        phase: rand(0, Math.PI * 2),
-        squish: 0,
-        cooldown: 0
+      const r = Math.random();
+      const kind = r < 0.5 ? 'goldfish' : (r < 0.85 ? 'shrimp' : 'star');
+      targets.push({
+        x, y,
+        vx: rand(28, 52) * (Math.random() < 0.5 ? 1 : -1),
+        vy: rand(-14, 14),
+        r: kind === 'star' ? 20 : 21,
+        kind,
+        phase: rand(0, 6.28)
       });
     }
 
-    function spawnPuffer() {
-      puffers.push({
-        x: rand(90, W - 90),
-        y: rand(surfaceY + 90, H - 110),
-        vx: rand(25, 55) * (Math.random() < 0.5 ? 1 : -1),
-        vy: rand(-15, 15),
-        r: 22,
-        puff: 0,
-        puffTimer: 0,
-        spin: 0,
-        cooldown: 0,
-        color: Math.random() < 0.5 ? '#facc15' : '#fb923c'
-      });
-    }
-
-    function spawnPopBubble(x, y, big = true) {
-      if (popBubbles.length > 32) return;
-      popBubbles.push({
-        x: x ?? rand(60, W - 60),
-        y: y ?? H - 40,
-        vx: rand(-22, 22),
-        vy: rand(-55, -95),
-        r: big ? rand(22, 36) : rand(14, 22),
-        hue: rand(0, 360),
-        phase: rand(0, Math.PI * 2),
-        life: 12
-      });
-    }
-
-    function addBuddy(kind) {
-      if (buddies.length >= 6) {
-        // Already full parade — throw a giant star shower instead!
-        spawnPlanktonRibbon(shark.x, shark.y, 12, true);
-        return;
+    function spawnHazard(kind) {
+      let x = rand(90, W - 90);
+      let y = rand(surfaceY + 80, H - 105);
+      for (let tries = 0; tries < 12; tries++) {
+        if (dist(x, y, player.x, player.y) > 210) break;
+        x = rand(90, W - 90);
+        y = rand(surfaceY + 80, H - 105);
       }
-      const types = ['babyShark', 'turtle', 'clownfish'];
-      const chosen = kind || types[buddies.length % types.length];
-      buddies.push({
-        x: shark.x - 60,
-        y: shark.y + rand(-30, 30),
-        vx: 0,
-        vy: 0,
-        angle: 0,
-        kind: chosen,
-        phase: rand(0, Math.PI * 2),
-        offsetIdx: buddies.length + 1
+      const spd = Math.min(62, 34 + (level - 1) * 5);
+      hazards.push({
+        kind, // 'jelly' | 'octopus'
+        x, y,
+        vx: rand(spd * 0.65, spd) * (Math.random() < 0.5 ? 1 : -1),
+        vy: rand(-spd * 0.5, spd * 0.5),
+        r: kind === 'octopus' ? 32 : 29,
+        phase: rand(0, 6.28),
+        angryShake: 0
       });
-      sfx.playFanfare();
-      updateHUD(false);
+    }
+
+    function setupRound() {
+      targets.length = 0;
+      hazards.length = 0;
+      // Always keep 5-6 bright unmistakable yummy targets on screen
+      for (let i = 0; i < 6; i++) spawnYummyTarget(true);
+
+      // Gentle toddler-friendly hazard count: 1 angry octopus + 1 angry jellyfish on Lv1,
+      // up to 2 octopuses + 2 jellyfish on higher levels
+      const numOcto = level >= 3 ? 2 : 1;
+      const numJelly = level >= 2 ? 2 : 1;
+      for (let i = 0; i < numOcto; i++) spawnHazard('octopus');
+      for (let i = 0; i < numJelly; i++) spawnHazard('jelly');
     }
 
     function spawnParticles(x, y, count, opts = {}) {
       for (let i = 0; i < count; i++) {
-        if (particles.length > 260) particles.shift();
+        if (particles.length > 220) particles.shift();
         const a = opts.angle !== undefined
           ? opts.angle + rand(-(opts.spread ?? 1.2), opts.spread ?? 1.2)
           : rand(0, Math.PI * 2);
-        const spd = rand(opts.minSpeed ?? 40, opts.maxSpeed ?? 220);
+        const spd = rand(opts.minSpeed ?? 45, opts.maxSpeed ?? 210);
         particles.push({
-          x,
-          y,
+          x, y,
           vx: Math.cos(a) * spd,
           vy: Math.sin(a) * spd + (opts.vyBias ?? 0),
-          r: rand(opts.minR ?? 3, opts.maxR ?? 9),
+          r: rand(opts.minR ?? 4, opts.maxR ?? 9),
           color: opts.rainbow
-            ? `hsl(${Math.floor(rand(0, 360))}, 95%, 68%)`
+            ? `hsl(${Math.floor(rand(0, 360))}, 95%, 65%)`
             : (opts.color ?? '#ffffff'),
-          life: rand(opts.minLife ?? 0.35, opts.maxLife ?? 0.95),
+          life: rand(opts.minLife ?? 0.4, opts.maxLife ?? 0.95),
           maxLife: 1,
           gravity: opts.gravity ?? 0,
           kind: opts.kind ?? 'dot'
@@ -1039,109 +1024,64 @@
       }
     }
 
-    function initWorld() {
-      populateScenery();
-      snacks.length = 0;
-      jellies.length = 0;
-      puffers.length = 0;
-      popBubbles.length = 0;
-
-      for (let i = 0; i < 3; i++) spawnPlanktonRibbon();
-      for (let i = 0; i < 3; i++) spawnJelly();
-      for (let i = 0; i < 2; i++) spawnPuffer();
+    function addFloatText(x, y, text, color = '#fde047', size = 24) {
+      floatTexts.push({ x, y, text, color, size, life: 1.35, maxLife: 1.35 });
     }
-    initWorld();
-    window.addEventListener('resize', () => {
-      populateScenery();
+
+    function showBanner(text, isDanger = false, duration = 2.0) {
+      const el = document.getElementById('banner');
+      el.textContent = text;
+      el.classList.toggle('danger', isDanger);
+      el.classList.add('show');
+      bannerTimer = duration;
+    }
+
+    function updateHUD(anim = '') {
+      document.getElementById('level-badge').textContent = `🌊 Lv ${level}`;
+      document.getElementById('basket-count').textContent = `${snacksEaten}/${GOAL_COUNT}`;
+      pipNodes.forEach((node, idx) => {
+        node.classList.toggle('filled', idx < snacksEaten);
+      });
+      if (anim) {
+        const bp = document.getElementById('basket-pill');
+        bp.classList.remove('pop', 'oops');
+        void bp.offsetWidth;
+        bp.classList.add(anim);
+        setTimeout(() => bp.classList.remove('pop', 'oops'), 220);
+      }
+    }
+
+    populateScenery();
+    syncFamilyPod();
+    setupRound();
+    window.addEventListener('resize', populateScenery);
+
+    // =========================================================
+    // TITLE & UI INTERACTIONS
+    // =========================================================
+    document.querySelectorAll('.shark-card').forEach(card => {
+      card.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        sfx.init();
+        sfx.playChime(659.25, 0.14);
+        activeWho = card.dataset.who;
+        document.querySelectorAll('.shark-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        syncFamilyPod();
+      });
     });
 
-    // =========================================================
-    // FUN INTERACTIONS: PARTY MODE, TRICKS, HATS, ZONES
-    // =========================================================
-    function addMeter(amount) {
-      if (partyTime > 0) return;
-      meter += amount;
-      if (meter >= METER_MAX) {
-        meter = 0;
-        triggerRainbowParty();
-      }
-      updateHUD(false);
-    }
-
-    function triggerRainbowParty() {
-      partyTime = 9.5;
-      screenShake = 10;
-      sfx.playFanfare();
-      showBanner('🌈 RAINBOW PARTY!! 🌈', 3.0);
-      spawnParticles(shark.x, shark.y, 45, { rainbow: true, maxSpeed: 340, minR: 5, maxR: 12, kind: 'star' });
-      addBuddy();
-      for (let i = 0; i < 3; i++) {
-        spawnPlanktonRibbon(rand(120, W - 120), rand(surfaceY + 60, H - 110), 10, true);
-      }
-      for (let i = 0; i < 8; i++) {
-        spawnPopBubble(rand(70, W - 70), rand(H * 0.5, H - 40), true);
-      }
-      updateHUD(true);
-    }
-
-    function doSplashTrick() {
-      if (!started) return;
-      shark.flipSpin = Math.PI * 2;
-      shark.happyTimer = 1.2;
-      sfx.playWhaleToot();
-      sfx.playBubblePop();
-      // Boost slightly forward
-      shark.vx += Math.cos(shark.angle) * 210;
-      shark.vy += Math.sin(shark.angle) * 210;
-      // Burst of poppable soap bubbles + rainbow stars!
-      for (let i = 0; i < 6; i++) {
-        spawnPopBubble(
-          shark.x + rand(-55, 55),
-          shark.y + rand(-35, 35),
-          true
-        );
-      }
-      spawnParticles(shark.x, shark.y, 20, { rainbow: true, maxSpeed: 240, kind: 'star' });
-      addMeter(5);
-    }
-
-    function cycleHat() {
-      shark.hatIndex = (shark.hatIndex + 1) % HATS.length;
-      const hat = HATS[shark.hatIndex];
-      document.getElementById('hat-btn').textContent = hat.id === 'none' ? '👒' : hat.icon;
-      sfx.playChime(587.33, 0.18);
-      sfx.playChime(880.0, 0.16, 0.08);
-      shark.happyTimer = 1.1;
-      spawnParticles(shark.x, shark.y - 24, 18, { rainbow: true, maxSpeed: 200, kind: 'star' });
-      if (hat.id !== 'none') showBanner(`${hat.icon} ${hat.label}!`, 1.6);
-    }
-
-    function cycleZone(announce = true) {
-      zoneIndex = (zoneIndex + 1) % ZONES.length;
-      const z = ZONES[zoneIndex];
-      document.getElementById('zone-btn').textContent = z.icon;
-      sfx.playSplash(false);
-      // Giant celebratory bubble curtain
-      for (let i = 0; i < 16; i++) {
-        spawnPopBubble(rand(40, W - 40), H - rand(0, 90), Math.random() < 0.5);
-      }
-      if (announce) showBanner(`${z.icon} ${z.name}!`, 2.0);
-    }
-
-    // =========================================================
-    // INPUT HANDLERS (TOUCH + MOUSE + KEYBOARD TODDLER-PROOF)
-    // =========================================================
     function startGame() {
       if (started) return;
       started = true;
       sfx.init();
-      sfx.playFanfare();
+      sfx.playVictoryFanfare();
       document.getElementById('title-overlay').classList.add('hidden');
       document.getElementById('hud').style.display = 'flex';
       document.getElementById('bottom-controls').style.display = 'flex';
-      updateHUD(false);
-      showBanner('🐋 BIG GULP TIME! 🐋', 2.2);
-      spawnPlanktonRibbon(W * 0.65, H * 0.52, 10, false);
+      syncFamilyPod();
+      updateHUD();
+      showBanner(`🐠 Eat 10 Yummy Snacks, ${FAMILY[activeWho].name}!`, false, 2.8);
     }
 
     document.getElementById('play-btn').addEventListener('click', (e) => {
@@ -1149,51 +1089,37 @@
       startGame();
     });
 
-    document.getElementById('title-overlay').addEventListener('pointerdown', () => {
-      startGame();
-    });
-
-    function setPointerPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-      pointer.active = true;
-    }
-
-    canvas.addEventListener('pointerdown', (e) => {
+    document.getElementById('family-btn').addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
       sfx.init();
-      if (!started) { startGame(); return; }
-      setPointerPos(e);
-      pointer.down = true;
-      // Also pop any big bubble directly tapped!
-      let popped = false;
-      for (let i = popBubbles.length - 1; i >= 0; i--) {
-        const b = popBubbles[i];
-        if (dist(pointer.x, pointer.y, b.x, b.y) < b.r + 24) {
-          popBubbleAt(i);
-          popped = true;
-        }
-      }
-      if (!popped && performance.now() - lastGulpSound > 320) {
-        sfx.playWhoosh();
-        lastGulpSound = performance.now();
-      }
+      const nextIdx = (FAMILY_ORDER.indexOf(activeWho) + 1) % FAMILY_ORDER.length;
+      activeWho = FAMILY_ORDER[nextIdx];
+      syncFamilyPod();
+      sfx.playChime(587.33, 0.15);
+      sfx.playChime(880, 0.15, 0.08);
+      player.happyTimer = 1.1;
+      spawnParticles(player.x, player.y, 18, { rainbow: true, kind: 'star', maxSpeed: 210 });
+      showBanner(`🦈 Now playing: ${FAMILY[activeWho].sharkName}!`, false, 1.8);
     });
 
-    canvas.addEventListener('pointermove', (e) => {
-      if (!started) return;
-      setPointerPos(e);
+    document.getElementById('hat-btn').addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      sfx.init();
+      player.hatIndex = (player.hatIndex + 1) % HATS.length;
+      const h = HATS[player.hatIndex];
+      document.getElementById('hat-btn').textContent = h.id === 'none' ? '👒' : h.icon;
+      sfx.playChime(659.25, 0.15);
+      player.happyTimer = 0.9;
+      spawnParticles(player.x, player.y - 26, 14, { rainbow: true, kind: 'star' });
+      if (h.id !== 'none') showBanner(`${h.icon} ${h.label}!`, false, 1.4);
     });
 
-    window.addEventListener('pointerup', () => {
-      pointer.down = false;
+    document.getElementById('sound-btn').addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      const on = sfx.toggle();
+      document.getElementById('sound-btn').textContent = on ? '🔊' : '🔇';
     });
 
-    window.addEventListener('pointercancel', () => {
-      pointer.down = false;
-    });
-
-    // Big HUD & Toy Buttons
     const gulpBtn = document.getElementById('gulp-btn');
     gulpBtn.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
@@ -1209,549 +1135,435 @@
     window.addEventListener('pointerup', releaseGulp);
     window.addEventListener('pointercancel', releaseGulp);
 
-    document.getElementById('flip-btn').addEventListener('pointerdown', (e) => {
-      e.stopPropagation();
+    function setPointer(e) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!started) return;
       sfx.init();
-      doSplashTrick();
+      setPointer(e);
+      pointer.down = true;
+      sfx.playWhoosh();
     });
 
-    document.getElementById('hat-btn').addEventListener('pointerdown', (e) => {
-      e.stopPropagation();
-      sfx.init();
-      cycleHat();
+    canvas.addEventListener('pointermove', (e) => {
+      if (!started) return;
+      setPointer(e);
     });
 
-    document.getElementById('zone-btn').addEventListener('pointerdown', (e) => {
-      e.stopPropagation();
-      sfx.init();
-      cycleZone(true);
-    });
+    window.addEventListener('pointerup', () => { pointer.down = false; });
+    window.addEventListener('pointercancel', () => { pointer.down = false; });
 
-    document.getElementById('sound-btn').addEventListener('pointerdown', (e) => {
-      e.stopPropagation();
-      const on = sfx.toggle();
-      document.getElementById('sound-btn').textContent = on ? '🔊' : '🔇';
-    });
-
-    // Keyboard Support — Arrows/WASD steer, Space = Big Gulp, ANY other key = Fun Surprise!
     window.addEventListener('keydown', (e) => {
-      if (!started) {
+      if (!started && (e.code === 'Space' || e.code === 'Enter')) {
         startGame();
         return;
       }
+      if (!started) return;
       sfx.init();
-      const code = e.code;
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
         e.preventDefault();
       }
-      const wasDown = keys[code];
-      keys[code] = true;
+      if (e.code === 'Space' && !keys['Space']) sfx.playWhoosh();
+      keys[e.code] = true;
+    });
 
-      if (code === 'Space' && !wasDown) {
-        sfx.playWhoosh();
-      } else if (!wasDown && !['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'ShiftRight', 'MetaLeft', 'MetaRight', 'ControlLeft', 'AltLeft'].includes(code)) {
-        // Toddler keyboard-mash reward! Every random key press makes something fun happen!
-        const r = Math.random();
-        if (r < 0.45) {
-          doSplashTrick();
-        } else if (r < 0.72) {
-          cycleHat();
-        } else {
-          // Giant bubble fountain!
-          sfx.playBubblePop();
-          for (let i = 0; i < 6; i++) spawnPopBubble(rand(80, W - 80), H - 50, true);
+    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+    // =========================================================
+    // LEVEL CELEBRATION & HAZARD REACTIONS
+    // =========================================================
+    function triggerFamilyCelebration() {
+      celebrationTime = 3.8;
+      rainbowTimer = 4.6;
+      screenShake = 8;
+      sfx.playVictoryFanfare();
+      showBanner(`🎉 YAY ${FAMILY[activeWho].name.toUpperCase()}! LEVEL ${level} DONE! 🌈`, false, 3.4);
+
+      // Everyone leaps happily with hearts & rainbow confetti!
+      player.happyTimer = 3.5;
+      player.vy = -380;
+      spawnParticles(player.x, player.y, 45, { rainbow: true, maxSpeed: 330, minR: 5, maxR: 12, kind: 'star' });
+      familySwimmers.forEach(fs => {
+        fs.happyTimer = 3.5;
+        fs.vy = -320;
+        addFloatText(fs.x, fs.y - 45, `Yay ${FAMILY[activeWho].name}! 💛`, '#fef08a', 22);
+        spawnParticles(fs.x, fs.y, 18, { rainbow: true, kind: 'heart', maxSpeed: 200 });
+      });
+    }
+
+    function handleHazardHit(h) {
+      if (player.invulnTimer > 0 || celebrationTime > 0) return;
+
+      player.invulnTimer = 2.1;
+      player.hurtTimer = 1.75;
+      player.hurtType = h.kind === 'jelly' ? 'zap' : 'ink';
+      h.angryShake = 1.0;
+      screenShake = 12;
+
+      // Bounce safely away from the grumpy critter
+      const ang = Math.atan2(player.y - h.y, player.x - h.x);
+      player.vx = Math.cos(ang) * 320;
+      player.vy = Math.sin(ang) * 320;
+
+      // Clear setback: lose 1 snack from the basket (never below 0, no game over!)
+      if (snacksEaten > 0) {
+        snacksEaten--;
+        updateHUD('oops');
+      } else {
+        updateHUD('oops');
+      }
+
+      if (h.kind === 'jelly') {
+        sfx.playZap();
+        showBanner('⚡ BZZT! ZAPPY JELLYFISH! STAY AWAY! ⚡', true, 1.9);
+        addFloatText(player.x, player.y - 52, '⚡ OUCH! BZZT!', '#fef08a', 26);
+        spawnParticles(player.x, player.y, 26, { color: '#fde047', maxSpeed: 280, minR: 4, maxR: 9, kind: 'spark' });
+      } else {
+        sfx.playInkSplat();
+        showBanner('🖤 BLECH! YUCKY OCTOPUS INK! 🖤', true, 1.9);
+        addFloatText(player.x, player.y - 52, '😝 YUCK! INKY!', '#e9d5ff', 26);
+        spawnParticles(player.x, player.y, 28, { color: '#1e1b4b', maxSpeed: 260, minR: 6, maxR: 15, kind: 'dot' });
+        // Comical cartoon ink splats on the glass that wash away!
+        for (let i = 0; i < 4; i++) {
+          screenInkSplats.push({
+            x: rand(W * 0.2, W * 0.8),
+            y: rand(H * 0.25, H * 0.78),
+            r: rand(34, 62),
+            life: 2.5,
+            maxLife: 2.5,
+            seed: rand(0, 100)
+          });
         }
       }
-    });
 
-    window.addEventListener('keyup', (e) => {
-      keys[e.code] = false;
-    });
-
-    function popBubbleAt(idx) {
-      const b = popBubbles[idx];
-      popBubbles.splice(idx, 1);
-      sfx.playBubblePop();
-      score += 2;
-      addMeter(3);
-      updateHUD(true);
-      spawnParticles(b.x, b.y, 12, { rainbow: true, maxSpeed: 190, minR: 3, maxR: 7 });
+      // Family cheers Oliver on to shake it off!
+      if (familySwimmers.length > 0) {
+        const helper = familySwimmers[0];
+        addFloatText(helper.x, helper.y - 45, 'Watch out! ❤️', '#fbcfe8', 20);
+      }
     }
 
     // =========================================================
-    // WAVE SURFACE MATH
+    // WAVE SURFACE
     // =========================================================
     function getWaveY(x, t) {
-      return surfaceY
-        + Math.sin(x * 0.014 + t * 2.1) * 7
-        + Math.sin(x * 0.031 - t * 1.5) * 3.5;
+      return surfaceY + Math.sin(x * 0.015 + t * 2.0) * 6 + Math.sin(x * 0.032 - t * 1.4) * 3;
     }
 
     // =========================================================
-    // MAIN SIMULATION UPDATE
+    // MAIN UPDATE LOOP
     // =========================================================
     function update(dt) {
       time += dt;
 
       if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 28);
-      if (rainbowSkyTimer > 0) rainbowSkyTimer = Math.max(0, rainbowSkyTimer - dt);
-      if (shark.happyTimer > 0) shark.happyTimer = Math.max(0, shark.happyTimer - dt);
-      if (shark.flipSpin > 0) shark.flipSpin = Math.max(0, shark.flipSpin - dt * 11.5);
+      if (rainbowTimer > 0) rainbowTimer = Math.max(0, rainbowTimer - dt);
+      if (player.happyTimer > 0) player.happyTimer = Math.max(0, player.happyTimer - dt);
+      if (player.invulnTimer > 0) player.invulnTimer = Math.max(0, player.invulnTimer - dt);
+      if (player.hurtTimer > 0) {
+        player.hurtTimer = Math.max(0, player.hurtTimer - dt);
+        if (player.hurtTimer <= 0) player.hurtType = null;
+      }
 
       if (bannerTimer > 0) {
         bannerTimer -= dt;
-        if (bannerTimer <= 0) {
-          document.getElementById('banner').classList.remove('show');
+        if (bannerTimer <= 0) document.getElementById('banner').classList.remove('show');
+      }
+
+      // Celebration transition to next level
+      if (celebrationTime > 0) {
+        celebrationTime -= dt;
+        if (Math.random() < dt * 16) {
+          spawnParticles(rand(80, W - 80), rand(surfaceY, H - 80), 1, { rainbow: true, kind: 'star', maxSpeed: 120 });
+        }
+        if (celebrationTime <= 0) {
+          level++;
+          snacksEaten = 0;
+          updateHUD();
+          setupRound();
+          const z = ZONES[(level - 1) % ZONES.length];
+          showBanner(`🌊 Level ${level}: ${z.name}! Eat 10 Yummy Fish! 🐠`, false, 2.4);
         }
       }
 
-      // Rainbow Party Countdown
-      if (partyTime > 0) {
-        partyTime -= dt;
-        sfx.tickPartyMusic(dt);
-        if (Math.random() < dt * 18) {
-          spawnParticles(shark.x - Math.cos(shark.angle) * 40, shark.y - Math.sin(shark.angle) * 40, 1, {
-            rainbow: true, maxSpeed: 90, minR: 4, maxR: 9, kind: 'star'
-          });
-        }
-        if (Math.random() < dt * 2.6) {
-          spawnPlanktonRibbon(rand(100, W - 100), rand(surfaceY + 55, H - 100), 6, true);
-        }
-        updateHUD(false);
-        if (partyTime <= 0) {
-          partyTime = 0;
-          cycleZone(true);
-        }
-      }
+      if (started && celebrationTime <= 0) timeSinceLastEat += dt;
 
-      // ---- WHALE SHARK MOVEMENT ----
-      const wasInAir = shark.inAir;
-      const localWave = getWaveY(shark.x, time);
-      shark.inAir = shark.y < localWave - 6;
+      // ---- PLAYER WHALE SHARK MOVEMENT ----
+      const wasInAir = player.inAir;
+      const localWave = getWaveY(player.x, time);
+      player.inAir = player.y < localWave - 8;
 
-      // Breach & Re-entry Splashes!
-      if (!wasInAir && shark.inAir) {
-        // Launched out of water!
-        sfx.playSplash(true);
-        shark.vy = Math.min(shark.vy - 175, -360);
-        shark.happyTimer = 1.6;
-        rainbowSkyTimer = 4.2;
-        screenShake = 8;
-        score += 10;
-        addMeter(12);
-        updateHUD(true);
-        showBanner('🌈 MEGA JUMP!! 🐳', 1.7);
-        spawnParticles(shark.x, localWave, 32, {
-          color: '#e0f2fe', angle: -Math.PI / 2, spread: 1.1, minSpeed: 110, maxSpeed: 340, gravity: 460, minR: 4, maxR: 10
+      if (!wasInAir && player.inAir) {
+        sfx.playSplash();
+        player.vy = Math.min(player.vy - 150, -330);
+        player.happyTimer = 1.4;
+        rainbowTimer = 3.2;
+        spawnParticles(player.x, localWave, 26, {
+          color: '#e0f2fe', angle: -Math.PI / 2, spread: 1.1, minSpeed: 90, maxSpeed: 290, gravity: 430, minR: 4, maxR: 9
         });
-        // Scatter seagulls playfully
-        birds.forEach(b => { b.scared = 1.4; b.vy = -120; });
-      } else if (wasInAir && !shark.inAir) {
-        // Belly flop splash back into ocean!
-        sfx.playSplash(true);
-        screenShake = 11;
-        spawnParticles(shark.x, localWave, 36, {
-          color: '#ffffff', angle: -Math.PI / 2, spread: 1.35, minSpeed: 90, maxSpeed: 310, gravity: 420, minR: 4, maxR: 11
+      } else if (wasInAir && !player.inAir) {
+        sfx.playSplash();
+        spawnParticles(player.x, localWave, 28, {
+          color: '#ffffff', angle: -Math.PI / 2, spread: 1.3, minSpeed: 80, maxSpeed: 270, gravity: 400, minR: 4, maxR: 10
         });
-        // Send fizzy bubbles down into the water
-        for (let i = 0; i < 5; i++) {
-          spawnPopBubble(shark.x + rand(-70, 70), localWave + rand(25, 70), false);
-        }
       }
 
-      // Check keyboard steering
       let kx = 0, ky = 0;
       if (keys['ArrowLeft'] || keys['KeyA']) kx -= 1;
       if (keys['ArrowRight'] || keys['KeyD']) kx += 1;
       if (keys['ArrowUp'] || keys['KeyW']) ky -= 1;
       if (keys['ArrowDown'] || keys['KeyS']) ky += 1;
-
       const usingKeys = (kx !== 0 || ky !== 0);
-      const wantGulp = started && (pointer.down || gulpButtonHeld || keys['Space']);
-      shark.gulping = wantGulp;
 
-      // Auto-open mouth gently when near tasty snacks even without holding gulp
-      let nearSnack = false;
-      for (let i = 0; i < snacks.length; i++) {
-        if (dist(shark.x + Math.cos(shark.angle) * 48, shark.y + Math.sin(shark.angle) * 48, snacks[i].x, snacks[i].y) < 115) {
-          nearSnack = true;
+      player.gulping = started && (pointer.down || gulpButtonHeld || keys['Space']) && !player.hurtType;
+
+      // Auto-open cute mouth when close to yummy food!
+      let nearYummy = false;
+      for (const t of targets) {
+        if (dist(player.x + player.facing * 52, player.y, t.x, t.y) < 120) {
+          nearYummy = true;
           break;
         }
       }
-      const targetMouth = shark.gulping ? 1 : (nearSnack ? 0.65 : 0);
-      shark.mouthOpen += (targetMouth - shark.mouthOpen) * Math.min(1, dt * 11);
+      const wantMouth = player.hurtType ? 0 : (player.gulping ? 1 : (nearYummy ? 0.72 : 0));
+      player.mouthOpen += (wantMouth - player.mouthOpen) * Math.min(1, dt * 11);
 
-      const boostMult = (partyTime > 0 ? 1.45 : 1) * (shark.gulping ? 1.28 : 1);
-
+      const maxSpd = player.gulping ? 355 : 295;
       if (!started) {
-        // Gentle scenic figure-8 demo swim behind title screen
-        const tx = W * 0.5 + Math.cos(time * 0.65) * (W * 0.28);
-        const ty = H * 0.58 + Math.sin(time * 1.3) * (H * 0.16);
-        const dx = tx - shark.x;
-        const dy = ty - shark.y;
-        shark.vx += (dx * 1.8 - shark.vx) * dt * 3;
-        shark.vy += (dy * 1.8 - shark.vy) * dt * 3;
-      } else if (shark.inAir) {
-        // Arc gracefully through the sky!
-        shark.vy += 640 * dt;
-        if (usingKeys) shark.vx += kx * 260 * dt;
-        else if (pointer.active) shark.vx += clamp((pointer.x - shark.x) * 1.4, -220, 220) * dt;
-        shark.vx *= 0.992;
-      } else {
-        // Underwater smooth steering
-        const maxSpd = 340 * boostMult;
-        if (usingKeys) {
-          const len = Math.hypot(kx, ky) || 1;
-          const tvx = (kx / len) * maxSpd;
-          const tvy = (ky / len) * maxSpd;
-          shark.vx += (tvx - shark.vx) * Math.min(1, dt * 6.5);
-          shark.vy += (tvy - shark.vy) * Math.min(1, dt * 6.5);
-          pointer.active = false;
-        } else if (pointer.active) {
-          const dx = pointer.x - shark.x;
-          const dy = pointer.y - shark.y;
-          const d = Math.hypot(dx, dy);
-          if (d > 14) {
-            const desiredSpd = clamp(d * 2.7, 70, maxSpd);
-            const tvx = (dx / d) * desiredSpd;
-            const tvy = (dy / d) * desiredSpd;
-            shark.vx += (tvx - shark.vx) * Math.min(1, dt * 5.8);
-            shark.vy += (tvy - shark.vy) * Math.min(1, dt * 5.8);
-          } else {
-            shark.vx *= Math.pow(0.25, dt);
-            shark.vy *= Math.pow(0.25, dt);
-          }
+        const tx = W * 0.5 + Math.cos(time * 0.6) * (W * 0.26);
+        const ty = H * 0.62 + Math.sin(time * 1.2) * (H * 0.12);
+        player.vx += ((tx - player.x) * 1.7 - player.vx) * dt * 3;
+        player.vy += ((ty - player.y) * 1.7 - player.vy) * dt * 3;
+      } else if (player.inAir) {
+        player.vy += 600 * dt;
+        player.vx *= 0.99;
+      } else if (player.hurtTimer > 1.2) {
+        // Brief knockback slide
+        player.vx *= Math.pow(0.25, dt);
+        player.vy *= Math.pow(0.25, dt);
+      } else if (usingKeys) {
+        const len = Math.hypot(kx, ky) || 1;
+        player.vx += ((kx / len) * maxSpd - player.vx) * Math.min(1, dt * 6.5);
+        player.vy += ((ky / len) * maxSpd - player.vy) * Math.min(1, dt * 6.5);
+        pointer.active = false;
+      } else if (pointer.active) {
+        const dx = pointer.x - player.x;
+        const dy = pointer.y - player.y;
+        const d = Math.hypot(dx, dy);
+        if (d > 14) {
+          const spd = clamp(d * 2.6, 75, maxSpd);
+          player.vx += ((dx / d) * spd - player.vx) * Math.min(1, dt * 6.0);
+          player.vy += ((dy / d) * spd - player.vy) * Math.min(1, dt * 6.0);
         } else {
-          // Gentle cruising
-          shark.vx *= Math.pow(0.65, dt);
-          shark.vy *= Math.pow(0.65, dt);
+          player.vx *= Math.pow(0.22, dt);
+          player.vy *= Math.pow(0.22, dt);
         }
-
-        // Little upward breach assist if swimming briskly toward the surface!
-        if (shark.y < localWave + 42 && shark.vy < -150) {
-          shark.vy -= 260 * dt;
-        }
+      } else {
+        player.vx *= Math.pow(0.55, dt);
+        player.vy *= Math.pow(0.55, dt);
       }
 
-      shark.x += shark.vx * dt;
-      shark.y += shark.vy * dt;
+      player.x += player.vx * dt;
+      player.y += player.vy * dt;
 
-      // Soft bouncy borders so the shark never gets lost off-screen
-      const marginX = 48;
-      if (shark.x < marginX) { shark.x = marginX; shark.vx = Math.abs(shark.vx) * 0.5; }
-      if (shark.x > W - marginX) { shark.x = W - marginX; shark.vx = -Math.abs(shark.vx) * 0.5; }
-      if (shark.y < 32) { shark.y = 32; shark.vy = Math.abs(shark.vy) * 0.4; }
-      if (shark.y > H - 56) { shark.y = H - 56; shark.vy = -Math.abs(shark.vy) * 0.4; }
+      // Stay comfortably inside screen
+      player.x = clamp(player.x, 62, W - 62);
+      player.y = clamp(player.y, 38, H - 62);
 
-      shark.speed = Math.hypot(shark.vx, shark.vy);
-      if (shark.speed > 18) {
-        const desiredAngle = Math.atan2(shark.vy, shark.vx);
-        let diff = desiredAngle - shark.angle;
-        while (diff > Math.PI) diff -= Math.PI * 2;
-        while (diff < -Math.PI) diff += Math.PI * 2;
-        shark.angle += diff * Math.min(1, dt * 10);
+      // Smooth facing & gentle pitch tilt (never upside down!)
+      if (Math.abs(player.vx) > 22) {
+        player.facing = player.vx >= 0 ? 1 : -1;
       }
+      const targetPitch = clamp(player.vy / 420, -0.45, 0.45) * player.facing;
+      player.angle += (targetPitch - player.angle) * Math.min(1, dt * 9);
+      player.swimPhase += dt * (4.5 + Math.hypot(player.vx, player.vy) * 0.02);
 
-      // Tail swish & articulated spine kinematics
-      shark.tailPhase += dt * (4.2 + shark.speed * 0.028);
-      shark.segments[0].x = shark.x;
-      shark.segments[0].y = shark.y;
-      shark.segments[0].angle = shark.angle;
-
-      const segSpacing = 15.5;
-      for (let i = 1; i < NUM_SEGMENTS; i++) {
-        const prev = shark.segments[i - 1];
-        const curr = shark.segments[i];
-        const dx = curr.x - prev.x;
-        const dy = curr.y - prev.y;
-        let a = Math.atan2(dy, dx);
-        // Organic sinusoidal tail sway!
-        const swayAmp = (i / NUM_SEGMENTS) * (shark.inAir ? 0.08 : 0.16);
-        a += Math.sin(shark.tailPhase - i * 0.55) * swayAmp;
-        curr.x = prev.x + Math.cos(a) * segSpacing;
-        curr.y = prev.y + Math.sin(a) * segSpacing;
-        curr.angle = a + Math.PI;
-      }
-
-      // Swimming bubble trail
-      if (!shark.inAir && shark.speed > 110 && Math.random() < dt * (shark.gulping ? 20 : 8)) {
-        const tail = shark.segments[NUM_SEGMENTS - 1];
-        spawnParticles(tail.x, tail.y, 1, {
-          color: 'rgba(220,248,255,0.85)',
-          minSpeed: 10, maxSpeed: 40, vyBias: -45, minR: 2.5, maxR: 6, kind: 'bubble', minLife: 0.5, maxLife: 1.1
+      // Gentle swimming bubbles
+      if (!player.inAir && Math.hypot(player.vx, player.vy) > 90 && Math.random() < dt * 7) {
+        spawnParticles(player.x - player.facing * 68, player.y, 1, {
+          color: 'rgba(224,242,254,0.8)', minSpeed: 10, maxSpeed: 30, vyBias: -45, minR: 3, maxR: 6, kind: 'bubble'
         });
       }
 
-      // ---- MOUTH POSITION & BIG GULP VORTEX ----
-      const mouthX = shark.x + Math.cos(shark.angle) * 34;
-      const mouthY = shark.y + Math.sin(shark.angle) * 34;
-      const suctionRange = shark.gulping ? (partyTime > 0 ? 270 : 225) : 78;
+      // ---- FAMILY POD SWIMMERS (SWIM ALONGSIDE & CHEER!) ----
+      for (const fs of familySwimmers) {
+        fs.swimPhase += dt * 4.8;
+        if (fs.happyTimer > 0) fs.happyTimer = Math.max(0, fs.happyTimer - dt);
+        fs.cheerCooldown -= dt;
 
-      // ---- SNACKS (PLANKTON, KRILL, STARS, PEARLS) ----
-      for (let i = snacks.length - 1; i >= 0; i--) {
-        const s = snacks[i];
-        s.phase += dt * 4.5;
-        s.x += s.vx * dt;
-        s.y += (s.vy + Math.sin(s.phase) * 14) * dt;
+        const targetX = clamp(player.x - player.facing * 135 + Math.cos(time * 0.7 + fs.offsetAngle) * 58, 70, W - 70);
+        const targetY = clamp(player.y + Math.sin(time * 0.9 + fs.offsetAngle) * 85, surfaceY + 55, H - 78);
 
-        // Wrap gently horizontally
-        if (s.x < 24) { s.x = 24; s.vx = Math.abs(s.vx); }
-        if (s.x > W - 24) { s.x = W - 24; s.vx = -Math.abs(s.vx); }
-        if (s.y < surfaceY + 24) { s.y = surfaceY + 24; s.vy = Math.abs(s.vy); }
-        if (s.y > H - 55) { s.y = H - 55; s.vy = -Math.abs(s.vy); }
+        if (fs.y < getWaveY(fs.x, time) - 6) {
+          fs.vy += 580 * dt;
+        } else {
+          fs.vx += ((targetX - fs.x) * 1.9 - fs.vx) * Math.min(1, dt * 3.5);
+          fs.vy += ((targetY - fs.y) * 1.9 - fs.vy) * Math.min(1, dt * 3.5);
+        }
+        fs.x = clamp(fs.x + fs.vx * dt, 60, W - 60);
+        fs.y = clamp(fs.y + fs.vy * dt, 42, H - 62);
 
-        // Suction vortex pull!
-        const dx = mouthX - s.x;
-        const dy = mouthY - s.y;
+        if (Math.abs(fs.vx) > 15) fs.facing = fs.vx >= 0 ? 1 : -1;
+        const pPitch = clamp(fs.vy / 420, -0.35, 0.35) * fs.facing;
+        fs.angle += (pPitch - fs.angle) * Math.min(1, dt * 7);
+
+        // Occasional loving heart bubble!
+        if (started && fs.cheerCooldown <= 0) {
+          fs.cheerCooldown = rand(5.5, 9.5);
+          spawnParticles(fs.x, fs.y - 30, 2, { color: '#fb7185', vyBias: -45, minSpeed: 15, maxSpeed: 40, kind: 'heart', minR: 6, maxR: 9 });
+        }
+      }
+
+      // ---- YUMMY TARGETS (GOLDEN FISH, SHRIMP, STARS) ----
+      const mouthX = player.x + player.facing * 52;
+      const mouthY = player.y + Math.sin(player.angle) * 20;
+      const pullRadius = player.gulping ? 220 : 95;
+
+      for (let i = targets.length - 1; i >= 0; i--) {
+        const t = targets[i];
+        t.phase += dt * 4.8;
+        t.x += t.vx * dt;
+        t.y += (t.vy + Math.sin(t.phase) * 16) * dt;
+
+        if (t.x < 45) { t.x = 45; t.vx = Math.abs(t.vx); }
+        if (t.x > W - 45) { t.x = W - 45; t.vx = -Math.abs(t.vx); }
+        if (t.y < surfaceY + 42) { t.y = surfaceY + 42; t.vy = Math.abs(t.vy); }
+        if (t.y > H - 72) { t.y = H - 72; t.vy = -Math.abs(t.vy); }
+
+        // Gently swim away from hazards so targets stay clean & fair!
+        for (const h of hazards) {
+          const hd = dist(t.x, t.y, h.x, h.y);
+          if (hd < 85 && hd > 1) {
+            t.x += ((t.x - h.x) / hd) * 60 * dt;
+            t.y += ((t.y - h.y) / hd) * 60 * dt;
+          }
+        }
+
+        // Suction pull toward whale shark mouth!
+        const dx = mouthX - t.x;
+        const dy = mouthY - t.y;
         const d = Math.hypot(dx, dy);
 
-        if (d < suctionRange) {
-          const toSnackAngle = Math.atan2(-dy, -dx);
-          let angDiff = toSnackAngle - shark.angle;
-          while (angDiff > Math.PI) angDiff -= Math.PI * 2;
-          while (angDiff < -Math.PI) angDiff += Math.PI * 2;
+        if (started && !player.hurtType && d < pullRadius) {
+          const pull = player.gulping ? 540 : 230;
+          t.x += (dx / (d || 1)) * pull * dt;
+          t.y += (dy / (d || 1)) * pull * dt;
+        }
 
-          if (Math.abs(angDiff) < 1.15 || d < 75) {
-            const pull = shark.gulping ? 620 : 280;
-            // Spiral swirl toward mouth!
-            const swirlX = -dy / (d || 1) * (shark.gulping ? 110 : 20);
-            const swirlY = dx / (d || 1) * (shark.gulping ? 110 : 20);
-            s.x += ((dx / (d || 1)) * pull + swirlX) * dt;
-            s.y += ((dy / (d || 1)) * pull + swirlY) * dt;
-            s.sucked = true;
+        // EATEN!
+        if (started && celebrationTime <= 0 && !player.hurtType && (d < 46 || dist(player.x, player.y, t.x, t.y) < 52)) {
+          targets.splice(i, 1);
+          timeSinceLastEat = 0;
+          snacksEaten = Math.min(GOAL_COUNT, snacksEaten + 1);
+          sfx.playYummy(snacksEaten - 1);
+          player.happyTimer = 0.7;
+          updateHUD('pop');
+
+          spawnParticles(mouthX, mouthY, 16, { rainbow: true, maxSpeed: 210, minR: 4, maxR: 9, kind: 'star' });
+          const cheers = ['YUMMY! ⭐', 'CHOMP! 😋', 'NOM NOM! ✨', 'GREAT! 🌟'];
+          addFloatText(mouthX, mouthY - 26, cheers[snacksEaten % cheers.length], '#fef08a', 23);
+
+          // Family reacts happily every couple snacks!
+          if (snacksEaten % 3 === 0 && familySwimmers.length > 0) {
+            const cheerer = familySwimmers[snacksEaten % familySwimmers.length];
+            cheerer.happyTimer = 1.2;
+            addFloatText(cheerer.x, cheerer.y - 44, `Go ${FAMILY[activeWho].name}! 💛`, '#fde047', 19);
+            spawnParticles(cheerer.x, cheerer.y - 22, 4, { color: '#fb7185', kind: 'heart', maxSpeed: 90, vyBias: -40 });
           }
-        }
 
-        // GULPED!
-        if (d < 40) {
-          snacks.splice(i, 1);
-          if (started) {
-            sfx.playGulpNote();
-            const pts = s.kind === 'star' ? 5 : (s.kind === 'pearl' ? 4 : 1);
-            score += pts;
-            addMeter(s.kind === 'star' ? 6 : 2.5);
-            shark.happyTimer = 0.45;
-            updateHUD(true);
-            spawnParticles(mouthX, mouthY, 7, {
-              color: s.color, maxSpeed: 150, minR: 3, maxR: 6, kind: s.kind === 'star' ? 'star' : 'dot'
-            });
-          }
-        }
-      }
-
-      // Keep ocean generously filled with yummy snacks!
-      if (snacks.length < 22) {
-        spawnPlanktonRibbon();
-      }
-
-      // ---- BOUNCY JELLYFISH TRAMPOLINES ----
-      for (const j of jellies) {
-        j.phase += dt * 3.2;
-        if (j.squish > 0) j.squish = Math.max(0, j.squish - dt * 3.8);
-        if (j.cooldown > 0) j.cooldown -= dt;
-
-        j.x += j.vx * dt;
-        j.y += (j.vy + Math.sin(j.phase) * 20) * dt;
-        if (j.x < 55 || j.x > W - 55) j.vx *= -1;
-        if (j.y < surfaceY + 60 || j.y > H - 95) j.vy *= -1;
-
-        if (started && j.cooldown <= 0 && dist(shark.x, shark.y, j.x, j.y) < j.r + 36) {
-          j.squish = 1;
-          j.cooldown = 0.55;
-          sfx.playBoing();
-          screenShake = 6;
-          // Playful trampoline bounce — biases slightly upward for surprise sky jumps!
-          const ang = Math.atan2(shark.y - j.y, shark.x - j.x);
-          shark.vx = Math.cos(ang) * 340;
-          shark.vy = Math.min(Math.sin(ang) * 340 - 160, -240);
-          shark.happyTimer = 0.9;
-          score += 5;
-          addMeter(7);
-          updateHUD(true);
-          spawnParticles(j.x, j.y, 16, { color: j.color, maxSpeed: 240, minR: 4, maxR: 9, kind: 'star' });
-        }
-      }
-
-      // ---- SQUEAKY PUFFERFISH ----
-      for (const p of puffers) {
-        if (p.cooldown > 0) p.cooldown -= dt;
-        if (p.puffTimer > 0) {
-          p.puffTimer -= dt;
-          p.puff += (1 - p.puff) * Math.min(1, dt * 14);
-          p.spin += dt * 9;
-        } else {
-          p.puff += (0 - p.puff) * Math.min(1, dt * 6);
-          p.spin *= 0.9;
-        }
-
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        p.vx *= Math.pow(0.75, dt);
-        p.vy *= Math.pow(0.75, dt);
-        if (Math.hypot(p.vx, p.vy) < 34) {
-          p.vx += (p.vx >= 0 ? 1 : -1) * 45 * dt;
-        }
-        if (p.x < 55) { p.x = 55; p.vx = Math.abs(p.vx); }
-        if (p.x > W - 55) { p.x = W - 55; p.vx = -Math.abs(p.vx); }
-        if (p.y < surfaceY + 60) { p.y = surfaceY + 60; p.vy = Math.abs(p.vy); }
-        if (p.y > H - 85) { p.y = H - 85; p.vy = -Math.abs(p.vy); }
-
-        const currR = p.r * (1 + p.puff * 1.45);
-        if (started && p.cooldown <= 0 && dist(shark.x, shark.y, p.x, p.y) < currR + 38) {
-          p.puffTimer = 2.4;
-          p.cooldown = 0.8;
-          sfx.playPufferPoof();
-          const ang = Math.atan2(p.y - shark.y, p.x - shark.x);
-          p.vx = Math.cos(ang) * 320;
-          p.vy = Math.sin(ang) * 280;
-          score += 5;
-          addMeter(8);
-          updateHUD(true);
-          spawnParticles(p.x, p.y, 14, { color: '#fef08a', maxSpeed: 220, kind: 'star' });
-          // Pops out bonus krill & bubbles!
-          for (let k = 0; k < 3; k++) spawnPopBubble(p.x + rand(-20, 20), p.y + rand(-20, 20), false);
-        }
-      }
-
-      // ---- SEABED TREASURE CHESTS & GIANT CLAMS ----
-      for (const c of chests) {
-        if (c.cooldown > 0) {
-          c.cooldown -= dt;
-          if (c.cooldown <= 0) c.open = 0;
-        }
-        const cy = H - 46;
-        if (started && c.cooldown <= 0 && dist(shark.x, shark.y, c.x, cy) < 68) {
-          c.open = 1;
-          c.cooldown = 9.0;
-          sfx.playFanfare();
-          screenShake = 7;
-          score += 15;
-          addMeter(16);
-          updateHUD(true);
-          showBanner(c.kind === 'chest' ? '💎 TREASURE TIME!! 💎' : '🦪 GIANT PEARL!! 🦪', 1.8);
-          // Volcano of pearls & stars!
-          for (let k = 0; k < 9; k++) {
-            snacks.push({
-              x: c.x + rand(-25, 25),
-              y: cy - 20,
-              vx: rand(-90, 90),
-              vy: rand(-130, -55),
-              r: 12,
-              kind: k % 2 === 0 ? 'pearl' : 'star',
-              color: k % 2 === 0 ? '#fdf4ff' : '#fde047',
-              phase: rand(0, 6),
-              sucked: false
-            });
-          }
-          spawnParticles(c.x, cy - 18, 28, { rainbow: true, angle: -Math.PI / 2, spread: 1.0, maxSpeed: 280, kind: 'star' });
-          if (Math.random() < 0.55) addBuddy();
-        }
-      }
-
-      // ---- BUBBLE GEYSERS (LAUNCH ELEVATORS!) ----
-      for (const g of geysers) {
-        g.timer -= dt;
-        if (g.timer <= 0) {
-          g.active = !g.active;
-          g.timer = g.active ? rand(3.2, 5.0) : rand(3.5, 6.0);
-        }
-        if (g.active) {
-          if (Math.random() < dt * 16) {
-            spawnParticles(g.x + rand(-18, 18), H - 30, 1, {
-              color: 'rgba(210, 245, 255, 0.85)',
-              angle: -Math.PI / 2, spread: 0.2, minSpeed: 180, maxSpeed: 310, minR: 4, maxR: 11, kind: 'bubble', minLife: 0.9, maxLife: 1.6
-            });
-          }
-          // Ride the geyser straight up!
-          if (started && Math.abs(shark.x - g.x) < 48 && !shark.inAir) {
-            shark.vy -= 760 * dt;
-            if (Math.random() < dt * 5) sfx.playBubblePop();
+          if (snacksEaten >= GOAL_COUNT) {
+            triggerFamilyCelebration();
+          } else {
+            spawnYummyTarget(true);
           }
         }
       }
 
-      // ---- BIG POPPABLE RAINBOW BUBBLES ----
-      for (let i = popBubbles.length - 1; i >= 0; i--) {
-        const b = popBubbles[i];
-        b.phase += dt * 3;
-        b.life -= dt;
-        b.x += (b.vx + Math.sin(b.phase) * 26) * dt;
-        b.y += b.vy * dt;
+      if (targets.length < 5 && celebrationTime <= 0) {
+        spawnYummyTarget(true);
+      }
 
-        if (b.y < surfaceY - 12 || b.life <= 0) {
-          popBubbles.splice(i, 1);
-          continue;
+      // ---- GRUMPY HAZARDS (ANGRY JELLYFISH & GRUMPY OCTOPUS) ----
+      for (const h of hazards) {
+        h.phase += dt * 3.8;
+        if (h.angryShake > 0) h.angryShake = Math.max(0, h.angryShake - dt * 2.5);
+
+        h.x += h.vx * dt;
+        h.y += (h.vy + Math.sin(h.phase) * 18) * dt;
+
+        if (h.x < 68) { h.x = 68; h.vx = Math.abs(h.vx); }
+        if (h.x > W - 68) { h.x = W - 68; h.vx = -Math.abs(h.vx); }
+        if (h.y < surfaceY + 68) { h.y = surfaceY + 68; h.vy = Math.abs(h.vy); }
+        if (h.y > H - 88) { h.y = H - 88; h.vy = -Math.abs(h.vy); }
+
+        // Ambient warning spark / ink puff
+        if (h.kind === 'jelly' && Math.random() < dt * 4) {
+          spawnParticles(h.x + rand(-24, 24), h.y + rand(-10, 26), 1, {
+            color: '#fde047', minSpeed: 18, maxSpeed: 48, minR: 2.5, maxR: 4.5, kind: 'spark', minLife: 0.25, maxLife: 0.45
+          });
+        } else if (h.kind === 'octopus' && Math.random() < dt * 2.5) {
+          spawnParticles(h.x + rand(-18, 18), h.y + 18, 1, {
+            color: 'rgba(30, 20, 55, 0.72)', minSpeed: 10, maxSpeed: 30, vyBias: 10, minR: 4, maxR: 8, kind: 'dot', minLife: 0.45, maxLife: 0.8
+          });
         }
-        if (started && dist(shark.x, shark.y, b.x, b.y) < b.r + 36) {
-          popBubbleAt(i);
+
+        if (started && celebrationTime <= 0) {
+          const d = dist(player.x, player.y, h.x, h.y);
+          // Shake & warn if getting close!
+          if (d < h.r + 95 && d >= h.r + 34) {
+            h.angryShake = Math.max(h.angryShake, 0.45);
+            if (player.gulping && performance.now() - lastWarnSound > 650) {
+              sfx.playWarningBuzz();
+              lastWarnSound = performance.now();
+            }
+          }
+          // Hit / Ate grumpy critter!
+          if (d < h.r + 36) {
+            handleHazardHit(h);
+          }
         }
       }
 
-      // ---- OCEAN BUDDIES PARADE ----
-      for (let i = 0; i < buddies.length; i++) {
-        const b = buddies[i];
-        b.phase += dt * 5;
-        const leader = i === 0 ? shark.segments[NUM_SEGMENTS - 1] : buddies[i - 1];
-        const targetX = leader.x - Math.cos(leader.angle || shark.angle) * 44;
-        const targetY = leader.y - Math.sin(leader.angle || shark.angle) * 44 + Math.sin(b.phase) * 14;
-        const dx = targetX - b.x;
-        const dy = targetY - b.y;
-        b.vx += (dx * 4.2 - b.vx) * Math.min(1, dt * 6);
-        b.vy += (dy * 4.2 - b.vy) * Math.min(1, dt * 6);
-        b.x += b.vx * dt;
-        b.y += b.vy * dt;
-        if (Math.hypot(b.vx, b.vy) > 10) {
-          b.angle = Math.atan2(b.vy, b.vx);
-        }
-      }
-
-      // ---- BACKGROUND AMBIENT LIFE ----
-      for (const f of bgFish) {
-        f.phase += dt * 3;
-        f.x += f.vx * dt;
-        f.y += Math.sin(f.phase) * 10 * dt;
-        if (f.x < -80) f.x = W + 80;
-        if (f.x > W + 80) f.x = -80;
-      }
-
+      // ---- CLOUDS, PARTICLES, INK SPLATS, FLOAT TEXTS ----
       for (const c of clouds) {
         c.x += c.speed * dt;
-        if (c.x > W + 110) c.x = -110;
+        if (c.x > W + 100) c.x = -100;
       }
 
-      for (const b of birds) {
-        b.wing += dt * (b.scared > 0 ? 18 : 7);
-        if (b.scared > 0) {
-          b.scared -= dt;
-          b.vy += 120 * dt;
-        } else {
-          b.vy = Math.sin(time * 2 + b.x * 0.01) * 10;
-        }
-        b.x += b.vx * (b.scared > 0 ? 2.2 : 1) * dt;
-        b.y = clamp(b.y + b.vy * dt, 18, surfaceY - 26);
-        if (b.x < -50) b.x = W + 50;
-        if (b.x > W + 50) b.x = -50;
-      }
-
-      // ---- PARTICLES ----
       for (let i = particles.length - 1; i >= 0; i--) {
-        const pt = particles[i];
-        pt.life -= dt;
-        if (pt.life <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
-        pt.vy += pt.gravity * dt;
-        pt.x += pt.vx * dt;
-        pt.y += pt.vy * dt;
-        pt.vx *= 0.97;
+        const p = particles[i];
+        p.life -= dt;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        p.vy += p.gravity * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vx *= 0.96;
+      }
+
+      for (let i = screenInkSplats.length - 1; i >= 0; i--) {
+        const s = screenInkSplats[i];
+        s.life -= dt;
+        s.y += 14 * dt; // drips down slightly
+        if (s.life <= 0) screenInkSplats.splice(i, 1);
+      }
+
+      for (let i = floatTexts.length - 1; i >= 0; i--) {
+        const ft = floatTexts[i];
+        ft.life -= dt;
+        ft.y -= 42 * dt;
+        if (ft.life <= 0) floatTexts.splice(i, 1);
       }
     }
 
     // =========================================================
-    // RENDERING (VIBRANT STORYBOOK OCEAN ART)
+    // RENDERING HELPERS
     // =========================================================
-    function drawStarShape(x, y, r, spikes = 5) {
+    function drawStar(x, y, r, spikes = 5) {
       let rot = -Math.PI / 2;
       const step = Math.PI / spikes;
       ctx.beginPath();
@@ -1765,984 +1577,886 @@
       ctx.fill();
     }
 
-    function drawSkyAndWater(z) {
+    function drawHeart(x, y, s) {
+      ctx.beginPath();
+      ctx.moveTo(x, y + s * 0.35);
+      ctx.bezierCurveTo(x - s, y - s * 0.35, x - s * 0.55, y - s * 1.1, x, y - s * 0.4);
+      ctx.bezierCurveTo(x + s * 0.55, y - s * 1.1, x + s, y - s * 0.35, x, y + s * 0.35);
+      ctx.fill();
+    }
+
+    function drawSkyAndOcean() {
+      const z = ZONES[(level - 1) % ZONES.length];
+
       // Sky
       const skyGrad = ctx.createLinearGradient(0, 0, 0, surfaceY + 12);
       skyGrad.addColorStop(0, z.skyTop);
       skyGrad.addColorStop(1, z.skyBot);
       ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, W, surfaceY + 20);
+      ctx.fillRect(0, 0, W, surfaceY + 18);
 
-      // Sun or Moon & Stars
-      if (z.glowMode) {
-        // Twinkling sky stars + crescent moon
-        for (let i = 0; i < 24; i++) {
-          const sx = ((i * 137) % W);
-          const sy = 14 + ((i * 43) % Math.max(20, surfaceY - 30));
-          const tw = 0.45 + 0.55 * Math.sin(time * 3 + i);
-          ctx.fillStyle = `rgba(255, 250, 200, ${tw})`;
-          ctx.beginPath();
-          ctx.arc(sx, sy, 1.8 + (i % 2), 0, Math.PI * 2);
-          ctx.fill();
+      // Sun or Moon
+      if (z.night) {
+        for (let i = 0; i < 20; i++) {
+          const sx = (i * 149) % W;
+          const sy = 14 + ((i * 39) % Math.max(20, surfaceY - 30));
+          ctx.fillStyle = `rgba(255, 250, 210, ${0.4 + 0.55 * Math.sin(time * 3 + i)})`;
+          ctx.beginPath(); ctx.arc(sx, sy, 2, 0, Math.PI * 2); ctx.fill();
         }
         ctx.fillStyle = '#fef9c3';
-        ctx.beginPath();
-        ctx.arc(W - 85, 52, 26, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = z.skyTop;
-        ctx.beginPath();
-        ctx.arc(W - 75, 46, 22, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(W - 85, 48, 22, 0, Math.PI * 2); ctx.fill();
       } else {
-        // Warm glowing sun
-        const sunX = W - 95, sunY = 50;
-        const glow = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 72);
-        glow.addColorStop(0, 'rgba(255, 250, 180, 1)');
-        glow.addColorStop(0.45, 'rgba(253, 224, 71, 0.55)');
-        glow.addColorStop(1, 'rgba(253, 224, 71, 0)');
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(sunX, sunY, 72, 0, Math.PI * 2);
-        ctx.fill();
+        const g = ctx.createRadialGradient(W - 88, 46, 8, W - 88, 46, 62);
+        g.addColorStop(0, '#fef9c3');
+        g.addColorStop(0.5, 'rgba(253,224,71,0.5)');
+        g.addColorStop(1, 'rgba(253,224,71,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(W - 88, 46, 62, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Rainbow Arc after a Breach Jump!
-      if (rainbowSkyTimer > 0) {
-        const alpha = Math.min(0.72, rainbowSkyTimer * 0.45);
-        const rColors = ['#ff595e', '#ff924c', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93'];
+      // Rainbow Arc on Jump / Celebration
+      if (rainbowTimer > 0) {
+        const cols = ['#ff595e', '#ff924c', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93'];
         ctx.save();
-        ctx.globalAlpha = alpha;
-        rColors.forEach((col, idx) => {
-          ctx.strokeStyle = col;
+        ctx.globalAlpha = Math.min(0.72, rainbowTimer * 0.45);
+        cols.forEach((c, idx) => {
+          ctx.strokeStyle = c;
           ctx.lineWidth = 7;
           ctx.beginPath();
-          ctx.arc(W * 0.5, surfaceY + 22, 130 - idx * 8, Math.PI, 0);
+          ctx.arc(W * 0.5, surfaceY + 18, 130 - idx * 8, Math.PI, 0);
           ctx.stroke();
         });
         ctx.restore();
       }
 
-      // Fluffy Clouds
-      ctx.fillStyle = z.glowMode ? 'rgba(196, 181, 253, 0.25)' : 'rgba(255, 255, 255, 0.85)';
+      // Clouds
+      ctx.fillStyle = z.night ? 'rgba(196,181,253,0.22)' : 'rgba(255,255,255,0.85)';
       for (const c of clouds) {
         ctx.save();
         ctx.translate(c.x, c.y);
         ctx.scale(c.scale, c.scale);
         ctx.beginPath();
-        ctx.arc(0, 0, 18, 0, Math.PI * 2);
-        ctx.arc(18, -6, 22, 0, Math.PI * 2);
-        ctx.arc(38, 0, 16, 0, Math.PI * 2);
-        ctx.arc(18, 6, 18, 0, Math.PI * 2);
+        ctx.arc(0, 0, 16, 0, Math.PI * 2);
+        ctx.arc(17, -5, 20, 0, Math.PI * 2);
+        ctx.arc(35, 0, 15, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
 
-      // Friendly Seagulls
-      ctx.strokeStyle = z.glowMode ? '#e0e7ff' : '#ffffff';
-      ctx.lineWidth = 2.6;
-      ctx.lineCap = 'round';
-      for (const b of birds) {
-        const flap = Math.sin(b.wing) * 6;
-        ctx.beginPath();
-        ctx.moveTo(b.x - 10, b.y + flap);
-        ctx.quadraticCurveTo(b.x - 4, b.y - 5, b.x, b.y);
-        ctx.quadraticCurveTo(b.x + 4, b.y - 5, b.x + 10, b.y + flap);
-        ctx.stroke();
-      }
-
-      // Ocean Body with animated surface wave
-      const waterGrad = ctx.createLinearGradient(0, surfaceY, 0, H);
-      waterGrad.addColorStop(0, z.waterTop);
-      waterGrad.addColorStop(0.55, z.waterMid);
-      waterGrad.addColorStop(1, z.waterBot);
-
-      ctx.fillStyle = waterGrad;
+      // Ocean Body
+      const wGrad = ctx.createLinearGradient(0, surfaceY, 0, H);
+      wGrad.addColorStop(0, z.waterTop);
+      wGrad.addColorStop(0.55, z.waterMid);
+      wGrad.addColorStop(1, z.waterBot);
+      ctx.fillStyle = wGrad;
       ctx.beginPath();
       ctx.moveTo(0, H);
-      ctx.lineTo(0, getWaveY(0, time));
-      for (let x = 0; x <= W; x += 18) {
-        ctx.lineTo(x, getWaveY(x, time));
-      }
+      for (let x = 0; x <= W; x += 18) ctx.lineTo(x, getWaveY(x, time));
       ctx.lineTo(W, H);
       ctx.closePath();
       ctx.fill();
 
-      // Sunbeams (God Rays)
-      ctx.save();
+      // Soft Sunbeams
       ctx.fillStyle = z.rayColor;
-      for (let i = 0; i < 6; i++) {
-        const rx = (W / 6) * i + Math.sin(time * 0.45 + i) * 40 + 40;
+      for (let i = 0; i < 5; i++) {
+        const rx = (W / 5) * i + Math.sin(time * 0.4 + i) * 35 + 45;
         ctx.beginPath();
-        ctx.moveTo(rx - 22, surfaceY + 4);
-        ctx.lineTo(rx + 28, surfaceY + 4);
-        ctx.lineTo(rx + 125, H);
-        ctx.lineTo(rx - 45, H);
+        ctx.moveTo(rx - 18, surfaceY + 4);
+        ctx.lineTo(rx + 26, surfaceY + 4);
+        ctx.lineTo(rx + 110, H);
+        ctx.lineTo(rx - 40, H);
         ctx.closePath();
         ctx.fill();
       }
-      ctx.restore();
 
-      // Sparkling surface foam ribbon
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      // Sparkling Wave Line
+      ctx.strokeStyle = 'rgba(255,255,255,0.75)';
       ctx.lineWidth = 4;
       ctx.beginPath();
       for (let x = 0; x <= W; x += 16) {
         const wy = getWaveY(x, time);
-        if (x === 0) ctx.moveTo(x, wy);
-        else ctx.lineTo(x, wy);
+        if (x === 0) ctx.moveTo(x, wy); else ctx.lineTo(x, wy);
       }
       ctx.stroke();
-    }
 
-    function drawBackgroundLife(z) {
-      // Distant silhouettes of friendly fish & giant manta ray
-      ctx.save();
-      for (const f of bgFish) {
-        ctx.save();
-        ctx.translate(f.x, f.y);
-        if (f.vx < 0) ctx.scale(-1, 1);
-        ctx.fillStyle = z.glowMode ? 'rgba(96, 165, 250, 0.2)' : 'rgba(255, 255, 255, 0.14)';
-        if (f.isManta) {
-          const flap = Math.sin(f.phase * 1.4) * 14;
-          ctx.beginPath();
-          ctx.moveTo(28, 0);
-          ctx.quadraticCurveTo(4, -36 - flap, -16, -6);
-          ctx.lineTo(-42, 0);
-          ctx.lineTo(-16, 6);
-          ctx.quadraticCurveTo(4, 36 + flap, 28, 0);
-          ctx.fill();
-        } else {
-          ctx.beginPath();
-          ctx.ellipse(0, 0, f.size, f.size * 0.52, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.beginPath();
-          ctx.moveTo(-f.size * 0.8, 0);
-          ctx.lineTo(-f.size * 1.45, -f.size * 0.48);
-          ctx.lineTo(-f.size * 1.45, f.size * 0.48);
-          ctx.closePath();
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-      ctx.restore();
-
-      // Sandy Ocean Floor
-      const sandGrad = ctx.createLinearGradient(0, H - 68, 0, H);
-      sandGrad.addColorStop(0, z.sandTop);
-      sandGrad.addColorStop(1, z.sandBot);
-      ctx.fillStyle = sandGrad;
+      // Clean Sandy Seabed
+      const sGrad = ctx.createLinearGradient(0, H - 56, 0, H);
+      sGrad.addColorStop(0, z.sandTop);
+      sGrad.addColorStop(1, z.sandBot);
+      ctx.fillStyle = sGrad;
       ctx.beginPath();
       ctx.moveTo(0, H);
-      for (let x = 0; x <= W; x += 30) {
-        ctx.lineTo(x, H - 36 + Math.sin(x * 0.014) * 9);
-      }
+      for (let x = 0; x <= W; x += 32) ctx.lineTo(x, H - 32 + Math.sin(x * 0.015) * 7);
       ctx.lineTo(W, H);
       ctx.closePath();
       ctx.fill();
 
-      // Swaying Kelp & Corals
+      // Soft Swaying Kelp & Corals
       for (const k of kelp) {
-        const baseY = H - 30 + Math.sin(k.x * 0.014) * 7;
-        const col = z.coralPalette[k.colorIdx % z.coralPalette.length];
+        const by = H - 26 + Math.sin(k.x * 0.015) * 6;
+        ctx.lineCap = 'round';
         if (k.type === 'kelp') {
-          ctx.strokeStyle = z.glowMode ? '#2dd4bf' : '#10b981';
-          ctx.lineWidth = 10;
-          ctx.lineCap = 'round';
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.75)';
+          ctx.lineWidth = 9;
+          const sw = Math.sin(time * 1.7 + k.phase) * 16;
           ctx.beginPath();
-          ctx.moveTo(k.x, baseY);
-          const sway1 = Math.sin(time * 1.8 * k.sway + k.phase) * 18;
-          const sway2 = Math.sin(time * 1.8 * k.sway + k.phase + 1.2) * 26;
-          ctx.bezierCurveTo(
-            k.x + sway1, baseY - k.height * 0.35,
-            k.x - sway1 * 0.6, baseY - k.height * 0.7,
-            k.x + sway2, baseY - k.height
-          );
+          ctx.moveTo(k.x, by);
+          ctx.quadraticCurveTo(k.x + sw, by - k.h * 0.5, k.x - sw * 0.5, by - k.h);
           ctx.stroke();
         } else {
-          // Cute branching coral
-          ctx.strokeStyle = col;
-          ctx.lineWidth = 9;
-          ctx.lineCap = 'round';
-          const ch = k.height * 0.48;
+          ctx.strokeStyle = k.color;
+          ctx.lineWidth = 8;
+          const ch = k.h * 0.45;
           ctx.beginPath();
-          ctx.moveTo(k.x, baseY);
-          ctx.lineTo(k.x, baseY - ch);
-          ctx.moveTo(k.x, baseY - ch * 0.45);
-          ctx.lineTo(k.x - 16, baseY - ch * 0.82);
-          ctx.moveTo(k.x, baseY - ch * 0.55);
-          ctx.lineTo(k.x + 17, baseY - ch * 0.9);
+          ctx.moveTo(k.x, by); ctx.lineTo(k.x, by - ch);
+          ctx.moveTo(k.x, by - ch * 0.5); ctx.lineTo(k.x - 14, by - ch * 0.85);
+          ctx.moveTo(k.x, by - ch * 0.55); ctx.lineTo(k.x + 14, by - ch * 0.9);
           ctx.stroke();
         }
       }
+    }
 
-      // Bubble Geyser Vents
-      for (const g of geysers) {
-        const by = H - 32;
-        ctx.fillStyle = g.active ? '#38bdf8' : '#475569';
-        ctx.beginPath();
-        ctx.ellipse(g.x, by, 24, 9, 0, 0, Math.PI * 2);
-        ctx.fill();
-        if (g.active) {
-          const beam = ctx.createLinearGradient(0, surfaceY, 0, by);
-          beam.addColorStop(0, 'rgba(186, 230, 253, 0.04)');
-          beam.addColorStop(1, 'rgba(186, 230, 253, 0.28)');
-          ctx.fillStyle = beam;
-          ctx.fillRect(g.x - 26, surfaceY, 52, by - surfaceY);
-        }
-      }
-
-      // Treasure Chests & Giant Clams
-      for (const c of chests) {
-        const cy = H - 40;
+    // =========================================================
+    // SUPER CLEAR YUMMY TARGETS (BRIGHT GLOWING GOLDEN SNACKS!)
+    // =========================================================
+    function drawYummyTargets() {
+      for (const t of targets) {
         ctx.save();
-        ctx.translate(c.x, cy);
-        if (c.kind === 'chest') {
-          // Glow if ready!
-          if (c.cooldown <= 0) {
-            const g = ctx.createRadialGradient(0, -10, 4, 0, -10, 48);
-            g.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
-            g.addColorStop(1, 'rgba(253, 224, 71, 0)');
-            ctx.fillStyle = g;
+        ctx.translate(t.x, t.y);
+        const bob = 1 + Math.sin(t.phase * 1.3) * 0.09;
+        ctx.scale(bob, bob);
+
+        // Bright friendly golden/mint "EAT ME!" sparkle halo
+        const halo = ctx.createRadialGradient(0, 0, 6, 0, 0, t.r + 18);
+        halo.addColorStop(0, 'rgba(254, 240, 138, 0.62)');
+        halo.addColorStop(0.65, 'rgba(74, 222, 128, 0.22)');
+        halo.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath(); ctx.arc(0, 0, t.r + 18, 0, Math.PI * 2); ctx.fill();
+
+        // Pulsing dashed sunny ring
+        ctx.strokeStyle = 'rgba(254, 249, 195, 0.72)';
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.arc(0, 0, t.r + 7 + Math.sin(t.phase * 1.6) * 2.5, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (t.kind === 'star') {
+          ctx.fillStyle = '#fde047';
+          ctx.strokeStyle = '#fff';
+          ctx.lineWidth = 2.5;
+          drawStar(0, 0, t.r, 5);
+          ctx.stroke();
+          // Cute kawaii eyes & smile
+          ctx.fillStyle = '#451a03';
+          ctx.beginPath(); ctx.arc(-4.5, -1, 2.3, 0, Math.PI * 2); ctx.arc(4.5, -1, 2.3, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#451a03'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 2, 3.5, 0.15, Math.PI - 0.15); ctx.stroke();
+        } else if (t.kind === 'shrimp') {
+          if (t.vx < 0) ctx.scale(-1, 1);
+          // Adorable bright coral-pink plump shrimp/krill!
+          ctx.fillStyle = '#fb7185';
+          ctx.strokeStyle = '#fff';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 19, 11, 0, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          // Little tail fan
+          ctx.fillStyle = '#fda4af';
+          ctx.beginPath();
+          ctx.moveTo(-17, 0); ctx.lineTo(-27, -8); ctx.lineTo(-27, 8); ctx.closePath(); ctx.fill();
+          // Cute stripes
+          ctx.strokeStyle = '#fff1f2'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(-5, -9); ctx.lineTo(-5, 9); ctx.moveTo(2, -10); ctx.lineTo(2, 10); ctx.stroke();
+          // Big happy eye
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(10, -2, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(11.3, -2, 2.4, 0, Math.PI * 2); ctx.fill();
+        } else {
+          if (t.vx < 0) ctx.scale(-1, 1);
+          // Bright Sunny Golden Fish!
+          const wag = Math.sin(t.phase * 2.2) * 4;
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.moveTo(-14, 0); ctx.lineTo(-28, -12 + wag); ctx.lineTo(-24, wag * 0.4); ctx.lineTo(-28, 12 + wag); ctx.closePath();
+          ctx.fill();
+          // Plump golden body
+          const fg = ctx.createRadialGradient(4, -4, 2, 0, 0, 20);
+          fg.addColorStop(0, '#fef08a');
+          fg.addColorStop(0.65, '#fbbf24');
+          fg.addColorStop(1, '#f59e0b');
+          ctx.fillStyle = fg;
+          ctx.strokeStyle = '#fff';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 19, 13, 0, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          // Top fin
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath(); ctx.moveTo(-5, -12); ctx.quadraticCurveTo(2, -21, 9, -11); ctx.fill();
+          // Big happy eye + smile
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(9, -3, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(10.5, -3, 2.7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(11.3, -4.2, 1, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.arc(12, 3, 4, 0.2, Math.PI - 0.3); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    // Helpful gentle golden pointer arrow if Oliver hasn't eaten in 2.5s!
+    function drawGuideArrow() {
+      if (!started || celebrationTime > 0 || timeSinceLastEat < 2.2 || targets.length === 0) return;
+      let nearest = targets[0];
+      let bestD = dist(player.x, player.y, nearest.x, nearest.y);
+      for (const t of targets) {
+        const d = dist(player.x, player.y, t.x, t.y);
+        if (d < bestD) { bestD = d; nearest = t; }
+      }
+      if (bestD < 120) return;
+
+      const ang = Math.atan2(nearest.y - player.y, nearest.x - player.x);
+      const ax = player.x + Math.cos(ang) * 95;
+      const ay = player.y + Math.sin(ang) * 95;
+      const pulse = 1 + Math.sin(time * 7) * 0.16;
+
+      ctx.save();
+      ctx.translate(ax, ay);
+      ctx.rotate(ang);
+      ctx.scale(pulse, pulse);
+      ctx.fillStyle = '#fde047';
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(18, 0);
+      ctx.lineTo(-8, -13);
+      ctx.lineTo(-3, 0);
+      ctx.lineTo(-8, 13);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // =========================================================
+    // UNMISTAKABLE ANGRY HAZARDS (STAY AWAY!! ⚡🪼 & 😡🐙)
+    // =========================================================
+    function drawHazards() {
+      for (const h of hazards) {
+        ctx.save();
+        const shakeX = h.angryShake > 0 ? rand(-5, 5) * h.angryShake : 0;
+        const shakeY = h.angryShake > 0 ? rand(-5, 5) * h.angryShake : 0;
+        ctx.translate(h.x + shakeX, h.y + shakeY);
+
+        // Pulsing RED DANGER WARNING HALO (unmistakably "STAY AWAY!")
+        const warnPulse = 0.55 + 0.35 * Math.sin(time * 7 + h.phase);
+        const dangerGrad = ctx.createRadialGradient(0, 0, h.r * 0.4, 0, 0, h.r + 24);
+        dangerGrad.addColorStop(0, `rgba(239, 68, 68, ${0.42 * warnPulse})`);
+        dangerGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+        ctx.fillStyle = dangerGrad;
+        ctx.beginPath(); ctx.arc(0, 0, h.r + 24, 0, Math.PI * 2); ctx.fill();
+
+        ctx.strokeStyle = `rgba(254, 202, 202, ${0.65 * warnPulse})`;
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([7, 6]);
+        ctx.beginPath();
+        ctx.arc(0, 0, h.r + 12, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (h.kind === 'jelly') {
+          // ---- ANGRY ZAPPY JELLYFISH! ----
+          const sx = 1 + Math.sin(h.phase * 1.3) * 0.08;
+          const sy = 1 - Math.sin(h.phase * 1.3) * 0.08;
+          ctx.scale(sx, sy);
+
+          // Wiggling electric zappy tentacles
+          for (let i = -2; i <= 2; i++) {
+            ctx.strokeStyle = i % 2 === 0 ? '#ef4444' : '#fde047';
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
             ctx.beginPath();
-            ctx.arc(0, -10, 48, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.moveTo(i * 9, 8);
+            ctx.lineTo(i * 11 + Math.sin(h.phase * 3 + i) * 7, 22);
+            ctx.lineTo(i * 8 - Math.sin(h.phase * 3 + i) * 7, 36);
+            ctx.stroke();
           }
-          // Box
-          ctx.fillStyle = '#92400e';
-          ctx.strokeStyle = '#fbbf24';
+
+          // Angry Crimson-Magenta Dome
+          const jg = ctx.createRadialGradient(-8, -14, 4, 0, 0, h.r + 4);
+          jg.addColorStop(0, '#fb7185');
+          jg.addColorStop(0.65, '#dc2626');
+          jg.addColorStop(1, '#881337');
+          ctx.fillStyle = jg;
+          ctx.strokeStyle = '#fecdd3';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.arc(0, 6, h.r, Math.PI, 0);
+          ctx.quadraticCurveTo(h.r, 15, 0, 12);
+          ctx.quadraticCurveTo(-h.r, 15, -h.r, 6);
+          ctx.fill(); ctx.stroke();
+
+          // GIANT ANGRY EYES + THICK V-EYEBROWS!
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath(); ctx.arc(-10, -4, 6.5, 0, Math.PI * 2); ctx.arc(10, -4, 6.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.arc(-9, -3.5, 3.2, 0, Math.PI * 2); ctx.arc(9, -3.5, 3.2, 0, Math.PI * 2); ctx.fill();
+
+          // Thick Angry V Eyebrows!
+          ctx.strokeStyle = '#450a0a';
+          ctx.lineWidth = 4.2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-18, -14); ctx.lineTo(-4, -7);
+          ctx.moveTo(18, -14); ctx.lineTo(4, -7);
+          ctx.stroke();
+
+          // Grumpy zigzag scowl mouth
+          ctx.strokeStyle = '#450a0a';
           ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.roundRect(-24, -18, 48, 28, 6);
-          ctx.fill();
+          ctx.moveTo(-9, 7); ctx.lineTo(-4, 4); ctx.lineTo(0, 7); ctx.lineTo(4, 4); ctx.lineTo(9, 7);
           ctx.stroke();
-          // Lid
-          ctx.save();
-          ctx.translate(-24, -18);
-          ctx.rotate(c.open ? -0.9 : 0);
-          ctx.fillStyle = '#b45309';
-          ctx.beginPath();
-          ctx.roundRect(0, -14, 48, 16, [8, 8, 2, 2]);
-          ctx.fill();
-          ctx.stroke();
-          ctx.restore();
-          // Gold lock
-          ctx.fillStyle = '#fde047';
-          ctx.beginPath();
-          ctx.arc(0, -12, 5, 0, Math.PI * 2);
-          ctx.fill();
+
+          // Little floating lightning icon!
+          ctx.font = 'bold 18px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('⚡', 24, -22 + Math.sin(time * 9) * 3);
+
         } else {
-          // Giant Smiling Clam
-          if (c.cooldown <= 0) {
-            const g = ctx.createRadialGradient(0, -8, 4, 0, -8, 44);
-            g.addColorStop(0, 'rgba(244, 114, 182, 0.45)');
-            g.addColorStop(1, 'rgba(244, 114, 182, 0)');
-            ctx.fillStyle = g;
+          // ---- GRUMPY INKY OCTOPUS! ----
+          // 8 Waving Grumpy Tentacles
+          ctx.strokeStyle = '#6b21a8';
+          ctx.lineWidth = 8;
+          ctx.lineCap = 'round';
+          for (let i = 0; i < 6; i++) {
+            const side = i - 2.5;
+            const wave = Math.sin(h.phase * 2.2 + i * 0.9) * 10;
             ctx.beginPath();
-            ctx.arc(0, -8, 44, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.moveTo(side * 9, 10);
+            ctx.quadraticCurveTo(side * 15 + wave, 26, side * 14 - wave * 0.5, 38);
+            ctx.stroke();
           }
-          ctx.fillStyle = '#f472b6';
-          ctx.beginPath();
-          ctx.ellipse(0, 0, 26, 13, 0, 0, Math.PI);
-          ctx.fill();
-          // Pearl inside
-          ctx.fillStyle = '#fff';
-          ctx.beginPath();
-          ctx.arc(0, -6, c.open ? 9 : 6, 0, Math.PI * 2);
-          ctx.fill();
-          // Top shell
-          ctx.save();
-          ctx.translate(-22, -2);
-          ctx.rotate(c.open ? -0.75 : -0.1);
-          ctx.fillStyle = '#ec4899';
-          ctx.beginPath();
-          ctx.ellipse(22, -4, 26, 14, 0, Math.PI, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        ctx.restore();
-      }
-    }
 
-    function drawSnacks() {
-      for (const s of snacks) {
-        ctx.save();
-        ctx.translate(s.x, s.y);
-        const pulse = 1 + Math.sin(s.phase * 1.4) * 0.14;
-        ctx.scale(pulse, pulse);
+          // Bulbous Grumpy Purple Head
+          const og = ctx.createRadialGradient(-8, -14, 4, 0, -4, h.r + 4);
+          og.addColorStop(0, '#a855f7');
+          og.addColorStop(0.65, '#6b21a8');
+          og.addColorStop(1, '#3b0764');
+          ctx.fillStyle = og;
+          ctx.strokeStyle = '#f5d0fe';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.ellipse(0, -6, h.r * 0.92, h.r * 0.95, 0, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
 
-        if (s.kind === 'star') {
-          ctx.shadowColor = s.color;
-          ctx.shadowBlur = 12;
-          ctx.fillStyle = s.color;
-          drawStarShape(0, 0, s.r, 5);
-          ctx.fillStyle = '#fff';
-          ctx.beginPath();
-          ctx.arc(-2, -2, 3, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (s.kind === 'pearl') {
-          ctx.fillStyle = '#fdf4ff';
-          ctx.beginPath();
-          ctx.arc(0, 0, s.r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#fff';
-          ctx.beginPath();
-          ctx.arc(-3, -3, 3.5, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (s.kind === 'krill') {
-          // Adorable little curved orange shrimp/krill
-          ctx.rotate(Math.atan2(s.vy, s.vx || 1));
-          ctx.fillStyle = '#fb923c';
-          ctx.beginPath();
-          ctx.ellipse(0, 0, s.r, s.r * 0.52, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#ffedd5';
-          ctx.beginPath();
-          ctx.arc(s.r * 0.45, -1, 2.2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#1e293b';
-          ctx.beginPath();
-          ctx.arc(s.r * 0.5, -1, 1.1, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          // Glowing plankton orb
-          ctx.fillStyle = s.color;
-          ctx.beginPath();
-          ctx.arc(0, 0, s.r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = 'rgba(255,255,255,0.75)';
-          ctx.beginPath();
-          ctx.arc(-s.r * 0.3, -s.r * 0.3, s.r * 0.35, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-    }
+          // Angry Glaring Eyes
+          ctx.fillStyle = '#fef9c3';
+          ctx.beginPath(); ctx.arc(-11, -2, 7, 0, Math.PI * 2); ctx.arc(11, -2, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.arc(-10, -1.5, 3.4, 0, Math.PI * 2); ctx.arc(10, -1.5, 3.4, 0, Math.PI * 2); ctx.fill();
 
-    function drawJellies() {
-      for (const j of jellies) {
-        ctx.save();
-        ctx.translate(j.x, j.y);
-        const sx = 1 + j.squish * 0.38 + Math.sin(j.phase) * 0.08;
-        const sy = 1 - j.squish * 0.32 - Math.sin(j.phase) * 0.08;
-        ctx.scale(sx, sy);
-
-        // Trailing ribbons
-        ctx.strokeStyle = j.color;
-        ctx.lineWidth = 3.5;
-        ctx.lineCap = 'round';
-        for (let t = -2; t <= 2; t++) {
+          // Huge Furrowed Angry Eyebrows!
+          ctx.strokeStyle = '#1e1b4b';
+          ctx.lineWidth = 4.6;
+          ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.moveTo(t * 7, 4);
-          ctx.quadraticCurveTo(
-            t * 9 + Math.sin(j.phase * 1.4 + t) * 8, 22,
-            t * 7 + Math.cos(j.phase + t) * 10, 38
-          );
+          ctx.moveTo(-20, -13); ctx.lineTo(-4, -6);
+          ctx.moveTo(20, -13); ctx.lineTo(4, -6);
           ctx.stroke();
+
+          // Deep Grumpy Frown!
+          ctx.strokeStyle = '#1e1b4b';
+          ctx.lineWidth = 3.4;
+          ctx.beginPath();
+          ctx.arc(0, 15, 9, Math.PI + 0.45, -0.45);
+          ctx.stroke();
+
+          // Anger icon!
+          ctx.font = 'bold 18px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('💢', 24, -26 + Math.sin(time * 8) * 3);
         }
 
-        // Translucent bouncy dome
-        ctx.fillStyle = j.color;
-        ctx.globalAlpha = 0.82;
-        ctx.beginPath();
-        ctx.arc(0, 4, j.r, Math.PI, 0);
-        ctx.quadraticCurveTo(j.r, 12, 0, 10);
-        ctx.quadraticCurveTo(-j.r, 12, -j.r, 4);
-        ctx.fill();
-        ctx.globalAlpha = 1;
-
-        // Gloss highlight
-        ctx.fillStyle = 'rgba(255,255,255,0.45)';
-        ctx.beginPath();
-        ctx.ellipse(-j.r * 0.34, -j.r * 0.42, j.r * 0.28, j.r * 0.14, -0.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Cute smiling face
-        ctx.fillStyle = '#1e1b4b';
-        ctx.beginPath();
-        ctx.arc(-8, -3, 3.2, 0, Math.PI * 2);
-        ctx.arc(8, -3, 3.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#1e1b4b';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.arc(0, 0, 5, 0.15, Math.PI - 0.15);
-        ctx.stroke();
-
-        ctx.restore();
-      }
-    }
-
-    function drawPuffers() {
-      for (const p of puffers) {
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        if (p.vx < 0 && p.puff < 0.2) ctx.scale(-1, 1);
-        ctx.rotate(p.spin);
-        const r = p.r * (1 + p.puff * 1.45);
-
-        // Soft cartoon spikes
-        ctx.fillStyle = '#fef08a';
-        const spikeCount = 12;
-        for (let i = 0; i < spikeCount; i++) {
-          const a = (i / spikeCount) * Math.PI * 2;
-          const spLen = r + 5 + p.puff * 9;
-          ctx.beginPath();
-          ctx.moveTo(Math.cos(a - 0.16) * (r - 2), Math.sin(a - 0.16) * (r - 2));
-          ctx.lineTo(Math.cos(a) * spLen, Math.sin(a) * spLen);
-          ctx.lineTo(Math.cos(a + 0.16) * (r - 2), Math.sin(a + 0.16) * (r - 2));
-          ctx.closePath();
-          ctx.fill();
-        }
-
-        // Body
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Pale belly
-        ctx.fillStyle = '#fef9c3';
-        ctx.beginPath();
-        ctx.arc(0, r * 0.28, r * 0.68, 0.15, Math.PI - 0.15);
-        ctx.fill();
-
-        // Big goofy eyes
-        ctx.fillStyle = '#fff';
-        ctx.beginPath();
-        ctx.arc(r * 0.34, -r * 0.22, 7 + p.puff * 3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.beginPath();
-        ctx.arc(r * 0.4, -r * 0.22, 3.5 + p.puff, 0, Math.PI * 2);
-        ctx.fill();
-
-        // O-mouth when puffed, smile when calm!
-        ctx.strokeStyle = '#7c2d12';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        if (p.puff > 0.3) {
-          ctx.arc(r * 0.48, r * 0.18, 5 + p.puff * 3, 0, Math.PI * 2);
-        } else {
-          ctx.arc(r * 0.42, r * 0.12, 6, 0.2, Math.PI - 0.2);
-        }
-        ctx.stroke();
-
-        ctx.restore();
-      }
-    }
-
-    function drawPopBubbles() {
-      for (const b of popBubbles) {
-        ctx.save();
-        ctx.translate(b.x, b.y);
-        const grad = ctx.createRadialGradient(-b.r * 0.3, -b.r * 0.3, 2, 0, 0, b.r);
-        grad.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
-        grad.addColorStop(0.55, `hsla(${(b.hue + time * 50) % 360}, 95%, 75%, 0.25)`);
-        grad.addColorStop(1, `hsla(${(b.hue + 140 + time * 50) % 360}, 95%, 70%, 0.65)`);
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(0, 0, b.r, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.fillStyle = 'rgba(255,255,255,0.85)';
-        ctx.beginPath();
-        ctx.ellipse(-b.r * 0.34, -b.r * 0.36, b.r * 0.24, b.r * 0.13, -0.6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    function drawBuddies() {
-      for (const b of buddies) {
-        ctx.save();
-        ctx.translate(b.x, b.y);
-        const facingLeft = Math.cos(b.angle) < 0;
-        ctx.rotate(b.angle);
-        if (facingLeft) ctx.scale(1, -1);
-
-        if (b.kind === 'babyShark') {
-          // Adorable mini spotted baby whale shark!
-          const wag = Math.sin(b.phase * 1.8) * 5;
-          // Tail
-          ctx.fillStyle = '#2b5876';
-          ctx.beginPath();
-          ctx.moveTo(-18, 0);
-          ctx.lineTo(-32, -12 + wag);
-          ctx.lineTo(-27, wag * 0.4);
-          ctx.lineTo(-30, 11 + wag);
-          ctx.closePath();
-          ctx.fill();
-          // Body
-          ctx.fillStyle = '#3b6e8c';
-          ctx.beginPath();
-          ctx.ellipse(0, 0, 22, 11, 0, 0, Math.PI * 2);
-          ctx.fill();
-          // White belly
-          ctx.fillStyle = '#e0f2fe';
-          ctx.beginPath();
-          ctx.ellipse(2, 5, 16, 5.5, 0, 0, Math.PI);
-          ctx.fill();
-          // Mini polka dots!
-          ctx.fillStyle = '#fff';
-          [[-8, -4], [-2, -5], [4, -4], [-5, 0], [2, -1]].forEach(([sx, sy]) => {
-            ctx.beginPath();
-            ctx.arc(sx, sy, 1.8, 0, Math.PI * 2);
-            ctx.fill();
-          });
-          // Eye
-          ctx.fillStyle = '#0f172a';
-          ctx.beginPath();
-          ctx.arc(13, -2, 2.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#fff';
-          ctx.beginPath();
-          ctx.arc(13.8, -2.8, 1, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (b.kind === 'turtle') {
-          const flap = Math.sin(b.phase * 1.5) * 0.4;
-          // Flippers
-          ctx.fillStyle = '#4ade80';
-          ctx.save(); ctx.rotate(flap);
-          ctx.beginPath(); ctx.ellipse(4, 12, 10, 4.5, 0.5, 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
-          ctx.save(); ctx.rotate(-flap);
-          ctx.beginPath(); ctx.ellipse(4, -12, 10, 4.5, -0.5, 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
-          // Head
-          ctx.beginPath(); ctx.arc(17, 0, 7, 0, Math.PI * 2); ctx.fill();
-          // Shell
-          ctx.fillStyle = '#15803d';
-          ctx.beginPath(); ctx.ellipse(0, 0, 15, 11, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#86efac';
-          ctx.beginPath(); ctx.arc(-2, 0, 5, 0, Math.PI * 2); ctx.fill();
-          // Eye
-          ctx.fillStyle = '#0f172a';
-          ctx.beginPath(); ctx.arc(19, -2, 2, 0, Math.PI * 2); ctx.fill();
-        } else {
-          // Cute orange clownfish
-          ctx.fillStyle = '#f97316';
-          ctx.beginPath(); ctx.ellipse(0, 0, 14, 9, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(-21, -8); ctx.lineTo(-21, 8); ctx.closePath(); ctx.fill();
-          ctx.fillStyle = '#fff';
-          ctx.fillRect(-3, -8, 4.5, 16);
-          ctx.fillRect(5, -7, 3.5, 14);
-          ctx.fillStyle = '#0f172a';
-          ctx.beginPath(); ctx.arc(9, -2, 2, 0, Math.PI * 2); ctx.fill();
-        }
         ctx.restore();
       }
     }
 
     // =========================================================
-    // DRAW OUR STAR HERO: THE SPOTTED WHALE SHARK!
+    // SUPER CUTE, TRUE-TO-LIFE WHALE SHARK + FAMILY BUBBLE POD!
     // =========================================================
-    function drawWhaleShark() {
-      const segs = shark.segments;
-      const facingLeft = Math.cos(shark.angle) < 0;
-      const flipY = facingLeft ? -1 : 1;
+    function drawCuteWhaleShark(ent, whoId, isPlayer) {
+      const fam = FAMILY[whoId];
+      const sc = fam.scale * (isPlayer ? 1.05 : 0.78);
+      const tailWag = Math.sin(ent.swimPhase) * 9;
+      const finWag = Math.sin(ent.swimPhase * 0.8) * 0.14;
 
-      // 1) Suction Vortex Cone when Big Gulping!
-      if (shark.mouthOpen > 0.25 && !shark.inAir) {
-        const mx = shark.x + Math.cos(shark.angle) * 40;
-        const my = shark.y + Math.sin(shark.angle) * 40;
+      // Blink gently during brief post-hit invincibility
+      if (isPlayer && ent.invulnTimer > 0 && Math.floor(time * 14) % 2 === 0 && ent.hurtTimer <= 0) {
         ctx.save();
-        ctx.translate(mx, my);
-        ctx.rotate(shark.angle);
+        ctx.globalAlpha = 0.6;
+      } else {
+        ctx.save();
+      }
 
-        const coneLen = shark.gulping ? 195 : 85;
-        const coneGrad = ctx.createLinearGradient(0, 0, coneLen, 0);
-        coneGrad.addColorStop(0, partyTime > 0 ? 'rgba(253, 224, 71, 0.45)' : 'rgba(125, 211, 252, 0.42)');
-        coneGrad.addColorStop(1, 'rgba(125, 211, 252, 0)');
-        ctx.fillStyle = coneGrad;
+      ctx.translate(ent.x, ent.y);
+
+      // Subtle Golden/Cyan Suction Vortex Cone when Big Gulping!
+      if (isPlayer && ent.mouthOpen > 0.25 && !ent.inAir && !ent.hurtType) {
+        ctx.save();
+        ctx.rotate(ent.angle);
+        ctx.scale(ent.facing, 1);
+        const coneLen = ent.gulping ? 185 : 80;
+        const cg = ctx.createLinearGradient(54, 4, 54 + coneLen, 4);
+        cg.addColorStop(0, 'rgba(186, 230, 253, 0.48)');
+        cg.addColorStop(1, 'rgba(186, 230, 253, 0)');
+        ctx.fillStyle = cg;
         ctx.beginPath();
-        ctx.moveTo(0, -10);
-        ctx.lineTo(coneLen, -coneLen * 0.46);
-        ctx.lineTo(coneLen, coneLen * 0.46);
-        ctx.lineTo(0, 10);
+        ctx.moveTo(54, -4);
+        ctx.lineTo(54 + coneLen, -coneLen * 0.42);
+        ctx.lineTo(54 + coneLen, coneLen * 0.42);
+        ctx.lineTo(54, 16);
         ctx.closePath();
         ctx.fill();
 
-        // Swirling suction arcs moving inward
-        ctx.strokeStyle = partyTime > 0 ? 'rgba(255, 255, 180, 0.72)' : 'rgba(224, 242, 254, 0.7)';
+        ctx.strokeStyle = 'rgba(254, 249, 195, 0.75)';
         ctx.lineWidth = 3;
         ctx.lineCap = 'round';
         for (let r = 0; r < 3; r++) {
-          const prog = 1 - ((time * 2.6 + r * 0.33) % 1);
-          const distX = 16 + prog * (coneLen * 0.8);
-          const arcH = 14 + prog * 48;
-          ctx.globalAlpha = Math.sin(prog * Math.PI) * shark.mouthOpen;
+          const p = 1 - ((time * 2.7 + r * 0.33) % 1);
+          const dx = 64 + p * (coneLen * 0.8);
+          const ah = 12 + p * 40;
+          ctx.globalAlpha = Math.sin(p * Math.PI) * ent.mouthOpen;
           ctx.beginPath();
-          ctx.moveTo(distX, -arcH);
-          ctx.quadraticCurveTo(distX - 18, 0, distX, arcH);
+          ctx.moveTo(dx, 6 - ah);
+          ctx.quadraticCurveTo(dx - 14, 6, dx, 6 + ah);
           ctx.stroke();
         }
         ctx.restore();
       }
 
-      // 2) Body Shape from Articulated Spine
-      const radii = [29, 34, 33, 29, 24, 19, 14, 10, 7, 4.5];
-      const leftPts = [];
-      const rightPts = [];
-
-      for (let i = 0; i < NUM_SEGMENTS; i++) {
-        const s = segs[i];
-        const nx = -Math.sin(s.angle);
-        const ny = Math.cos(s.angle);
-        const r = radii[i];
-        leftPts.push({ x: s.x + nx * r, y: s.y + ny * r });
-        rightPts.push({ x: s.x - nx * r, y: s.y - ny * r });
-      }
-
+      // ---- DRAW ORIENTED WHALE SHARK BODY ----
       ctx.save();
-      if (shark.flipSpin > 0) {
-        ctx.translate(shark.x, shark.y);
-        ctx.rotate(shark.flipSpin * flipY);
-        ctx.translate(-shark.x, -shark.y);
+      ctx.rotate(ent.angle);
+      ctx.scale(ent.facing * sc, sc);
+
+      // Electric Zap Cartoon Halo when shocked!
+      if (isPlayer && ent.hurtType === 'zap') {
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        for (let a = 0; a < 12; a++) {
+          const ang = (a / 12) * Math.PI * 2 + time * 12;
+          const rr = a % 2 === 0 ? 74 : 58;
+          const px = Math.cos(ang) * rr;
+          const py = Math.sin(ang) * rr * 0.65;
+          if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
       }
 
-      // Rainbow Party Halo!
-      if (partyTime > 0) {
-        ctx.shadowColor = `hsl(${(time * 240) % 360}, 100%, 65%)`;
-        ctx.shadowBlur = 24;
-      }
-
-      // Back Pectoral Fin (behind body)
-      const pSeg = segs[2];
-      ctx.save();
-      ctx.translate(pSeg.x, pSeg.y);
-      ctx.rotate(pSeg.angle);
-      ctx.scale(1, flipY);
-      ctx.fillStyle = '#1e4363';
+      // 1) Far Pectoral Fin (behind body)
+      ctx.fillStyle = fam.bodyDark;
       ctx.beginPath();
-      ctx.moveTo(8, -14);
-      ctx.quadraticCurveTo(-18, -48, -36, -34);
-      ctx.quadraticCurveTo(-22, -16, -12, -10);
+      ctx.moveTo(18, 12);
+      ctx.quadraticCurveTo(4, 42, -16, 36);
+      ctx.quadraticCurveTo(-8, 18, 2, 10);
       ctx.closePath();
       ctx.fill();
-      ctx.restore();
 
-      // Crescent Whale Shark Tail Fin!
-      const tail = segs[NUM_SEGMENTS - 1];
-      ctx.save();
-      ctx.translate(tail.x, tail.y);
-      ctx.rotate(tail.angle);
-      ctx.scale(1, flipY);
-      ctx.fillStyle = '#254e70';
+      // 2) Iconic Tall Asymmetric Whale Shark Tail Fin! (Upper lobe taller & graceful!)
+      ctx.fillStyle = fam.bodyMid;
       ctx.beginPath();
-      ctx.moveTo(4, 0);
-      ctx.quadraticCurveTo(-18, -36, -42, -44);
-      ctx.quadraticCurveTo(-26, -10, -20, 0);
-      ctx.quadraticCurveTo(-24, 16, -36, 34);
-      ctx.quadraticCurveTo(-14, 24, 4, 0);
+      ctx.moveTo(-46, 0);
+      ctx.quadraticCurveTo(-68, -6 + tailWag * 0.4, -76, -34 + tailWag);
+      ctx.quadraticCurveTo(-82, -38 + tailWag, -85, -30 + tailWag);
+      ctx.quadraticCurveTo(-76, -6 + tailWag * 0.5, -67, 2 + tailWag * 0.4);
+      ctx.quadraticCurveTo(-74, 14 + tailWag * 0.6, -77, 24 + tailWag * 0.8);
+      ctx.quadraticCurveTo(-70, 26 + tailWag * 0.7, -56, 8 + tailWag * 0.3);
       ctx.closePath();
       ctx.fill();
-      ctx.restore();
 
-      // Iconic Dorsal Fin on top of back!
-      const dSeg = segs[4];
-      ctx.save();
-      ctx.translate(dSeg.x, dSeg.y);
-      ctx.rotate(dSeg.angle);
-      ctx.scale(1, flipY);
-      ctx.fillStyle = '#254e70';
+      // 3) Cute Second Tiny Dorsal Fin (real whale shark detail!)
+      ctx.fillStyle = fam.bodyMid;
       ctx.beginPath();
-      ctx.moveTo(14, -20);
-      ctx.quadraticCurveTo(-6, -54, -26, -40);
-      ctx.quadraticCurveTo(-18, -22, -12, -16);
+      ctx.moveTo(-36, -12);
+      ctx.quadraticCurveTo(-44, -24, -50, -14);
       ctx.closePath();
       ctx.fill();
-      ctx.restore();
 
-      // Main Whale Shark Torso Path (Broad Flat Snout!)
-      const head = segs[0];
-      const snoutX = head.x + Math.cos(head.angle) * 34;
-      const snoutY = head.y + Math.sin(head.angle) * 34;
+      // 4) Main Rounded Dorsal Fin (with signature spots!)
+      ctx.fillStyle = fam.bodyTop;
+      ctx.beginPath();
+      ctx.moveTo(4, -24);
+      ctx.quadraticCurveTo(-12, -56, -26, -42);
+      ctx.quadraticCurveTo(-24, -24, -18, -18);
+      ctx.closePath();
+      ctx.fill();
+      // Spots on dorsal fin
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.beginPath();
+      ctx.arc(-12, -36, 2.3, 0, Math.PI * 2);
+      ctx.arc(-18, -32, 2.0, 0, Math.PI * 2);
+      ctx.arc(-10, -28, 2.1, 0, Math.PI * 2);
+      ctx.fill();
 
-      const bodyGrad = ctx.createLinearGradient(
-        head.x - Math.sin(head.angle) * 35 * flipY,
-        head.y + Math.cos(head.angle) * 35 * flipY,
-        head.x + Math.sin(head.angle) * 35 * flipY,
-        head.y - Math.cos(head.angle) * 35 * flipY
-      );
-      if (partyTime > 0) {
-        bodyGrad.addColorStop(0, '#f0f9ff');
-        bodyGrad.addColorStop(0.36, '#38bdf8');
-        bodyGrad.addColorStop(1, '#4f46e5');
-      } else {
-        bodyGrad.addColorStop(0, '#f1f5f9');   // pale cream belly
-        bodyGrad.addColorStop(0.34, '#bae6fd');
-        bodyGrad.addColorStop(0.46, '#2e6087'); // iconic whale shark blue-grey
-        bodyGrad.addColorStop(1, '#1b3b5a');    // deep starry back
-      }
+      // 5) PLUSH CHUBBY WHALE SHARK BODY (BROAD BLUNT SNOUT!)
+      const bodyGrad = ctx.createLinearGradient(0, -34, 0, 32);
+      bodyGrad.addColorStop(0, fam.bodyDark);
+      bodyGrad.addColorStop(0.42, fam.bodyTop);
+      bodyGrad.addColorStop(0.62, '#60a5d8');
+      bodyGrad.addColorStop(0.66, fam.belly);
+      bodyGrad.addColorStop(1, fam.belly);
 
       ctx.fillStyle = bodyGrad;
       ctx.beginPath();
-      ctx.moveTo(snoutX, snoutY);
-      // Broad rounded whale shark nose
-      const hx = Math.cos(head.angle), hy = Math.sin(head.angle);
-      const nx = -hy, ny = hx;
-      ctx.quadraticCurveTo(
-        snoutX + nx * 24, snoutY + ny * 24,
-        leftPts[0].x, leftPts[0].y
-      );
-      for (let i = 1; i < NUM_SEGMENTS; i++) {
-        ctx.lineTo(leftPts[i].x, leftPts[i].y);
-      }
-      ctx.lineTo(tail.x, tail.y);
-      for (let i = NUM_SEGMENTS - 1; i >= 0; i--) {
-        ctx.lineTo(rightPts[i].x, rightPts[i].y);
-      }
-      ctx.quadraticCurveTo(
-        snoutX - nx * 24, snoutY - ny * 24,
-        snoutX, snoutY
-      );
+      // Broad gently-flat whale shark nose at x = +60!
+      ctx.moveTo(58, -10);
+      ctx.quadraticCurveTo(64, 4, 57, 16);        // blunt broad front snout!
+      ctx.quadraticCurveTo(34, 34, -2, 26);       // chubby soft cream belly!
+      ctx.quadraticCurveTo(-34, 18, -56, 4 + tailWag * 0.25); // smooth taper to tail!
+      ctx.lineTo(-56, -5 + tailWag * 0.25);
+      ctx.quadraticCurveTo(-30, -24, 6, -30);     // broad smooth dorsal back!
+      ctx.quadraticCurveTo(42, -32, 58, -10);     // rounded forehead!
       ctx.closePath();
       ctx.fill();
 
-      ctx.shadowBlur = 0;
+      // Soft body outline for storybook crispness
+      ctx.strokeStyle = 'rgba(12, 42, 72, 0.35)';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
 
-      // ---- WHALE SHARK CONSTELLATION SPOTS & STRIPES! ----
-      // Vertical pale checkerboard stripes + white polka dots on dorsal half!
-      for (let i = 1; i < 7; i++) {
-        const s = segs[i];
-        const snx = -Math.sin(s.angle) * flipY;
-        const sny = Math.cos(s.angle) * flipY;
-        const r = radii[i];
-        ctx.strokeStyle = partyTime > 0
-          ? `hsla(${(time * 200 + i * 45) % 360}, 100%, 78%, 0.45)`
-          : 'rgba(224, 242, 254, 0.28)';
-        ctx.lineWidth = 2.5;
+      // 6) ICONIC WHALE SHARK CHECKERBOARD POLKA DOTS & PALE STRIPES!
+      // Subtle pale vertical stripes along the back
+      ctx.strokeStyle = 'rgba(224, 242, 254, 0.26)';
+      ctx.lineWidth = 2.4;
+      [-32, -20, -8, 4, 16, 28, 40].forEach(sx => {
         ctx.beginPath();
-        ctx.moveTo(s.x - snx * (r * 0.85), s.y - sny * (r * 0.85));
-        ctx.lineTo(s.x - snx * (r * 0.05), s.y - sny * (r * 0.05));
+        ctx.moveTo(sx, -25 + Math.abs(sx - 10) * 0.16);
+        ctx.lineTo(sx, 2);
         ctx.stroke();
+      });
+
+      // Neat constellation of creamy-white whale shark spots!
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      const spotRows = [
+        { y: -21, xs: [-22, -10, 2, 14, 26, 37, 47], r: 2.7 },
+        { y: -13, xs: [-34, -24, -14, -4, 6, 16, 26, 36, 46, 53], r: 2.9 },
+        { y: -5,  xs: [-40, -29, -18, -7, 4, 15, 25, 35, 44], r: 2.5 },
+        { y: 2,   xs: [-36, -24, -12, 0, 12], r: 2.0 }
+      ];
+      for (const row of spotRows) {
+        for (const sx of row.xs) {
+          ctx.beginPath();
+          ctx.arc(sx, row.y, row.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
-      for (const sp of shark.spots) {
-        const idxF = sp.t * (NUM_SEGMENTS - 2);
-        const idx = Math.floor(idxF);
-        const frac = idxF - idx;
-        const s0 = segs[idx];
-        const s1 = segs[idx + 1];
-        const sx = s0.x + (s1.x - s0.x) * frac;
-        const sy = s0.y + (s1.y - s0.y) * frac;
-        const ang = s0.angle;
-        const rad = radii[idx] * (1 - frac) + radii[idx + 1] * frac;
-        // Place spots primarily on the upper (dorsal) back!
-        const offsetDorsal = (-0.42 + sp.side * 0.48) * rad * flipY;
-        const px = sx - Math.sin(ang) * offsetDorsal;
-        const py = sy + Math.cos(ang) * offsetDorsal;
-
-        ctx.fillStyle = partyTime > 0
-          ? `hsl(${(time * 260 + sp.hueOffset) % 360}, 100%, 76%)`
-          : 'rgba(248, 250, 252, 0.92)';
-        ctx.beginPath();
-        ctx.arc(px, py, sp.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Front Sweeping Pectoral Fin
-      ctx.save();
-      ctx.translate(pSeg.x, pSeg.y);
-      ctx.rotate(pSeg.angle);
-      ctx.scale(1, flipY);
-      const finBeat = Math.sin(shark.tailPhase * 0.6) * 0.14;
-      ctx.rotate(finBeat);
-      ctx.fillStyle = '#255276';
-      ctx.beginPath();
-      ctx.moveTo(10, 12);
-      ctx.quadraticCurveTo(-8, 52, -34, 42);
-      ctx.quadraticCurveTo(-22, 22, -12, 12);
-      ctx.closePath();
-      ctx.fill();
-      // Cute spots on the fin too!
-      ctx.fillStyle = 'rgba(248,250,252,0.85)';
-      ctx.beginPath(); ctx.arc(-6, 26, 2.3, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(-16, 33, 2.0, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-
-      // ---- HEAD DETAILS: BIG FILTER-FEEDER MOUTH, GILLS, EXPRESSIVE EYES & SILLY HATS! ----
-      ctx.save();
-      ctx.translate(head.x, head.y);
-      ctx.rotate(head.angle);
-      ctx.scale(1, flipY);
-
-      // 5 Characteristic Gill Slits
-      ctx.strokeStyle = 'rgba(15, 40, 68, 0.55)';
+      // 7) 4 Neat Whale Shark Gill Slits
+      ctx.strokeStyle = 'rgba(15, 45, 76, 0.5)';
       ctx.lineWidth = 2.2;
       ctx.lineCap = 'round';
-      for (let g = 0; g < 5; g++) {
-        const gx = -4 - g * 5.2;
+      for (let g = 0; g < 4; g++) {
+        const gx = 20 - g * 5.2;
         ctx.beginPath();
-        ctx.moveTo(gx, -4);
-        ctx.lineTo(gx - 1, 10);
+        ctx.moveTo(gx, 0);
+        ctx.quadraticCurveTo(gx - 2, 6, gx, 13);
         ctx.stroke();
       }
 
-      // Giant Wide Whale Shark Mouth!
-      if (shark.mouthOpen > 0.06) {
-        const mo = shark.mouthOpen;
-        ctx.fillStyle = '#881337';
+      // 8) Big Sweeping Spotted Pectoral Fin (front!)
+      ctx.save();
+      ctx.translate(12, 14);
+      ctx.rotate(finWag);
+      ctx.fillStyle = fam.bodyTop;
+      ctx.strokeStyle = 'rgba(12, 42, 72, 0.3)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(10, -2);
+      ctx.quadraticCurveTo(-2, 34, -28, 30);
+      ctx.quadraticCurveTo(-20, 14, -10, -2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.beginPath();
+      ctx.arc(-2, 12, 2.3, 0, Math.PI * 2);
+      ctx.arc(-11, 20, 2.2, 0, Math.PI * 2);
+      ctx.arc(-18, 25, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 9) WIDE FRONT WHALE SHARK MOUTH!
+      if (isPlayer && ent.hurtType === 'ink') {
+        // Silly YUCK face with pink tongue sticking out!
+        ctx.strokeStyle = '#0f2942';
+        ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.ellipse(24, 6 + mo * 4, 12 + mo * 8, 5 + mo * 13, 0.15, 0, Math.PI * 2);
-        ctx.fill();
-        // Cute pink tongue
+        ctx.moveTo(58, 12); ctx.quadraticCurveTo(48, 8, 38, 13);
+        ctx.stroke();
         ctx.fillStyle = '#fb7185';
         ctx.beginPath();
-        ctx.ellipse(22, 10 + mo * 6, 7 + mo * 5, 3 + mo * 5, 0.1, 0, Math.PI * 2);
+        ctx.ellipse(50, 16, 7, 5.5, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (isPlayer && ent.hurtType === 'zap') {
+        // Wiggly shocked O-mouth!
+        ctx.fillStyle = '#881337';
+        ctx.beginPath(); ctx.ellipse(52, 12, 7, 6, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (ent.mouthOpen > 0.08) {
+        const mo = ent.mouthOpen;
+        ctx.fillStyle = '#9f1239';
+        ctx.beginPath();
+        ctx.ellipse(53, 9 + mo * 2, 10 + mo * 5, 5 + mo * 10, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fda4af';
+        ctx.beginPath();
+        ctx.ellipse(51, 13 + mo * 4, 6 + mo * 4, 3 + mo * 4, 0.08, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        // Big happy gentle whale-shark smile!
+        // Wide adorable gentle whale shark smile right across the front!
         ctx.strokeStyle = '#0f2942';
         ctx.lineWidth = 3.2;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(31, 9);
-        ctx.quadraticCurveTo(20, 16, 11, 11);
+        ctx.moveTo(59, 10);
+        ctx.quadraticCurveTo(48, 18, 34, 12);
         ctx.stroke();
       }
 
-      // Rosy cute cheek
-      ctx.fillStyle = 'rgba(251, 113, 133, 0.36)';
+      // 10) BIG ADORABLE PIXAR / KAWAII EYE + ROSY CHEEK!
+      // Rosy blush cheek
+      ctx.fillStyle = 'rgba(251, 113, 133, 0.45)';
       ctx.beginPath();
-      ctx.ellipse(12, 4, 6.5, 4, 0, 0, Math.PI * 2);
+      ctx.ellipse(38, 6, 6.5, 4, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Expressive Friendly Eye
-      if (shark.happyTimer > 0 && !shark.inAir) {
+      const eyeX = 44, eyeY = -4;
+      if (isPlayer && ent.hurtType === 'zap') {
+        // Dizzy Spiral Eye @_@
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.arc(eyeX, eyeY, 6.5, 0, Math.PI * 1.6);
+        ctx.arc(eyeX, eyeY, 3.2, 0, Math.PI * 1.5);
+        ctx.stroke();
+      } else if (isPlayer && ent.hurtType === 'ink') {
+        // Squinty Yuck >_< Eye
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(eyeX - 5, eyeY - 4); ctx.lineTo(eyeX + 4, eyeY); ctx.lineTo(eyeX - 5, eyeY + 4);
+        ctx.stroke();
+      } else if (ent.happyTimer > 0 && !ent.inAir) {
         // Happy squinting smiling eye ^_^
         ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 3.6;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.arc(17, -7, 6, Math.PI + 0.35, -0.35);
+        ctx.arc(eyeX, eyeY + 1, 6.5, Math.PI + 0.3, -0.3);
         ctx.stroke();
       } else {
-        // Big bright eye (extra wide when flying in the sky!)
-        const eyeR = shark.inAir ? 8.5 : 7;
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(17, -7, eyeR, 0, Math.PI * 2);
-        ctx.fill();
+        // Big glossy cute whale shark eye!
+        const er = ent.inAir ? 9 : 7.8;
         ctx.fillStyle = '#0f172a';
-        ctx.beginPath();
-        ctx.arc(19, -7, eyeR * 0.54, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(eyeX, eyeY, er, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(eyeX + 2.4, eyeY - 2.6, 3.0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(eyeX - 2.2, eyeY + 2.4, 1.4, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Mommy Shark's cute pink bow!
+      if (fam.accessory === 'bow') {
+        ctx.fillStyle = '#f472b6';
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.ellipse(32, -26, 7, 4.5, -0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(42, -23, 7, 4.5, 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fbcfe8';
+        ctx.beginPath(); ctx.arc(37, -25, 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Ink Splat smudge on the whale shark if inked by octopus!
+      if (isPlayer && ent.hurtType === 'ink') {
+        ctx.fillStyle = 'rgba(24, 14, 48, 0.78)';
         ctx.beginPath();
-        ctx.arc(20.5, -9, 2.3, 0, Math.PI * 2);
+        ctx.arc(28, -6, 12, 0, Math.PI * 2);
+        ctx.arc(40, 2, 8, 0, Math.PI * 2);
+        ctx.arc(18, 4, 7, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // ---- SILLY WEARABLE HATS! ----
-      const hatId = HATS[shark.hatIndex].id;
-      if (hatId === 'crown') {
-        ctx.fillStyle = '#facc15';
-        ctx.strokeStyle = '#b45309';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(-4, -27);
-        ctx.lineTo(-8, -46);
-        ctx.lineTo(2, -37);
-        ctx.lineTo(9, -50);
-        ctx.lineTo(16, -37);
-        ctx.lineTo(25, -45);
-        ctx.lineTo(21, -27);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        // Gems
-        ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(9, -34, 3.2, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(1, -33, 2.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(17, -33, 2.5, 0, Math.PI * 2); ctx.fill();
-      } else if (hatId === 'pirate') {
-        ctx.fillStyle = '#1e293b';
-        ctx.beginPath();
-        ctx.moveTo(-14, -26);
-        ctx.quadraticCurveTo(8, -56, 30, -26);
-        ctx.quadraticCurveTo(8, -22, -14, -26);
-        ctx.fill();
-        ctx.strokeStyle = '#facc15';
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-        // Mini white skull dot
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(8, -36, 4.5, 0, Math.PI * 2); ctx.fill();
-      } else if (hatId === 'party') {
-        ctx.fillStyle = '#ec4899';
-        ctx.beginPath();
-        ctx.moveTo(-2, -26);
-        ctx.lineTo(10, -56);
-        ctx.lineTo(22, -26);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#fde047';
-        ctx.beginPath(); ctx.arc(10, -57, 5.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#38bdf8';
-        ctx.beginPath(); ctx.arc(7, -37, 3, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(14, -33, 2.5, 0, Math.PI * 2); ctx.fill();
-      } else if (hatId === 'shades') {
-        ctx.fillStyle = '#0f172a';
-        ctx.strokeStyle = '#fde047';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.roundRect(10, -14, 16, 12, 3);
-        ctx.fill();
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(10, -10);
-        ctx.lineTo(-4, -12);
-        ctx.stroke();
-        ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-        ctx.beginPath();
-        ctx.moveTo(14, -12); ctx.lineTo(18, -5);
-        ctx.stroke();
-      } else if (hatId === 'flower') {
-        const fCols = ['#fb7185', '#facc15', '#c084fc', '#38bdf8'];
-        fCols.forEach((col, fi) => {
-          const fx = -2 + fi * 8;
-          const fy = -29 - (fi === 1 || fi === 2 ? 4 : 0);
-          ctx.fillStyle = col;
-          for (let p = 0; p < 5; p++) {
-            const pa = (p / 5) * Math.PI * 2;
-            ctx.beginPath();
-            ctx.arc(fx + Math.cos(pa) * 4, fy + Math.sin(pa) * 4, 3.2, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.fillStyle = '#fff';
-          ctx.beginPath(); ctx.arc(fx, fy, 2.4, 0, Math.PI * 2); ctx.fill();
-        });
+      // Optional Silly Hat on the Player Whale Shark!
+      if (isPlayer && ent.hatIndex > 0) {
+        const hid = HATS[ent.hatIndex].id;
+        if (hid === 'crown') {
+          ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(22, -27); ctx.lineTo(18, -45); ctx.lineTo(28, -36); ctx.lineTo(35, -49);
+          ctx.lineTo(42, -36); ctx.lineTo(50, -43); ctx.lineTo(46, -26); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        } else if (hid === 'pirate') {
+          ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(14, -26); ctx.quadraticCurveTo(35, -54, 54, -24); ctx.quadraticCurveTo(35, -21, 14, -26);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(35, -35, 4, 0, Math.PI * 2); ctx.fill();
+        } else if (hid === 'party') {
+          ctx.fillStyle = '#ec4899';
+          ctx.beginPath(); ctx.moveTo(24, -27); ctx.lineTo(36, -56); ctx.lineTo(46, -26); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(36, -57, 5, 0, Math.PI * 2); ctx.fill();
+        } else if (hid === 'shades') {
+          ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.roundRect(36, -12, 16, 12, 3); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(36, -8); ctx.lineTo(20, -10); ctx.stroke();
+        }
       }
 
+      ctx.restore(); // end oriented body
+
+      // ---- UPRIGHT ADORABLE FAMILY PORTRAIT BUBBLE POD (ALWAYS RIGHT-SIDE UP!) ----
+      const podX = -ent.facing * 2 * sc;
+      const podY = -44 * sc;
+      const podR = (isPlayer ? 25 : 21) * sc;
+
+      // Cute little bubble-connector neck to the whale shark's back
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.beginPath();
+      ctx.arc(podX, podY + podR + 2, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Outer colorful glow ring
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(podX, podY, podR + 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = fam.ringColor;
+      ctx.shadowColor = fam.ringColor;
+      ctx.shadowBlur = isPlayer ? 14 : 6;
+      ctx.fill();
       ctx.restore();
+
+      // Circular clipped real family portrait!
+      const pImg = portraits[whoId];
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(podX, podY, podR, 0, Math.PI * 2);
+      ctx.clip();
+      if (pImg && pImg.complete && pImg.naturalWidth > 0) {
+        ctx.drawImage(pImg, podX - podR, podY - podR, podR * 2, podR * 2);
+      } else {
+        ctx.fillStyle = fam.ringColor;
+        ctx.fillRect(podX - podR, podY - podR, podR * 2, podR * 2);
+      }
+      // Subtle glossy bubble dome highlight!
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(podX - podR * 0.3, podY - podR * 0.35, podR * 0.42, podR * 0.22, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Crisp white bubble border
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(podX, podY, podR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Cute mini name tag pill right above the portrait!
+      ctx.font = `900 ${isPlayer ? 14 : 12}px "Fredoka", "Nunito", system-ui, sans-serif`;
+      const label = fam.name;
+      const tw = ctx.measureText(label).width + 14;
+      const ly = podY - podR - 14;
+      ctx.fillStyle = fam.ringColor;
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(podX - tw / 2, ly - 10, tw, 20, 999);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, podX, ly);
+
+      // Orbiting dizzy stars around head when zapped!
+      if (isPlayer && ent.hurtType === 'zap') {
+        for (let s = 0; s < 3; s++) {
+          const sa = time * 6 + s * (Math.PI * 2 / 3);
+          ctx.fillStyle = '#fde047';
+          drawStar(podX + Math.cos(sa) * (podR + 12), podY - 10 + Math.sin(sa) * 10, 6, 5);
+        }
+      }
+
       ctx.restore();
     }
 
     function drawParticles() {
-      for (const pt of particles) {
-        const alpha = clamp(pt.life / pt.maxLife, 0, 1);
+      for (const p of particles) {
+        const alpha = clamp(p.life / p.maxLife, 0, 1);
         ctx.save();
         ctx.globalAlpha = alpha;
-        if (pt.kind === 'bubble') {
-          ctx.strokeStyle = pt.color;
+        if (p.kind === 'bubble') {
+          ctx.strokeStyle = p.color;
           ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.stroke();
+        } else if (p.kind === 'star') {
+          ctx.fillStyle = p.color;
+          drawStar(p.x, p.y, p.r, 5);
+        } else if (p.kind === 'heart') {
+          ctx.fillStyle = p.color;
+          drawHeart(p.x, p.y, p.r);
+        } else if (p.kind === 'spark') {
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = 2.6;
           ctx.beginPath();
-          ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          ctx.moveTo(p.x - p.r, p.y - p.r);
+          ctx.lineTo(p.x + p.r * 0.4, p.y);
+          ctx.lineTo(p.x - p.r * 0.3, p.y + p.r * 0.3);
+          ctx.lineTo(p.x + p.r, p.y + p.r);
           ctx.stroke();
-        } else if (pt.kind === 'star') {
-          ctx.fillStyle = pt.color;
-          drawStarShape(pt.x, pt.y, pt.r, 5);
         } else {
-          ctx.fillStyle = pt.color;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
         }
+        ctx.restore();
+      }
+    }
+
+    function drawScreenInkSplats() {
+      for (const s of screenInkSplats) {
+        const alpha = clamp(s.life / s.maxLife, 0, 1) * 0.78;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = '#1e1038';
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        // Cute splat droplets around main blob
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2 + s.seed;
+          ctx.arc(s.x + Math.cos(a) * (s.r * 0.95), s.y + Math.sin(a) * (s.r * 0.95), s.r * 0.32, 0, Math.PI * 2);
+        }
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawFloatTexts() {
+      for (const ft of floatTexts) {
+        const alpha = clamp(ft.life / ft.maxLife, 0, 1);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.font = `900 ${ft.size}px "Fredoka", "Nunito", system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = 'rgba(10, 25, 50, 0.78)';
+        ctx.strokeText(ft.text, ft.x, ft.y);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
         ctx.restore();
       }
     }
@@ -2750,39 +2464,39 @@
     function drawPointerRipple() {
       if (!started || !pointer.active) return;
       ctx.save();
-      ctx.strokeStyle = shark.gulping ? 'rgba(253, 224, 71, 0.7)' : 'rgba(255, 255, 255, 0.35)';
+      ctx.strokeStyle = player.gulping ? 'rgba(253, 224, 71, 0.75)' : 'rgba(255, 255, 255, 0.35)';
       ctx.lineWidth = 3;
-      const r = 14 + Math.sin(time * 7) * 4 + (shark.gulping ? 8 : 0);
       ctx.beginPath();
-      ctx.arc(pointer.x, pointer.y, r, 0, Math.PI * 2);
+      ctx.arc(pointer.x, pointer.y, 13 + Math.sin(time * 7) * 3.5 + (player.gulping ? 7 : 0), 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
 
     function render() {
-      const z = ZONES[zoneIndex];
       ctx.save();
       if (screenShake > 0.2) {
         ctx.translate(rand(-screenShake, screenShake), rand(-screenShake, screenShake));
       }
 
-      drawSkyAndWater(z);
-      drawBackgroundLife(z);
-      drawSnacks();
-      drawJellies();
-      drawPuffers();
-      drawPopBubbles();
-      drawBuddies();
-      drawWhaleShark();
+      drawSkyAndOcean();
+      drawYummyTargets();
+      drawHazards();
+
+      // Family pod swims slightly behind player for depth
+      for (const fs of familySwimmers) {
+        drawCuteWhaleShark(fs, fs.who, false);
+      }
+      drawCuteWhaleShark(player, activeWho, true);
+
+      drawGuideArrow();
       drawParticles();
       drawPointerRipple();
+      drawScreenInkSplats();
+      drawFloatTexts();
 
       ctx.restore();
     }
 
-    // =========================================================
-    // 60FPS GAME LOOP
-    // =========================================================
     let lastTime = performance.now();
     function loop(now) {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
