@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Whale Shark Splash!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 540px;
+      overflow: hidden;
+      background: #062847;
+      font-family: "Fredoka", "Nunito", "Quicksand", "Comic Sans MS", system-ui, -apple-system, sans-serif;
+      touch-action: none;
+    }
+
+    #game-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 540px;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    /* Top HUD */
+    #hud {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .pill-score {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 3px solid rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      padding: 6px 16px 6px 10px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 24px;
+      text-shadow: 0 2px 6px rgba(0, 30, 60, 0.55);
+      box-shadow: 0 6px 18px rgba(0, 20, 45, 0.22);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pill-score.pop {
+      transform: scale(1.16);
+    }
+
+    .star-icon {
+      font-size: 28px;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+    }
+
+    /* Rainbow Belly / Party Meter */
+    .meter-wrap {
+      flex: 1;
+      max-width: 280px;
+      min-width: 120px;
+      height: 36px;
+      background: rgba(8, 32, 62, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 3px solid rgba(255, 255, 255, 0.65);
+      border-radius: 999px;
+      padding: 4px;
+      position: relative;
+      box-shadow: 0 6px 18px rgba(0, 20, 45, 0.25);
+      pointer-events: none;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff6b9d, #ffd166, #06d6a0, #4cc9f0, #b5179e);
+      background-size: 200% 100%;
+      animation: rainbowSlide 2.2s linear infinite;
+      transition: width 0.18s ease-out;
+      box-shadow: 0 0 12px rgba(255, 220, 120, 0.7);
+    }
+
+    .meter-badge {
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff8b8, #ffb703);
+      border: 3px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .meter-wrap.party-active {
+      animation: pulseGlow 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes rainbowSlide {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    @keyframes pulseGlow {
+      from { transform: scale(1); box-shadow: 0 0 14px rgba(255, 230, 100, 0.75); }
+      to { transform: scale(1.06); box-shadow: 0 0 28px rgba(255, 110, 220, 0.95); }
+    }
+
+    /* Big Toddler-Friendly Action Buttons */
+    .icon-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 20, 45, 0.28);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
+    }
+
+    .icon-btn:hover {
+      transform: scale(1.08);
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    /* Bottom Action Controls */
+    #bottom-controls {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .big-toy-btn {
+      pointer-events: auto;
+      height: 74px;
+      min-width: 74px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      font-size: 30px;
+      font-weight: 900;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 10px 24px rgba(0, 18, 42, 0.35), inset 0 4px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .big-toy-btn:active, .big-toy-btn.pressed {
+      transform: scale(0.91);
+    }
+
+    #gulp-btn {
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+    }
+
+    #flip-btn {
+      background: linear-gradient(180deg, #fb7185, #e11d48);
+    }
+
+    .btn-label {
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    @media (max-width: 560px) {
+      .btn-label { display: none; }
+      .big-toy-btn { padding: 0; width: 72px; }
+      .pill-score { font-size: 20px; padding: 5px 12px 5px 8px; }
+      .icon-btn { width: 48px; height: 48px; font-size: 24px; }
+    }
+
+    /* Title Overlay */
+    #title-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: radial-gradient(circle at 50% 45%, rgba(12, 74, 130, 0.25), rgba(4, 24, 48, 0.62));
+      z-index: 20;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      padding: 20px;
+      text-align: center;
+    }
+
+    #title-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.06);
+    }
+
+    .game-title {
+      font-size: clamp(38px, 7vw, 72px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.05;
+      letter-spacing: 1px;
+      text-shadow:
+        0 4px 0 #0369a1,
+        0 8px 0 #0c4a6e,
+        0 14px 28px rgba(0, 15, 35, 0.55);
+      animation: titleBob 2.6s ease-in-out infinite;
+    }
+
+    .title-sub {
+      font-size: clamp(16px, 2.5vw, 22px);
+      font-weight: 700;
+      color: #e0f2fe;
+      text-shadow: 0 2px 8px rgba(0, 20, 45, 0.65);
+      max-width: 480px;
+    }
+
+    .play-btn {
+      margin-top: 8px;
+      padding: 18px 46px;
+      border-radius: 999px;
+      border: 5px solid #fff;
+      background: linear-gradient(180deg, #fde047, #f59e0b);
+      color: #451a03;
+      font-size: clamp(28px, 4.5vw, 40px);
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow:
+        0 10px 0 #b45309,
+        0 18px 34px rgba(0, 15, 35, 0.45);
+      animation: playPulse 1.6s ease-in-out infinite;
+      transition: transform 0.12s;
+    }
+
+    .play-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .play-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 4px 0 #b45309, 0 8px 16px rgba(0, 15, 35, 0.45);
+    }
+
+    .hint-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .hint-chip {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 6px 14px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Celebration Banner */
+    #banner {
+      position: absolute;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.5);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+      background: linear-gradient(90deg, #ff5e99, #ffb703, #06d6a0, #38bdf8);
+      border: 4px solid #fff;
+      border-radius: 999px;
+      padding: 10px 28px;
+      color: #fff;
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 900;
+      white-space: nowrap;
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    }
+
+    #banner.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    @keyframes titleBob {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    @keyframes playPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+  </style>
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" style="display:none;">
+      <div class="hud-group">
+        <div class="pill-score" id="score-pill" title="Snacks & Stars">
+          <span class="star-icon">⭐</span>
+          <span id="score-val">0</span>
+        </div>
+        <div class="pill-score" id="friends-pill" title="Ocean Friends">
+          <span class="star-icon">🦈</span>
+          <span id="friends-val">0</span>
+        </div>
+      </div>
+
+      <div class="meter-wrap" id="party-meter" title="Rainbow Party Meter">
+        <div class="meter-fill" id="meter-fill"></div>
+        <div class="meter-badge" id="meter-badge">🌈</div>
+      </div>
+
+      <div class="hud-group">
+        <button class="icon-btn" id="hat-btn" title="Change Silly Hat" aria-label="Change Silly Hat">👑</button>
+        <button class="icon-btn" id="zone-btn" title="Change Ocean Zone" aria-label="Change Ocean Zone">🌊</button>
+        <button class="icon-btn" id="sound-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+      </div>
+    </div>
+
+    <!-- Celebration Banner -->
+    <div id="banner">🌈 RAINBOW PARTY! 🌈</div>
+
+    <!-- Bottom Big Controls -->
+    <div id="bottom-controls" style="display:none;">
+      <button class="big-toy-btn" id="gulp-btn" aria-label="Big Gulp Boost">
+        <span>😮</span><span class="btn-label">BIG GULP!</span>
+      </button>
+      <button class="big-toy-btn" id="flip-btn" aria-label="Bubble Trick">
+        <span>🫧</span><span class="btn-label">SPLASH TRICK!</span>
+      </button>
+    </div>
+
+    <!-- Start Title Overlay -->
+    <div id="title-overlay">
+      <div class="game-title">🐋 Whale Shark Splash!</div>
+      <div class="title-sub">Swim, Big Gulp plankton, bounce on jellies, pop pufferfish & leap into the sky!</div>
+      <button class="play-btn" id="play-btn">▶ PLAY!</button>
+      <div class="hint-chips">
+        <div class="hint-chip">👆 Touch / Mouse to Swim</div>
+        <div class="hint-chip">😮 Hold or Space = Big Gulp</div>
+        <div class="hint-chip">🌈 Swim Up to Jump!</div>
+        <div class="hint-chip">⌨️ Any Key = Surprise!</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // =========================================================
+    // CANVAS & RESPONSIVE SETUP
+    // =========================================================
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+
+    let W = 960;
+    let H = 600;
+    let DPR = 1;
+    let surfaceY = 135;
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      W = Math.max(320, rect.width);
+      H = Math.max(400, rect.height);
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(W * DPR);
+      canvas.height = Math.floor(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      surfaceY = Math.max(105, Math.min(175, H * 0.22));
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // =========================================================
+    // WEB AUDIO PROCEDURAL SOUND ENGINE (ZERO EXTERNAL FILES)
+    // =========================================================
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+        this.scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
+        this.comboIdx = 0;
+        this.lastNoteTime = 0;
+        this.partyStep = 0;
+        this.partyTimer = 0;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      toggle() {
+        this.enabled = !this.enabled;
+        if (this.enabled) {
+          this.init();
+          this.playChime(523.25, 0.16);
+        }
+        return this.enabled;
+      }
+
+      playGulpNote() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        if (now - this.lastNoteTime > 0.65) this.comboIdx = 0;
+        else this.comboIdx = (this.comboIdx + 1) % this.scale.length;
+        this.lastNoteTime = now;
+
+        const freq = this.scale[this.comboIdx];
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq * 0.92, now);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.03);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.04, now + 0.14);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.18, now + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      }
+
+      playBoing() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(170, now);
+        osc.frequency.exponentialRampToValueAtTime(490, now + 0.12);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.24);
+        osc.frequency.exponentialRampToValueAtTime(380, now + 0.34);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.24, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.4);
+      }
+
+      playPufferPoof() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Squeak up
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(260, now);
+        osc.frequency.exponentialRampToValueAtTime(920, now + 0.11);
+        osc.frequency.exponentialRampToValueAtTime(620, now + 0.2);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.2, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      }
+
+      playSplash(big = true) {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const dur = big ? 0.42 : 0.22;
+        const bufferSize = Math.floor(this.ctx.sampleRate * dur);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        }
+
+        const src = this.ctx.createBufferSource();
+        src.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(big ? 950 : 1200, now);
+        filter.frequency.exponentialRampToValueAtTime(320, now + dur);
+        filter.Q.value = 0.9;
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(big ? 0.28 : 0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        src.start(now);
+
+        if (big) {
+          // Happy upward whoosh-chime
+          this.playChime(523.25, 0.14, 0.04);
+          this.playChime(659.25, 0.14, 0.11);
+        }
+      }
+
+      playBubblePop() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        const base = 360 + Math.random() * 340;
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(base * 2.1, now + 0.065);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      }
+
+      playWhoosh() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(190, now + 0.26);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      }
+
+      playChime(freq, vol = 0.16, delay = 0) {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.34);
+      }
+
+      playFanfare() {
+        if (!this.enabled || !this.ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((f, i) => this.playChime(f, 0.18, i * 0.085));
+      }
+
+      playWhaleToot() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(390, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(280, now + 0.34);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.18, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.4);
+      }
+
+      tickPartyMusic(dt) {
+        if (!this.enabled || !this.ctx) return;
+        this.partyTimer -= dt;
+        if (this.partyTimer <= 0) {
+          const melody = [523.25, 659.25, 783.99, 659.25, 880.0, 783.99, 659.25, 587.33];
+          const freq = melody[this.partyStep % melody.length];
+          this.playChime(freq, 0.09);
+          this.partyStep++;
+          this.partyTimer = 0.22;
+        }
+      }
+    }
+
+    const sfx = new SoundEngine();
+
+    // =========================================================
+    // OCEAN ZONES (DYNAMIC VISUALS SO IT NEVER GETS BORING)
+    // =========================================================
+    const ZONES = [
+      {
+        name: 'Sunny Coral Reef',
+        icon: '☀️',
+        skyTop: '#38bdf8',
+        skyBot: '#bae6fd',
+        waterTop: '#0ea5e9',
+        waterMid: '#0284c7',
+        waterBot: '#075985',
+        sandTop: '#fde68a',
+        sandBot: '#f59e0b',
+        rayColor: 'rgba(255, 255, 220, 0.16)',
+        glowMode: false,
+        coralPalette: ['#fb7185', '#fb923c', '#facc15', '#c084fc', '#34d399']
+      },
+      {
+        name: 'Kelp Playground',
+        icon: '🌿',
+        skyTop: '#fb7185',
+        skyBot: '#fde68a',
+        waterTop: '#14b8a6',
+        waterMid: '#0d9488',
+        waterBot: '#115e59',
+        sandTop: '#fcd34d',
+        sandBot: '#d97706',
+        rayColor: 'rgba(255, 235, 190, 0.14)',
+        glowMode: false,
+        coralPalette: ['#34d399', '#2dd4bf', '#a3e635', '#f472b6', '#fbbf24']
+      },
+      {
+        name: 'Starlight Deep',
+        icon: '✨',
+        skyTop: '#1e1b4b',
+        skyBot: '#4c1d95',
+        waterTop: '#1d4ed8',
+        waterMid: '#1e3a8a',
+        waterBot: '#0f172a',
+        sandTop: '#6366f1',
+        sandBot: '#312e81',
+        rayColor: 'rgba(125, 211, 252, 0.14)',
+        glowMode: true,
+        coralPalette: ['#38bdf8', '#e879f9', '#4ade80', '#facc15', '#818cf8']
+      }
+    ];
+
+    const HATS = [
+      { id: 'none', icon: '👑', label: 'No Hat' },
+      { id: 'crown', icon: '👑', label: 'Royal Crown' },
+      { id: 'pirate', icon: '🏴‍☠️', label: 'Pirate Hat' },
+      { id: 'party', icon: '🥳', label: 'Party Hat' },
+      { id: 'shades', icon: '😎', label: 'Cool Shades' },
+      { id: 'flower', icon: '🌺', label: 'Flower Crown' }
+    ];
+
+    // =========================================================
+    // GAME STATE
+    // =========================================================
+    let started = false;
+    let time = 0;
+    let zoneIndex = 0;
+    let score = 0;
+    let meter = 0;
+    const METER_MAX = 100;
+    let partyTime = 0;
+    let screenShake = 0;
+    let rainbowSkyTimer = 0;
+    let bannerTimer = 0;
+
+    // Input State
+    const pointer = {
+      active: false,
+      down: false,
+      x: W * 0.65,
+      y: H * 0.55
+    };
+    const keys = {};
+    let gulpButtonHeld = false;
+    let lastGulpSound = 0;
+
+    // =========================================================
+    // WHALE SHARK HERO (ARTICULATED SPINE + SPOTTED BACK)
+    // =========================================================
+    const NUM_SEGMENTS = 10;
+    const shark = {
+      x: W * 0.35,
+      y: H * 0.55,
+      vx: 110,
+      vy: 0,
+      angle: 0,
+      targetAngle: 0,
+      speed: 0,
+      mouthOpen: 0,
+      gulping: false,
+      inAir: false,
+      flipSpin: 0,
+      happyTimer: 0,
+      hatIndex: 0,
+      tailPhase: 0,
+      segments: [],
+      spots: []
+    };
+
+    function initShark() {
+      shark.x = W * 0.38;
+      shark.y = H * 0.56;
+      shark.segments = [];
+      for (let i = 0; i < NUM_SEGMENTS; i++) {
+        shark.segments.push({
+          x: shark.x - i * 16,
+          y: shark.y,
+          angle: 0
+        });
+      }
+      // Characteristic Whale Shark starry spots & stripes pattern
+      shark.spots = [];
+      for (let i = 0; i < 28; i++) {
+        const t = 0.08 + (i / 28) * 0.72; // along body
+        const side = ((i % 3) - 1) * 0.42 + (Math.sin(i * 4.7) * 0.14);
+        shark.spots.push({
+          t,
+          side,
+          r: 2.3 + (i % 4) * 0.9,
+          hueOffset: i * 24
+        });
+      }
+    }
+    initShark();
+
+    // =========================================================
+    // WORLD ENTITIES
+    // =========================================================
+    const snacks = [];       // plankton, krill, stars, pearls
+    const jellies = [];      // bouncy jellyfish trampolines
+    const puffers = [];      // squeaky inflatable pufferfish
+    const chests = [];       // seabed treasure chests / clams
+    const geysers = [];      // bubble vents
+    const popBubbles = [];   // big rainbow poppable bubbles
+    const buddies = [];      // baby whale sharks & turtle friends
+    const bgFish = [];       // parallax ambient fish & manta rays
+    const particles = [];    // splashes, sparkles, confetti, micro-bubbles
+    const kelp = [];         // swaying seabed kelp & corals
+    const clouds = [];       // fluffy sky clouds
+    const birds = [];        // friendly seagulls
+
+    // Helpers
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const dist = (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1);
+
+    function showBanner(text, duration = 2.6) {
+      const el = document.getElementById('banner');
+      el.textContent = text;
+      el.classList.add('show');
+      bannerTimer = duration;
+    }
+
+    function updateHUD(popScore = false) {
+      document.getElementById('score-val').textContent = score;
+      document.getElementById('friends-val').textContent = buddies.length;
+      const pct = partyTime > 0 ? (partyTime / 9.5) * 100 : (meter / METER_MAX) * 100;
+      document.getElementById('meter-fill').style.width = clamp(pct, 0, 100) + '%';
+      const mw = document.getElementById('party-meter');
+      if (partyTime > 0) mw.classList.add('party-active');
+      else mw.classList.remove('party-active');
+
+      if (popScore) {
+        const sp = document.getElementById('score-pill');
+        sp.classList.remove('pop');
+        void sp.offsetWidth;
+        sp.classList.add('pop');
+        setTimeout(() => sp.classList.remove('pop'), 160);
+      }
+    }
+
+    // =========================================================
+    // SPAWNERS
+    // =========================================================
+    function populateScenery() {
+      kelp.length = 0;
+      const count = Math.max(10, Math.floor(W / 75));
+      for (let i = 0; i < count; i++) {
+        kelp.push({
+          x: (i + 0.5) * (W / count) + rand(-25, 25),
+          type: Math.random() < 0.55 ? 'kelp' : 'coral',
+          height: rand(55, 135),
+          phase: rand(0, Math.PI * 2),
+          colorIdx: i % 5,
+          sway: rand(0.8, 1.5)
+        });
+      }
+
+      clouds.length = 0;
+      for (let i = 0; i < 5; i++) {
+        clouds.push({
+          x: rand(0, W),
+          y: rand(22, surfaceY - 38),
+          scale: rand(0.65, 1.25),
+          speed: rand(8, 20)
+        });
+      }
+
+      birds.length = 0;
+      for (let i = 0; i < 3; i++) {
+        birds.push({
+          x: rand(0, W),
+          y: rand(28, surfaceY - 35),
+          vx: rand(30, 55) * (Math.random() < 0.5 ? 1 : -1),
+          vy: 0,
+          wing: rand(0, 6),
+          scared: 0
+        });
+      }
+
+      geysers.length = 0;
+      const gCount = W > 700 ? 3 : 2;
+      for (let i = 0; i < gCount; i++) {
+        geysers.push({
+          x: W * (0.2 + i * (0.6 / Math.max(1, gCount - 1))),
+          timer: rand(0, 4),
+          active: false,
+          activeTime: 0
+        });
+      }
+
+      chests.length = 0;
+      const cCount = W > 680 ? 2 : 1;
+      for (let i = 0; i < cCount; i++) {
+        chests.push({
+          x: W * (cCount === 1 ? 0.5 : (i === 0 ? 0.34 : 0.72)),
+          open: 0,
+          cooldown: 0,
+          kind: i % 2 === 0 ? 'chest' : 'clam'
+        });
+      }
+
+      bgFish.length = 0;
+      for (let i = 0; i < 8; i++) {
+        bgFish.push({
+          x: rand(0, W),
+          y: rand(surfaceY + 45, H - 90),
+          vx: rand(22, 48) * (Math.random() < 0.5 ? 1 : -1),
+          size: rand(12, 24),
+          isManta: i === 0,
+          phase: rand(0, 6.28)
+        });
+      }
+    }
+
+    function spawnPlanktonRibbon(cx, cy, count = 10, special = false) {
+      const startX = cx ?? rand(90, W - 90);
+      const startY = cy ?? rand(surfaceY + 60, H - 100);
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      const colors = ['#fde047', '#fb923c', '#38bdf8', '#f472b6', '#4ade80', '#c084fc'];
+      const baseColor = colors[Math.floor(Math.random() * colors.length)];
+
+      for (let i = 0; i < count; i++) {
+        if (snacks.length > 130) break;
+        const kind = special
+          ? (i % 2 === 0 ? 'star' : 'krill')
+          : (Math.random() < 0.35 ? 'krill' : 'plankton');
+        snacks.push({
+          x: clamp(startX + dir * i * 24 + rand(-10, 10), 40, W - 40),
+          y: clamp(startY + Math.sin(i * 0.7) * 26 + rand(-8, 8), surfaceY + 35, H - 65),
+          vx: dir * rand(12, 28),
+          vy: rand(-10, 10),
+          r: kind === 'star' ? 14 : (kind === 'krill' ? 11 : 9),
+          kind,
+          color: special ? colors[i % colors.length] : baseColor,
+          phase: rand(0, Math.PI * 2),
+          sucked: false
+        });
+      }
+    }
+
+    function spawnJelly() {
+      const colors = ['#f472b6', '#c084fc', '#38bdf8', '#fb7185', '#2dd4bf'];
+      jellies.push({
+        x: rand(80, W - 80),
+        y: rand(surfaceY + 80, H - 130),
+        vx: rand(-16, 16),
+        vy: rand(-12, 12),
+        r: rand(26, 34),
+        color: colors[Math.floor(Math.random() * colors.length)],
+        phase: rand(0, Math.PI * 2),
+        squish: 0,
+        cooldown: 0
+      });
+    }
+
+    function spawnPuffer() {
+      puffers.push({
+        x: rand(90, W - 90),
+        y: rand(surfaceY + 90, H - 110),
+        vx: rand(25, 55) * (Math.random() < 0.5 ? 1 : -1),
+        vy: rand(-15, 15),
+        r: 22,
+        puff: 0,
+        puffTimer: 0,
+        spin: 0,
+        cooldown: 0,
+        color: Math.random() < 0.5 ? '#facc15' : '#fb923c'
+      });
+    }
+
+    function spawnPopBubble(x, y, big = true) {
+      if (popBubbles.length > 32) return;
+      popBubbles.push({
+        x: x ?? rand(60, W - 60),
+        y: y ?? H - 40,
+        vx: rand(-22, 22),
+        vy: rand(-55, -95),
+        r: big ? rand(22, 36) : rand(14, 22),
+        hue: rand(0, 360),
+        phase: rand(0, Math.PI * 2),
+        life: 12
+      });
+    }
+
+    function addBuddy(kind) {
+      if (buddies.length >= 6) {
+        // Already full parade — throw a giant star shower instead!
+        spawnPlanktonRibbon(shark.x, shark.y, 12, true);
+        return;
+      }
+      const types = ['babyShark', 'turtle', 'clownfish'];
+      const chosen = kind || types[buddies.length % types.length];
+      buddies.push({
+        x: shark.x - 60,
+        y: shark.y + rand(-30, 30),
+        vx: 0,
+        vy: 0,
+        angle: 0,
+        kind: chosen,
+        phase: rand(0, Math.PI * 2),
+        offsetIdx: buddies.length + 1
+      });
+      sfx.playFanfare();
+      updateHUD(false);
+    }
+
+    function spawnParticles(x, y, count, opts = {}) {
+      for (let i = 0; i < count; i++) {
+        if (particles.length > 260) particles.shift();
+        const a = opts.angle !== undefined
+          ? opts.angle + rand(-(opts.spread ?? 1.2), opts.spread ?? 1.2)
+          : rand(0, Math.PI * 2);
+        const spd = rand(opts.minSpeed ?? 40, opts.maxSpeed ?? 220);
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd + (opts.vyBias ?? 0),
+          r: rand(opts.minR ?? 3, opts.maxR ?? 9),
+          color: opts.rainbow
+            ? `hsl(${Math.floor(rand(0, 360))}, 95%, 68%)`
+            : (opts.color ?? '#ffffff'),
+          life: rand(opts.minLife ?? 0.35, opts.maxLife ?? 0.95),
+          maxLife: 1,
+          gravity: opts.gravity ?? 0,
+          kind: opts.kind ?? 'dot'
+        });
+        particles[particles.length - 1].maxLife = particles[particles.length - 1].life;
+      }
+    }
+
+    function initWorld() {
+      populateScenery();
+      snacks.length = 0;
+      jellies.length = 0;
+      puffers.length = 0;
+      popBubbles.length = 0;
+
+      for (let i = 0; i < 3; i++) spawnPlanktonRibbon();
+      for (let i = 0; i < 3; i++) spawnJelly();
+      for (let i = 0; i < 2; i++) spawnPuffer();
+    }
+    initWorld();
+    window.addEventListener('resize', () => {
+      populateScenery();
+    });
+
+    // =========================================================
+    // FUN INTERACTIONS: PARTY MODE, TRICKS, HATS, ZONES
+    // =========================================================
+    function addMeter(amount) {
+      if (partyTime > 0) return;
+      meter += amount;
+      if (meter >= METER_MAX) {
+        meter = 0;
+        triggerRainbowParty();
+      }
+      updateHUD(false);
+    }
+
+    function triggerRainbowParty() {
+      partyTime = 9.5;
+      screenShake = 10;
+      sfx.playFanfare();
+      showBanner('🌈 RAINBOW PARTY!! 🌈', 3.0);
+      spawnParticles(shark.x, shark.y, 45, { rainbow: true, maxSpeed: 340, minR: 5, maxR: 12, kind: 'star' });
+      addBuddy();
+      for (let i = 0; i < 3; i++) {
+        spawnPlanktonRibbon(rand(120, W - 120), rand(surfaceY + 60, H - 110), 10, true);
+      }
+      for (let i = 0; i < 8; i++) {
+        spawnPopBubble(rand(70, W - 70), rand(H * 0.5, H - 40), true);
+      }
+      updateHUD(true);
+    }
+
+    function doSplashTrick() {
+      if (!started) return;
+      shark.flipSpin = Math.PI * 2;
+      shark.happyTimer = 1.2;
+      sfx.playWhaleToot();
+      sfx.playBubblePop();
+      // Boost slightly forward
+      shark.vx += Math.cos(shark.angle) * 210;
+      shark.vy += Math.sin(shark.angle) * 210;
+      // Burst of poppable soap bubbles + rainbow stars!
+      for (let i = 0; i < 6; i++) {
+        spawnPopBubble(
+          shark.x + rand(-55, 55),
+          shark.y + rand(-35, 35),
+          true
+        );
+      }
+      spawnParticles(shark.x, shark.y, 20, { rainbow: true, maxSpeed: 240, kind: 'star' });
+      addMeter(5);
+    }
+
+    function cycleHat() {
+      shark.hatIndex = (shark.hatIndex + 1) % HATS.length;
+      const hat = HATS[shark.hatIndex];
+      document.getElementById('hat-btn').textContent = hat.id === 'none' ? '👒' : hat.icon;
+      sfx.playChime(587.33, 0.18);
+      sfx.playChime(880.0, 0.16, 0.08);
+      shark.happyTimer = 1.1;
+      spawnParticles(shark.x, shark.y - 24, 18, { rainbow: true, maxSpeed: 200, kind: 'star' });
+      if (hat.id !== 'none') showBanner(`${hat.icon} ${hat.label}!`, 1.6);
+    }
+
+    function cycleZone(announce = true) {
+      zoneIndex = (zoneIndex + 1) % ZONES.length;
+      const z = ZONES[zoneIndex];
+      document.getElementById('zone-btn').textContent = z.icon;
+      sfx.playSplash(false);
+      // Giant celebratory bubble curtain
+      for (let i = 0; i < 16; i++) {
+        spawnPopBubble(rand(40, W - 40), H - rand(0, 90), Math.random() < 0.5);
+      }
+      if (announce) showBanner(`${z.icon} ${z.name}!`, 2.0);
+    }
+
+    // =========================================================
+    // INPUT HANDLERS (TOUCH + MOUSE + KEYBOARD TODDLER-PROOF)
+    // =========================================================
+    function startGame() {
+      if (started) return;
+      started = true;
+      sfx.init();
+      sfx.playFanfare();
+      document.getElementById('title-overlay').classList.add('hidden');
+      document.getElementById('hud').style.display = 'flex';
+      document.getElementById('bottom-controls').style.display = 'flex';
+      updateHUD(false);
+      showBanner('🐋 BIG GULP TIME! 🐋', 2.2);
+      spawnPlanktonRibbon(W * 0.65, H * 0.52, 10, false);
+    }
+
+    document.getElementById('play-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      startGame();
+    });
+
+    document.getElementById('title-overlay').addEventListener('pointerdown', () => {
+      startGame();
+    });
+
+    function setPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      sfx.init();
+      if (!started) { startGame(); return; }
+      setPointerPos(e);
+      pointer.down = true;
+      // Also pop any big bubble directly tapped!
+      let popped = false;
+      for (let i = popBubbles.length - 1; i >= 0; i--) {
+        const b = popBubbles[i];
+        if (dist(pointer.x, pointer.y, b.x, b.y) < b.r + 24) {
+          popBubbleAt(i);
+          popped = true;
+        }
+      }
+      if (!popped && performance.now() - lastGulpSound > 320) {
+        sfx.playWhoosh();
+        lastGulpSound = performance.now();
+      }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!started) return;
+      setPointerPos(e);
+    });
+
+    window.addEventListener('pointerup', () => {
+      pointer.down = false;
+    });
+
+    window.addEventListener('pointercancel', () => {
+      pointer.down = false;
+    });
+
+    // Big HUD & Toy Buttons
+    const gulpBtn = document.getElementById('gulp-btn');
+    gulpBtn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      sfx.init();
+      gulpButtonHeld = true;
+      gulpBtn.classList.add('pressed');
+      sfx.playWhoosh();
+    });
+    const releaseGulp = () => {
+      gulpButtonHeld = false;
+      gulpBtn.classList.remove('pressed');
+    };
+    window.addEventListener('pointerup', releaseGulp);
+    window.addEventListener('pointercancel', releaseGulp);
+
+    document.getElementById('flip-btn').addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      sfx.init();
+      doSplashTrick();
+    });
+
+    document.getElementById('hat-btn').addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      sfx.init();
+      cycleHat();
+    });
+
+    document.getElementById('zone-btn').addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      sfx.init();
+      cycleZone(true);
+    });
+
+    document.getElementById('sound-btn').addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      const on = sfx.toggle();
+      document.getElementById('sound-btn').textContent = on ? '🔊' : '🔇';
+    });
+
+    // Keyboard Support — Arrows/WASD steer, Space = Big Gulp, ANY other key = Fun Surprise!
+    window.addEventListener('keydown', (e) => {
+      if (!started) {
+        startGame();
+        return;
+      }
+      sfx.init();
+      const code = e.code;
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) {
+        e.preventDefault();
+      }
+      const wasDown = keys[code];
+      keys[code] = true;
+
+      if (code === 'Space' && !wasDown) {
+        sfx.playWhoosh();
+      } else if (!wasDown && !['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'ShiftLeft', 'ShiftRight', 'MetaLeft', 'MetaRight', 'ControlLeft', 'AltLeft'].includes(code)) {
+        // Toddler keyboard-mash reward! Every random key press makes something fun happen!
+        const r = Math.random();
+        if (r < 0.45) {
+          doSplashTrick();
+        } else if (r < 0.72) {
+          cycleHat();
+        } else {
+          // Giant bubble fountain!
+          sfx.playBubblePop();
+          for (let i = 0; i < 6; i++) spawnPopBubble(rand(80, W - 80), H - 50, true);
+        }
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      keys[e.code] = false;
+    });
+
+    function popBubbleAt(idx) {
+      const b = popBubbles[idx];
+      popBubbles.splice(idx, 1);
+      sfx.playBubblePop();
+      score += 2;
+      addMeter(3);
+      updateHUD(true);
+      spawnParticles(b.x, b.y, 12, { rainbow: true, maxSpeed: 190, minR: 3, maxR: 7 });
+    }
+
+    // =========================================================
+    // WAVE SURFACE MATH
+    // =========================================================
+    function getWaveY(x, t) {
+      return surfaceY
+        + Math.sin(x * 0.014 + t * 2.1) * 7
+        + Math.sin(x * 0.031 - t * 1.5) * 3.5;
+    }
+
+    // =========================================================
+    // MAIN SIMULATION UPDATE
+    // =========================================================
+    function update(dt) {
+      time += dt;
+
+      if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 28);
+      if (rainbowSkyTimer > 0) rainbowSkyTimer = Math.max(0, rainbowSkyTimer - dt);
+      if (shark.happyTimer > 0) shark.happyTimer = Math.max(0, shark.happyTimer - dt);
+      if (shark.flipSpin > 0) shark.flipSpin = Math.max(0, shark.flipSpin - dt * 11.5);
+
+      if (bannerTimer > 0) {
+        bannerTimer -= dt;
+        if (bannerTimer <= 0) {
+          document.getElementById('banner').classList.remove('show');
+        }
+      }
+
+      // Rainbow Party Countdown
+      if (partyTime > 0) {
+        partyTime -= dt;
+        sfx.tickPartyMusic(dt);
+        if (Math.random() < dt * 18) {
+          spawnParticles(shark.x - Math.cos(shark.angle) * 40, shark.y - Math.sin(shark.angle) * 40, 1, {
+            rainbow: true, maxSpeed: 90, minR: 4, maxR: 9, kind: 'star'
+          });
+        }
+        if (Math.random() < dt * 2.6) {
+          spawnPlanktonRibbon(rand(100, W - 100), rand(surfaceY + 55, H - 100), 6, true);
+        }
+        updateHUD(false);
+        if (partyTime <= 0) {
+          partyTime = 0;
+          cycleZone(true);
+        }
+      }
+
+      // ---- WHALE SHARK MOVEMENT ----
+      const wasInAir = shark.inAir;
+      const localWave = getWaveY(shark.x, time);
+      shark.inAir = shark.y < localWave - 6;
+
+      // Breach & Re-entry Splashes!
+      if (!wasInAir && shark.inAir) {
+        // Launched out of water!
+        sfx.playSplash(true);
+        shark.vy = Math.min(shark.vy - 175, -360);
+        shark.happyTimer = 1.6;
+        rainbowSkyTimer = 4.2;
+        screenShake = 8;
+        score += 10;
+        addMeter(12);
+        updateHUD(true);
+        showBanner('🌈 MEGA JUMP!! 🐳', 1.7);
+        spawnParticles(shark.x, localWave, 32, {
+          color: '#e0f2fe', angle: -Math.PI / 2, spread: 1.1, minSpeed: 110, maxSpeed: 340, gravity: 460, minR: 4, maxR: 10
+        });
+        // Scatter seagulls playfully
+        birds.forEach(b => { b.scared = 1.4; b.vy = -120; });
+      } else if (wasInAir && !shark.inAir) {
+        // Belly flop splash back into ocean!
+        sfx.playSplash(true);
+        screenShake = 11;
+        spawnParticles(shark.x, localWave, 36, {
+          color: '#ffffff', angle: -Math.PI / 2, spread: 1.35, minSpeed: 90, maxSpeed: 310, gravity: 420, minR: 4, maxR: 11
+        });
+        // Send fizzy bubbles down into the water
+        for (let i = 0; i < 5; i++) {
+          spawnPopBubble(shark.x + rand(-70, 70), localWave + rand(25, 70), false);
+        }
+      }
+
+      // Check keyboard steering
+      let kx = 0, ky = 0;
+      if (keys['ArrowLeft'] || keys['KeyA']) kx -= 1;
+      if (keys['ArrowRight'] || keys['KeyD']) kx += 1;
+      if (keys['ArrowUp'] || keys['KeyW']) ky -= 1;
+      if (keys['ArrowDown'] || keys['KeyS']) ky += 1;
+
+      const usingKeys = (kx !== 0 || ky !== 0);
+      const wantGulp = started && (pointer.down || gulpButtonHeld || keys['Space']);
+      shark.gulping = wantGulp;
+
+      // Auto-open mouth gently when near tasty snacks even without holding gulp
+      let nearSnack = false;
+      for (let i = 0; i < snacks.length; i++) {
+        if (dist(shark.x + Math.cos(shark.angle) * 48, shark.y + Math.sin(shark.angle) * 48, snacks[i].x, snacks[i].y) < 115) {
+          nearSnack = true;
+          break;
+        }
+      }
+      const targetMouth = shark.gulping ? 1 : (nearSnack ? 0.65 : 0);
+      shark.mouthOpen += (targetMouth - shark.mouthOpen) * Math.min(1, dt * 11);
+
+      const boostMult = (partyTime > 0 ? 1.45 : 1) * (shark.gulping ? 1.28 : 1);
+
+      if (!started) {
+        // Gentle scenic figure-8 demo swim behind title screen
+        const tx = W * 0.5 + Math.cos(time * 0.65) * (W * 0.28);
+        const ty = H * 0.58 + Math.sin(time * 1.3) * (H * 0.16);
+        const dx = tx - shark.x;
+        const dy = ty - shark.y;
+        shark.vx += (dx * 1.8 - shark.vx) * dt * 3;
+        shark.vy += (dy * 1.8 - shark.vy) * dt * 3;
+      } else if (shark.inAir) {
+        // Arc gracefully through the sky!
+        shark.vy += 640 * dt;
+        if (usingKeys) shark.vx += kx * 260 * dt;
+        else if (pointer.active) shark.vx += clamp((pointer.x - shark.x) * 1.4, -220, 220) * dt;
+        shark.vx *= 0.992;
+      } else {
+        // Underwater smooth steering
+        const maxSpd = 340 * boostMult;
+        if (usingKeys) {
+          const len = Math.hypot(kx, ky) || 1;
+          const tvx = (kx / len) * maxSpd;
+          const tvy = (ky / len) * maxSpd;
+          shark.vx += (tvx - shark.vx) * Math.min(1, dt * 6.5);
+          shark.vy += (tvy - shark.vy) * Math.min(1, dt * 6.5);
+          pointer.active = false;
+        } else if (pointer.active) {
+          const dx = pointer.x - shark.x;
+          const dy = pointer.y - shark.y;
+          const d = Math.hypot(dx, dy);
+          if (d > 14) {
+            const desiredSpd = clamp(d * 2.7, 70, maxSpd);
+            const tvx = (dx / d) * desiredSpd;
+            const tvy = (dy / d) * desiredSpd;
+            shark.vx += (tvx - shark.vx) * Math.min(1, dt * 5.8);
+            shark.vy += (tvy - shark.vy) * Math.min(1, dt * 5.8);
+          } else {
+            shark.vx *= Math.pow(0.25, dt);
+            shark.vy *= Math.pow(0.25, dt);
+          }
+        } else {
+          // Gentle cruising
+          shark.vx *= Math.pow(0.65, dt);
+          shark.vy *= Math.pow(0.65, dt);
+        }
+
+        // Little upward breach assist if swimming briskly toward the surface!
+        if (shark.y < localWave + 42 && shark.vy < -150) {
+          shark.vy -= 260 * dt;
+        }
+      }
+
+      shark.x += shark.vx * dt;
+      shark.y += shark.vy * dt;
+
+      // Soft bouncy borders so the shark never gets lost off-screen
+      const marginX = 48;
+      if (shark.x < marginX) { shark.x = marginX; shark.vx = Math.abs(shark.vx) * 0.5; }
+      if (shark.x > W - marginX) { shark.x = W - marginX; shark.vx = -Math.abs(shark.vx) * 0.5; }
+      if (shark.y < 32) { shark.y = 32; shark.vy = Math.abs(shark.vy) * 0.4; }
+      if (shark.y > H - 56) { shark.y = H - 56; shark.vy = -Math.abs(shark.vy) * 0.4; }
+
+      shark.speed = Math.hypot(shark.vx, shark.vy);
+      if (shark.speed > 18) {
+        const desiredAngle = Math.atan2(shark.vy, shark.vx);
+        let diff = desiredAngle - shark.angle;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        shark.angle += diff * Math.min(1, dt * 10);
+      }
+
+      // Tail swish & articulated spine kinematics
+      shark.tailPhase += dt * (4.2 + shark.speed * 0.028);
+      shark.segments[0].x = shark.x;
+      shark.segments[0].y = shark.y;
+      shark.segments[0].angle = shark.angle;
+
+      const segSpacing = 15.5;
+      for (let i = 1; i < NUM_SEGMENTS; i++) {
+        const prev = shark.segments[i - 1];
+        const curr = shark.segments[i];
+        const dx = curr.x - prev.x;
+        const dy = curr.y - prev.y;
+        let a = Math.atan2(dy, dx);
+        // Organic sinusoidal tail sway!
+        const swayAmp = (i / NUM_SEGMENTS) * (shark.inAir ? 0.08 : 0.16);
+        a += Math.sin(shark.tailPhase - i * 0.55) * swayAmp;
+        curr.x = prev.x + Math.cos(a) * segSpacing;
+        curr.y = prev.y + Math.sin(a) * segSpacing;
+        curr.angle = a + Math.PI;
+      }
+
+      // Swimming bubble trail
+      if (!shark.inAir && shark.speed > 110 && Math.random() < dt * (shark.gulping ? 20 : 8)) {
+        const tail = shark.segments[NUM_SEGMENTS - 1];
+        spawnParticles(tail.x, tail.y, 1, {
+          color: 'rgba(220,248,255,0.85)',
+          minSpeed: 10, maxSpeed: 40, vyBias: -45, minR: 2.5, maxR: 6, kind: 'bubble', minLife: 0.5, maxLife: 1.1
+        });
+      }
+
+      // ---- MOUTH POSITION & BIG GULP VORTEX ----
+      const mouthX = shark.x + Math.cos(shark.angle) * 34;
+      const mouthY = shark.y + Math.sin(shark.angle) * 34;
+      const suctionRange = shark.gulping ? (partyTime > 0 ? 270 : 225) : 78;
+
+      // ---- SNACKS (PLANKTON, KRILL, STARS, PEARLS) ----
+      for (let i = snacks.length - 1; i >= 0; i--) {
+        const s = snacks[i];
+        s.phase += dt * 4.5;
+        s.x += s.vx * dt;
+        s.y += (s.vy + Math.sin(s.phase) * 14) * dt;
+
+        // Wrap gently horizontally
+        if (s.x < 24) { s.x = 24; s.vx = Math.abs(s.vx); }
+        if (s.x > W - 24) { s.x = W - 24; s.vx = -Math.abs(s.vx); }
+        if (s.y < surfaceY + 24) { s.y = surfaceY + 24; s.vy = Math.abs(s.vy); }
+        if (s.y > H - 55) { s.y = H - 55; s.vy = -Math.abs(s.vy); }
+
+        // Suction vortex pull!
+        const dx = mouthX - s.x;
+        const dy = mouthY - s.y;
+        const d = Math.hypot(dx, dy);
+
+        if (d < suctionRange) {
+          const toSnackAngle = Math.atan2(-dy, -dx);
+          let angDiff = toSnackAngle - shark.angle;
+          while (angDiff > Math.PI) angDiff -= Math.PI * 2;
+          while (angDiff < -Math.PI) angDiff += Math.PI * 2;
+
+          if (Math.abs(angDiff) < 1.15 || d < 75) {
+            const pull = shark.gulping ? 620 : 280;
+            // Spiral swirl toward mouth!
+            const swirlX = -dy / (d || 1) * (shark.gulping ? 110 : 20);
+            const swirlY = dx / (d || 1) * (shark.gulping ? 110 : 20);
+            s.x += ((dx / (d || 1)) * pull + swirlX) * dt;
+            s.y += ((dy / (d || 1)) * pull + swirlY) * dt;
+            s.sucked = true;
+          }
+        }
+
+        // GULPED!
+        if (d < 40) {
+          snacks.splice(i, 1);
+          if (started) {
+            sfx.playGulpNote();
+            const pts = s.kind === 'star' ? 5 : (s.kind === 'pearl' ? 4 : 1);
+            score += pts;
+            addMeter(s.kind === 'star' ? 6 : 2.5);
+            shark.happyTimer = 0.45;
+            updateHUD(true);
+            spawnParticles(mouthX, mouthY, 7, {
+              color: s.color, maxSpeed: 150, minR: 3, maxR: 6, kind: s.kind === 'star' ? 'star' : 'dot'
+            });
+          }
+        }
+      }
+
+      // Keep ocean generously filled with yummy snacks!
+      if (snacks.length < 22) {
+        spawnPlanktonRibbon();
+      }
+
+      // ---- BOUNCY JELLYFISH TRAMPOLINES ----
+      for (const j of jellies) {
+        j.phase += dt * 3.2;
+        if (j.squish > 0) j.squish = Math.max(0, j.squish - dt * 3.8);
+        if (j.cooldown > 0) j.cooldown -= dt;
+
+        j.x += j.vx * dt;
+        j.y += (j.vy + Math.sin(j.phase) * 20) * dt;
+        if (j.x < 55 || j.x > W - 55) j.vx *= -1;
+        if (j.y < surfaceY + 60 || j.y > H - 95) j.vy *= -1;
+
+        if (started && j.cooldown <= 0 && dist(shark.x, shark.y, j.x, j.y) < j.r + 36) {
+          j.squish = 1;
+          j.cooldown = 0.55;
+          sfx.playBoing();
+          screenShake = 6;
+          // Playful trampoline bounce — biases slightly upward for surprise sky jumps!
+          const ang = Math.atan2(shark.y - j.y, shark.x - j.x);
+          shark.vx = Math.cos(ang) * 340;
+          shark.vy = Math.min(Math.sin(ang) * 340 - 160, -240);
+          shark.happyTimer = 0.9;
+          score += 5;
+          addMeter(7);
+          updateHUD(true);
+          spawnParticles(j.x, j.y, 16, { color: j.color, maxSpeed: 240, minR: 4, maxR: 9, kind: 'star' });
+        }
+      }
+
+      // ---- SQUEAKY PUFFERFISH ----
+      for (const p of puffers) {
+        if (p.cooldown > 0) p.cooldown -= dt;
+        if (p.puffTimer > 0) {
+          p.puffTimer -= dt;
+          p.puff += (1 - p.puff) * Math.min(1, dt * 14);
+          p.spin += dt * 9;
+        } else {
+          p.puff += (0 - p.puff) * Math.min(1, dt * 6);
+          p.spin *= 0.9;
+        }
+
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vx *= Math.pow(0.75, dt);
+        p.vy *= Math.pow(0.75, dt);
+        if (Math.hypot(p.vx, p.vy) < 34) {
+          p.vx += (p.vx >= 0 ? 1 : -1) * 45 * dt;
+        }
+        if (p.x < 55) { p.x = 55; p.vx = Math.abs(p.vx); }
+        if (p.x > W - 55) { p.x = W - 55; p.vx = -Math.abs(p.vx); }
+        if (p.y < surfaceY + 60) { p.y = surfaceY + 60; p.vy = Math.abs(p.vy); }
+        if (p.y > H - 85) { p.y = H - 85; p.vy = -Math.abs(p.vy); }
+
+        const currR = p.r * (1 + p.puff * 1.45);
+        if (started && p.cooldown <= 0 && dist(shark.x, shark.y, p.x, p.y) < currR + 38) {
+          p.puffTimer = 2.4;
+          p.cooldown = 0.8;
+          sfx.playPufferPoof();
+          const ang = Math.atan2(p.y - shark.y, p.x - shark.x);
+          p.vx = Math.cos(ang) * 320;
+          p.vy = Math.sin(ang) * 280;
+          score += 5;
+          addMeter(8);
+          updateHUD(true);
+          spawnParticles(p.x, p.y, 14, { color: '#fef08a', maxSpeed: 220, kind: 'star' });
+          // Pops out bonus krill & bubbles!
+          for (let k = 0; k < 3; k++) spawnPopBubble(p.x + rand(-20, 20), p.y + rand(-20, 20), false);
+        }
+      }
+
+      // ---- SEABED TREASURE CHESTS & GIANT CLAMS ----
+      for (const c of chests) {
+        if (c.cooldown > 0) {
+          c.cooldown -= dt;
+          if (c.cooldown <= 0) c.open = 0;
+        }
+        const cy = H - 46;
+        if (started && c.cooldown <= 0 && dist(shark.x, shark.y, c.x, cy) < 68) {
+          c.open = 1;
+          c.cooldown = 9.0;
+          sfx.playFanfare();
+          screenShake = 7;
+          score += 15;
+          addMeter(16);
+          updateHUD(true);
+          showBanner(c.kind === 'chest' ? '💎 TREASURE TIME!! 💎' : '🦪 GIANT PEARL!! 🦪', 1.8);
+          // Volcano of pearls & stars!
+          for (let k = 0; k < 9; k++) {
+            snacks.push({
+              x: c.x + rand(-25, 25),
+              y: cy - 20,
+              vx: rand(-90, 90),
+              vy: rand(-130, -55),
+              r: 12,
+              kind: k % 2 === 0 ? 'pearl' : 'star',
+              color: k % 2 === 0 ? '#fdf4ff' : '#fde047',
+              phase: rand(0, 6),
+              sucked: false
+            });
+          }
+          spawnParticles(c.x, cy - 18, 28, { rainbow: true, angle: -Math.PI / 2, spread: 1.0, maxSpeed: 280, kind: 'star' });
+          if (Math.random() < 0.55) addBuddy();
+        }
+      }
+
+      // ---- BUBBLE GEYSERS (LAUNCH ELEVATORS!) ----
+      for (const g of geysers) {
+        g.timer -= dt;
+        if (g.timer <= 0) {
+          g.active = !g.active;
+          g.timer = g.active ? rand(3.2, 5.0) : rand(3.5, 6.0);
+        }
+        if (g.active) {
+          if (Math.random() < dt * 16) {
+            spawnParticles(g.x + rand(-18, 18), H - 30, 1, {
+              color: 'rgba(210, 245, 255, 0.85)',
+              angle: -Math.PI / 2, spread: 0.2, minSpeed: 180, maxSpeed: 310, minR: 4, maxR: 11, kind: 'bubble', minLife: 0.9, maxLife: 1.6
+            });
+          }
+          // Ride the geyser straight up!
+          if (started && Math.abs(shark.x - g.x) < 48 && !shark.inAir) {
+            shark.vy -= 760 * dt;
+            if (Math.random() < dt * 5) sfx.playBubblePop();
+          }
+        }
+      }
+
+      // ---- BIG POPPABLE RAINBOW BUBBLES ----
+      for (let i = popBubbles.length - 1; i >= 0; i--) {
+        const b = popBubbles[i];
+        b.phase += dt * 3;
+        b.life -= dt;
+        b.x += (b.vx + Math.sin(b.phase) * 26) * dt;
+        b.y += b.vy * dt;
+
+        if (b.y < surfaceY - 12 || b.life <= 0) {
+          popBubbles.splice(i, 1);
+          continue;
+        }
+        if (started && dist(shark.x, shark.y, b.x, b.y) < b.r + 36) {
+          popBubbleAt(i);
+        }
+      }
+
+      // ---- OCEAN BUDDIES PARADE ----
+      for (let i = 0; i < buddies.length; i++) {
+        const b = buddies[i];
+        b.phase += dt * 5;
+        const leader = i === 0 ? shark.segments[NUM_SEGMENTS - 1] : buddies[i - 1];
+        const targetX = leader.x - Math.cos(leader.angle || shark.angle) * 44;
+        const targetY = leader.y - Math.sin(leader.angle || shark.angle) * 44 + Math.sin(b.phase) * 14;
+        const dx = targetX - b.x;
+        const dy = targetY - b.y;
+        b.vx += (dx * 4.2 - b.vx) * Math.min(1, dt * 6);
+        b.vy += (dy * 4.2 - b.vy) * Math.min(1, dt * 6);
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        if (Math.hypot(b.vx, b.vy) > 10) {
+          b.angle = Math.atan2(b.vy, b.vx);
+        }
+      }
+
+      // ---- BACKGROUND AMBIENT LIFE ----
+      for (const f of bgFish) {
+        f.phase += dt * 3;
+        f.x += f.vx * dt;
+        f.y += Math.sin(f.phase) * 10 * dt;
+        if (f.x < -80) f.x = W + 80;
+        if (f.x > W + 80) f.x = -80;
+      }
+
+      for (const c of clouds) {
+        c.x += c.speed * dt;
+        if (c.x > W + 110) c.x = -110;
+      }
+
+      for (const b of birds) {
+        b.wing += dt * (b.scared > 0 ? 18 : 7);
+        if (b.scared > 0) {
+          b.scared -= dt;
+          b.vy += 120 * dt;
+        } else {
+          b.vy = Math.sin(time * 2 + b.x * 0.01) * 10;
+        }
+        b.x += b.vx * (b.scared > 0 ? 2.2 : 1) * dt;
+        b.y = clamp(b.y + b.vy * dt, 18, surfaceY - 26);
+        if (b.x < -50) b.x = W + 50;
+        if (b.x > W + 50) b.x = -50;
+      }
+
+      // ---- PARTICLES ----
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.life -= dt;
+        if (pt.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        pt.vy += pt.gravity * dt;
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        pt.vx *= 0.97;
+      }
+    }
+
+    // =========================================================
+    // RENDERING (VIBRANT STORYBOOK OCEAN ART)
+    // =========================================================
+    function drawStarShape(x, y, r, spikes = 5) {
+      let rot = -Math.PI / 2;
+      const step = Math.PI / spikes;
+      ctx.beginPath();
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(x + Math.cos(rot) * r, y + Math.sin(rot) * r);
+        rot += step;
+        ctx.lineTo(x + Math.cos(rot) * (r * 0.48), y + Math.sin(rot) * (r * 0.48));
+        rot += step;
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawSkyAndWater(z) {
+      // Sky
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, surfaceY + 12);
+      skyGrad.addColorStop(0, z.skyTop);
+      skyGrad.addColorStop(1, z.skyBot);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, surfaceY + 20);
+
+      // Sun or Moon & Stars
+      if (z.glowMode) {
+        // Twinkling sky stars + crescent moon
+        for (let i = 0; i < 24; i++) {
+          const sx = ((i * 137) % W);
+          const sy = 14 + ((i * 43) % Math.max(20, surfaceY - 30));
+          const tw = 0.45 + 0.55 * Math.sin(time * 3 + i);
+          ctx.fillStyle = `rgba(255, 250, 200, ${tw})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 1.8 + (i % 2), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#fef9c3';
+        ctx.beginPath();
+        ctx.arc(W - 85, 52, 26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = z.skyTop;
+        ctx.beginPath();
+        ctx.arc(W - 75, 46, 22, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Warm glowing sun
+        const sunX = W - 95, sunY = 50;
+        const glow = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 72);
+        glow.addColorStop(0, 'rgba(255, 250, 180, 1)');
+        glow.addColorStop(0.45, 'rgba(253, 224, 71, 0.55)');
+        glow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, 72, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Rainbow Arc after a Breach Jump!
+      if (rainbowSkyTimer > 0) {
+        const alpha = Math.min(0.72, rainbowSkyTimer * 0.45);
+        const rColors = ['#ff595e', '#ff924c', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93'];
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        rColors.forEach((col, idx) => {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.arc(W * 0.5, surfaceY + 22, 130 - idx * 8, Math.PI, 0);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      // Fluffy Clouds
+      ctx.fillStyle = z.glowMode ? 'rgba(196, 181, 253, 0.25)' : 'rgba(255, 255, 255, 0.85)';
+      for (const c of clouds) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.scale(c.scale, c.scale);
+        ctx.beginPath();
+        ctx.arc(0, 0, 18, 0, Math.PI * 2);
+        ctx.arc(18, -6, 22, 0, Math.PI * 2);
+        ctx.arc(38, 0, 16, 0, Math.PI * 2);
+        ctx.arc(18, 6, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Friendly Seagulls
+      ctx.strokeStyle = z.glowMode ? '#e0e7ff' : '#ffffff';
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      for (const b of birds) {
+        const flap = Math.sin(b.wing) * 6;
+        ctx.beginPath();
+        ctx.moveTo(b.x - 10, b.y + flap);
+        ctx.quadraticCurveTo(b.x - 4, b.y - 5, b.x, b.y);
+        ctx.quadraticCurveTo(b.x + 4, b.y - 5, b.x + 10, b.y + flap);
+        ctx.stroke();
+      }
+
+      // Ocean Body with animated surface wave
+      const waterGrad = ctx.createLinearGradient(0, surfaceY, 0, H);
+      waterGrad.addColorStop(0, z.waterTop);
+      waterGrad.addColorStop(0.55, z.waterMid);
+      waterGrad.addColorStop(1, z.waterBot);
+
+      ctx.fillStyle = waterGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      ctx.lineTo(0, getWaveY(0, time));
+      for (let x = 0; x <= W; x += 18) {
+        ctx.lineTo(x, getWaveY(x, time));
+      }
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fill();
+
+      // Sunbeams (God Rays)
+      ctx.save();
+      ctx.fillStyle = z.rayColor;
+      for (let i = 0; i < 6; i++) {
+        const rx = (W / 6) * i + Math.sin(time * 0.45 + i) * 40 + 40;
+        ctx.beginPath();
+        ctx.moveTo(rx - 22, surfaceY + 4);
+        ctx.lineTo(rx + 28, surfaceY + 4);
+        ctx.lineTo(rx + 125, H);
+        ctx.lineTo(rx - 45, H);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Sparkling surface foam ribbon
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 16) {
+        const wy = getWaveY(x, time);
+        if (x === 0) ctx.moveTo(x, wy);
+        else ctx.lineTo(x, wy);
+      }
+      ctx.stroke();
+    }
+
+    function drawBackgroundLife(z) {
+      // Distant silhouettes of friendly fish & giant manta ray
+      ctx.save();
+      for (const f of bgFish) {
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        if (f.vx < 0) ctx.scale(-1, 1);
+        ctx.fillStyle = z.glowMode ? 'rgba(96, 165, 250, 0.2)' : 'rgba(255, 255, 255, 0.14)';
+        if (f.isManta) {
+          const flap = Math.sin(f.phase * 1.4) * 14;
+          ctx.beginPath();
+          ctx.moveTo(28, 0);
+          ctx.quadraticCurveTo(4, -36 - flap, -16, -6);
+          ctx.lineTo(-42, 0);
+          ctx.lineTo(-16, 6);
+          ctx.quadraticCurveTo(4, 36 + flap, 28, 0);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, f.size, f.size * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(-f.size * 0.8, 0);
+          ctx.lineTo(-f.size * 1.45, -f.size * 0.48);
+          ctx.lineTo(-f.size * 1.45, f.size * 0.48);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+
+      // Sandy Ocean Floor
+      const sandGrad = ctx.createLinearGradient(0, H - 68, 0, H);
+      sandGrad.addColorStop(0, z.sandTop);
+      sandGrad.addColorStop(1, z.sandBot);
+      ctx.fillStyle = sandGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      for (let x = 0; x <= W; x += 30) {
+        ctx.lineTo(x, H - 36 + Math.sin(x * 0.014) * 9);
+      }
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fill();
+
+      // Swaying Kelp & Corals
+      for (const k of kelp) {
+        const baseY = H - 30 + Math.sin(k.x * 0.014) * 7;
+        const col = z.coralPalette[k.colorIdx % z.coralPalette.length];
+        if (k.type === 'kelp') {
+          ctx.strokeStyle = z.glowMode ? '#2dd4bf' : '#10b981';
+          ctx.lineWidth = 10;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(k.x, baseY);
+          const sway1 = Math.sin(time * 1.8 * k.sway + k.phase) * 18;
+          const sway2 = Math.sin(time * 1.8 * k.sway + k.phase + 1.2) * 26;
+          ctx.bezierCurveTo(
+            k.x + sway1, baseY - k.height * 0.35,
+            k.x - sway1 * 0.6, baseY - k.height * 0.7,
+            k.x + sway2, baseY - k.height
+          );
+          ctx.stroke();
+        } else {
+          // Cute branching coral
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 9;
+          ctx.lineCap = 'round';
+          const ch = k.height * 0.48;
+          ctx.beginPath();
+          ctx.moveTo(k.x, baseY);
+          ctx.lineTo(k.x, baseY - ch);
+          ctx.moveTo(k.x, baseY - ch * 0.45);
+          ctx.lineTo(k.x - 16, baseY - ch * 0.82);
+          ctx.moveTo(k.x, baseY - ch * 0.55);
+          ctx.lineTo(k.x + 17, baseY - ch * 0.9);
+          ctx.stroke();
+        }
+      }
+
+      // Bubble Geyser Vents
+      for (const g of geysers) {
+        const by = H - 32;
+        ctx.fillStyle = g.active ? '#38bdf8' : '#475569';
+        ctx.beginPath();
+        ctx.ellipse(g.x, by, 24, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+        if (g.active) {
+          const beam = ctx.createLinearGradient(0, surfaceY, 0, by);
+          beam.addColorStop(0, 'rgba(186, 230, 253, 0.04)');
+          beam.addColorStop(1, 'rgba(186, 230, 253, 0.28)');
+          ctx.fillStyle = beam;
+          ctx.fillRect(g.x - 26, surfaceY, 52, by - surfaceY);
+        }
+      }
+
+      // Treasure Chests & Giant Clams
+      for (const c of chests) {
+        const cy = H - 40;
+        ctx.save();
+        ctx.translate(c.x, cy);
+        if (c.kind === 'chest') {
+          // Glow if ready!
+          if (c.cooldown <= 0) {
+            const g = ctx.createRadialGradient(0, -10, 4, 0, -10, 48);
+            g.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
+            g.addColorStop(1, 'rgba(253, 224, 71, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(0, -10, 48, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          // Box
+          ctx.fillStyle = '#92400e';
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(-24, -18, 48, 28, 6);
+          ctx.fill();
+          ctx.stroke();
+          // Lid
+          ctx.save();
+          ctx.translate(-24, -18);
+          ctx.rotate(c.open ? -0.9 : 0);
+          ctx.fillStyle = '#b45309';
+          ctx.beginPath();
+          ctx.roundRect(0, -14, 48, 16, [8, 8, 2, 2]);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+          // Gold lock
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.arc(0, -12, 5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Giant Smiling Clam
+          if (c.cooldown <= 0) {
+            const g = ctx.createRadialGradient(0, -8, 4, 0, -8, 44);
+            g.addColorStop(0, 'rgba(244, 114, 182, 0.45)');
+            g.addColorStop(1, 'rgba(244, 114, 182, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(0, -8, 44, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#f472b6';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 26, 13, 0, 0, Math.PI);
+          ctx.fill();
+          // Pearl inside
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(0, -6, c.open ? 9 : 6, 0, Math.PI * 2);
+          ctx.fill();
+          // Top shell
+          ctx.save();
+          ctx.translate(-22, -2);
+          ctx.rotate(c.open ? -0.75 : -0.1);
+          ctx.fillStyle = '#ec4899';
+          ctx.beginPath();
+          ctx.ellipse(22, -4, 26, 14, 0, Math.PI, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawSnacks() {
+      for (const s of snacks) {
+        ctx.save();
+        ctx.translate(s.x, s.y);
+        const pulse = 1 + Math.sin(s.phase * 1.4) * 0.14;
+        ctx.scale(pulse, pulse);
+
+        if (s.kind === 'star') {
+          ctx.shadowColor = s.color;
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = s.color;
+          drawStarShape(0, 0, s.r, 5);
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(-2, -2, 3, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (s.kind === 'pearl') {
+          ctx.fillStyle = '#fdf4ff';
+          ctx.beginPath();
+          ctx.arc(0, 0, s.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(-3, -3, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (s.kind === 'krill') {
+          // Adorable little curved orange shrimp/krill
+          ctx.rotate(Math.atan2(s.vy, s.vx || 1));
+          ctx.fillStyle = '#fb923c';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, s.r, s.r * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffedd5';
+          ctx.beginPath();
+          ctx.arc(s.r * 0.45, -1, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath();
+          ctx.arc(s.r * 0.5, -1, 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Glowing plankton orb
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(0, 0, s.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.75)';
+          ctx.beginPath();
+          ctx.arc(-s.r * 0.3, -s.r * 0.3, s.r * 0.35, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawJellies() {
+      for (const j of jellies) {
+        ctx.save();
+        ctx.translate(j.x, j.y);
+        const sx = 1 + j.squish * 0.38 + Math.sin(j.phase) * 0.08;
+        const sy = 1 - j.squish * 0.32 - Math.sin(j.phase) * 0.08;
+        ctx.scale(sx, sy);
+
+        // Trailing ribbons
+        ctx.strokeStyle = j.color;
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+        for (let t = -2; t <= 2; t++) {
+          ctx.beginPath();
+          ctx.moveTo(t * 7, 4);
+          ctx.quadraticCurveTo(
+            t * 9 + Math.sin(j.phase * 1.4 + t) * 8, 22,
+            t * 7 + Math.cos(j.phase + t) * 10, 38
+          );
+          ctx.stroke();
+        }
+
+        // Translucent bouncy dome
+        ctx.fillStyle = j.color;
+        ctx.globalAlpha = 0.82;
+        ctx.beginPath();
+        ctx.arc(0, 4, j.r, Math.PI, 0);
+        ctx.quadraticCurveTo(j.r, 12, 0, 10);
+        ctx.quadraticCurveTo(-j.r, 12, -j.r, 4);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Gloss highlight
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.beginPath();
+        ctx.ellipse(-j.r * 0.34, -j.r * 0.42, j.r * 0.28, j.r * 0.14, -0.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cute smiling face
+        ctx.fillStyle = '#1e1b4b';
+        ctx.beginPath();
+        ctx.arc(-8, -3, 3.2, 0, Math.PI * 2);
+        ctx.arc(8, -3, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#1e1b4b';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 5, 0.15, Math.PI - 0.15);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+    }
+
+    function drawPuffers() {
+      for (const p of puffers) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        if (p.vx < 0 && p.puff < 0.2) ctx.scale(-1, 1);
+        ctx.rotate(p.spin);
+        const r = p.r * (1 + p.puff * 1.45);
+
+        // Soft cartoon spikes
+        ctx.fillStyle = '#fef08a';
+        const spikeCount = 12;
+        for (let i = 0; i < spikeCount; i++) {
+          const a = (i / spikeCount) * Math.PI * 2;
+          const spLen = r + 5 + p.puff * 9;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a - 0.16) * (r - 2), Math.sin(a - 0.16) * (r - 2));
+          ctx.lineTo(Math.cos(a) * spLen, Math.sin(a) * spLen);
+          ctx.lineTo(Math.cos(a + 0.16) * (r - 2), Math.sin(a + 0.16) * (r - 2));
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Body
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Pale belly
+        ctx.fillStyle = '#fef9c3';
+        ctx.beginPath();
+        ctx.arc(0, r * 0.28, r * 0.68, 0.15, Math.PI - 0.15);
+        ctx.fill();
+
+        // Big goofy eyes
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(r * 0.34, -r * 0.22, 7 + p.puff * 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(r * 0.4, -r * 0.22, 3.5 + p.puff, 0, Math.PI * 2);
+        ctx.fill();
+
+        // O-mouth when puffed, smile when calm!
+        ctx.strokeStyle = '#7c2d12';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        if (p.puff > 0.3) {
+          ctx.arc(r * 0.48, r * 0.18, 5 + p.puff * 3, 0, Math.PI * 2);
+        } else {
+          ctx.arc(r * 0.42, r * 0.12, 6, 0.2, Math.PI - 0.2);
+        }
+        ctx.stroke();
+
+        ctx.restore();
+      }
+    }
+
+    function drawPopBubbles() {
+      for (const b of popBubbles) {
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        const grad = ctx.createRadialGradient(-b.r * 0.3, -b.r * 0.3, 2, 0, 0, b.r);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
+        grad.addColorStop(0.55, `hsla(${(b.hue + time * 50) % 360}, 95%, 75%, 0.25)`);
+        grad.addColorStop(1, `hsla(${(b.hue + 140 + time * 50) % 360}, 95%, 70%, 0.65)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.beginPath();
+        ctx.ellipse(-b.r * 0.34, -b.r * 0.36, b.r * 0.24, b.r * 0.13, -0.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawBuddies() {
+      for (const b of buddies) {
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        const facingLeft = Math.cos(b.angle) < 0;
+        ctx.rotate(b.angle);
+        if (facingLeft) ctx.scale(1, -1);
+
+        if (b.kind === 'babyShark') {
+          // Adorable mini spotted baby whale shark!
+          const wag = Math.sin(b.phase * 1.8) * 5;
+          // Tail
+          ctx.fillStyle = '#2b5876';
+          ctx.beginPath();
+          ctx.moveTo(-18, 0);
+          ctx.lineTo(-32, -12 + wag);
+          ctx.lineTo(-27, wag * 0.4);
+          ctx.lineTo(-30, 11 + wag);
+          ctx.closePath();
+          ctx.fill();
+          // Body
+          ctx.fillStyle = '#3b6e8c';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 22, 11, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // White belly
+          ctx.fillStyle = '#e0f2fe';
+          ctx.beginPath();
+          ctx.ellipse(2, 5, 16, 5.5, 0, 0, Math.PI);
+          ctx.fill();
+          // Mini polka dots!
+          ctx.fillStyle = '#fff';
+          [[-8, -4], [-2, -5], [4, -4], [-5, 0], [2, -1]].forEach(([sx, sy]) => {
+            ctx.beginPath();
+            ctx.arc(sx, sy, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          // Eye
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(13, -2, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(13.8, -2.8, 1, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (b.kind === 'turtle') {
+          const flap = Math.sin(b.phase * 1.5) * 0.4;
+          // Flippers
+          ctx.fillStyle = '#4ade80';
+          ctx.save(); ctx.rotate(flap);
+          ctx.beginPath(); ctx.ellipse(4, 12, 10, 4.5, 0.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          ctx.save(); ctx.rotate(-flap);
+          ctx.beginPath(); ctx.ellipse(4, -12, 10, 4.5, -0.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          // Head
+          ctx.beginPath(); ctx.arc(17, 0, 7, 0, Math.PI * 2); ctx.fill();
+          // Shell
+          ctx.fillStyle = '#15803d';
+          ctx.beginPath(); ctx.ellipse(0, 0, 15, 11, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#86efac';
+          ctx.beginPath(); ctx.arc(-2, 0, 5, 0, Math.PI * 2); ctx.fill();
+          // Eye
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.arc(19, -2, 2, 0, Math.PI * 2); ctx.fill();
+        } else {
+          // Cute orange clownfish
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath(); ctx.ellipse(0, 0, 14, 9, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(-21, -8); ctx.lineTo(-21, 8); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(-3, -8, 4.5, 16);
+          ctx.fillRect(5, -7, 3.5, 14);
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.arc(9, -2, 2, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    // =========================================================
+    // DRAW OUR STAR HERO: THE SPOTTED WHALE SHARK!
+    // =========================================================
+    function drawWhaleShark() {
+      const segs = shark.segments;
+      const facingLeft = Math.cos(shark.angle) < 0;
+      const flipY = facingLeft ? -1 : 1;
+
+      // 1) Suction Vortex Cone when Big Gulping!
+      if (shark.mouthOpen > 0.25 && !shark.inAir) {
+        const mx = shark.x + Math.cos(shark.angle) * 40;
+        const my = shark.y + Math.sin(shark.angle) * 40;
+        ctx.save();
+        ctx.translate(mx, my);
+        ctx.rotate(shark.angle);
+
+        const coneLen = shark.gulping ? 195 : 85;
+        const coneGrad = ctx.createLinearGradient(0, 0, coneLen, 0);
+        coneGrad.addColorStop(0, partyTime > 0 ? 'rgba(253, 224, 71, 0.45)' : 'rgba(125, 211, 252, 0.42)');
+        coneGrad.addColorStop(1, 'rgba(125, 211, 252, 0)');
+        ctx.fillStyle = coneGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, -10);
+        ctx.lineTo(coneLen, -coneLen * 0.46);
+        ctx.lineTo(coneLen, coneLen * 0.46);
+        ctx.lineTo(0, 10);
+        ctx.closePath();
+        ctx.fill();
+
+        // Swirling suction arcs moving inward
+        ctx.strokeStyle = partyTime > 0 ? 'rgba(255, 255, 180, 0.72)' : 'rgba(224, 242, 254, 0.7)';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        for (let r = 0; r < 3; r++) {
+          const prog = 1 - ((time * 2.6 + r * 0.33) % 1);
+          const distX = 16 + prog * (coneLen * 0.8);
+          const arcH = 14 + prog * 48;
+          ctx.globalAlpha = Math.sin(prog * Math.PI) * shark.mouthOpen;
+          ctx.beginPath();
+          ctx.moveTo(distX, -arcH);
+          ctx.quadraticCurveTo(distX - 18, 0, distX, arcH);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 2) Body Shape from Articulated Spine
+      const radii = [29, 34, 33, 29, 24, 19, 14, 10, 7, 4.5];
+      const leftPts = [];
+      const rightPts = [];
+
+      for (let i = 0; i < NUM_SEGMENTS; i++) {
+        const s = segs[i];
+        const nx = -Math.sin(s.angle);
+        const ny = Math.cos(s.angle);
+        const r = radii[i];
+        leftPts.push({ x: s.x + nx * r, y: s.y + ny * r });
+        rightPts.push({ x: s.x - nx * r, y: s.y - ny * r });
+      }
+
+      ctx.save();
+      if (shark.flipSpin > 0) {
+        ctx.translate(shark.x, shark.y);
+        ctx.rotate(shark.flipSpin * flipY);
+        ctx.translate(-shark.x, -shark.y);
+      }
+
+      // Rainbow Party Halo!
+      if (partyTime > 0) {
+        ctx.shadowColor = `hsl(${(time * 240) % 360}, 100%, 65%)`;
+        ctx.shadowBlur = 24;
+      }
+
+      // Back Pectoral Fin (behind body)
+      const pSeg = segs[2];
+      ctx.save();
+      ctx.translate(pSeg.x, pSeg.y);
+      ctx.rotate(pSeg.angle);
+      ctx.scale(1, flipY);
+      ctx.fillStyle = '#1e4363';
+      ctx.beginPath();
+      ctx.moveTo(8, -14);
+      ctx.quadraticCurveTo(-18, -48, -36, -34);
+      ctx.quadraticCurveTo(-22, -16, -12, -10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Crescent Whale Shark Tail Fin!
+      const tail = segs[NUM_SEGMENTS - 1];
+      ctx.save();
+      ctx.translate(tail.x, tail.y);
+      ctx.rotate(tail.angle);
+      ctx.scale(1, flipY);
+      ctx.fillStyle = '#254e70';
+      ctx.beginPath();
+      ctx.moveTo(4, 0);
+      ctx.quadraticCurveTo(-18, -36, -42, -44);
+      ctx.quadraticCurveTo(-26, -10, -20, 0);
+      ctx.quadraticCurveTo(-24, 16, -36, 34);
+      ctx.quadraticCurveTo(-14, 24, 4, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Iconic Dorsal Fin on top of back!
+      const dSeg = segs[4];
+      ctx.save();
+      ctx.translate(dSeg.x, dSeg.y);
+      ctx.rotate(dSeg.angle);
+      ctx.scale(1, flipY);
+      ctx.fillStyle = '#254e70';
+      ctx.beginPath();
+      ctx.moveTo(14, -20);
+      ctx.quadraticCurveTo(-6, -54, -26, -40);
+      ctx.quadraticCurveTo(-18, -22, -12, -16);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Main Whale Shark Torso Path (Broad Flat Snout!)
+      const head = segs[0];
+      const snoutX = head.x + Math.cos(head.angle) * 34;
+      const snoutY = head.y + Math.sin(head.angle) * 34;
+
+      const bodyGrad = ctx.createLinearGradient(
+        head.x - Math.sin(head.angle) * 35 * flipY,
+        head.y + Math.cos(head.angle) * 35 * flipY,
+        head.x + Math.sin(head.angle) * 35 * flipY,
+        head.y - Math.cos(head.angle) * 35 * flipY
+      );
+      if (partyTime > 0) {
+        bodyGrad.addColorStop(0, '#f0f9ff');
+        bodyGrad.addColorStop(0.36, '#38bdf8');
+        bodyGrad.addColorStop(1, '#4f46e5');
+      } else {
+        bodyGrad.addColorStop(0, '#f1f5f9');   // pale cream belly
+        bodyGrad.addColorStop(0.34, '#bae6fd');
+        bodyGrad.addColorStop(0.46, '#2e6087'); // iconic whale shark blue-grey
+        bodyGrad.addColorStop(1, '#1b3b5a');    // deep starry back
+      }
+
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.moveTo(snoutX, snoutY);
+      // Broad rounded whale shark nose
+      const hx = Math.cos(head.angle), hy = Math.sin(head.angle);
+      const nx = -hy, ny = hx;
+      ctx.quadraticCurveTo(
+        snoutX + nx * 24, snoutY + ny * 24,
+        leftPts[0].x, leftPts[0].y
+      );
+      for (let i = 1; i < NUM_SEGMENTS; i++) {
+        ctx.lineTo(leftPts[i].x, leftPts[i].y);
+      }
+      ctx.lineTo(tail.x, tail.y);
+      for (let i = NUM_SEGMENTS - 1; i >= 0; i--) {
+        ctx.lineTo(rightPts[i].x, rightPts[i].y);
+      }
+      ctx.quadraticCurveTo(
+        snoutX - nx * 24, snoutY - ny * 24,
+        snoutX, snoutY
+      );
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+
+      // ---- WHALE SHARK CONSTELLATION SPOTS & STRIPES! ----
+      // Vertical pale checkerboard stripes + white polka dots on dorsal half!
+      for (let i = 1; i < 7; i++) {
+        const s = segs[i];
+        const snx = -Math.sin(s.angle) * flipY;
+        const sny = Math.cos(s.angle) * flipY;
+        const r = radii[i];
+        ctx.strokeStyle = partyTime > 0
+          ? `hsla(${(time * 200 + i * 45) % 360}, 100%, 78%, 0.45)`
+          : 'rgba(224, 242, 254, 0.28)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(s.x - snx * (r * 0.85), s.y - sny * (r * 0.85));
+        ctx.lineTo(s.x - snx * (r * 0.05), s.y - sny * (r * 0.05));
+        ctx.stroke();
+      }
+
+      for (const sp of shark.spots) {
+        const idxF = sp.t * (NUM_SEGMENTS - 2);
+        const idx = Math.floor(idxF);
+        const frac = idxF - idx;
+        const s0 = segs[idx];
+        const s1 = segs[idx + 1];
+        const sx = s0.x + (s1.x - s0.x) * frac;
+        const sy = s0.y + (s1.y - s0.y) * frac;
+        const ang = s0.angle;
+        const rad = radii[idx] * (1 - frac) + radii[idx + 1] * frac;
+        // Place spots primarily on the upper (dorsal) back!
+        const offsetDorsal = (-0.42 + sp.side * 0.48) * rad * flipY;
+        const px = sx - Math.sin(ang) * offsetDorsal;
+        const py = sy + Math.cos(ang) * offsetDorsal;
+
+        ctx.fillStyle = partyTime > 0
+          ? `hsl(${(time * 260 + sp.hueOffset) % 360}, 100%, 76%)`
+          : 'rgba(248, 250, 252, 0.92)';
+        ctx.beginPath();
+        ctx.arc(px, py, sp.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Front Sweeping Pectoral Fin
+      ctx.save();
+      ctx.translate(pSeg.x, pSeg.y);
+      ctx.rotate(pSeg.angle);
+      ctx.scale(1, flipY);
+      const finBeat = Math.sin(shark.tailPhase * 0.6) * 0.14;
+      ctx.rotate(finBeat);
+      ctx.fillStyle = '#255276';
+      ctx.beginPath();
+      ctx.moveTo(10, 12);
+      ctx.quadraticCurveTo(-8, 52, -34, 42);
+      ctx.quadraticCurveTo(-22, 22, -12, 12);
+      ctx.closePath();
+      ctx.fill();
+      // Cute spots on the fin too!
+      ctx.fillStyle = 'rgba(248,250,252,0.85)';
+      ctx.beginPath(); ctx.arc(-6, 26, 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(-16, 33, 2.0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // ---- HEAD DETAILS: BIG FILTER-FEEDER MOUTH, GILLS, EXPRESSIVE EYES & SILLY HATS! ----
+      ctx.save();
+      ctx.translate(head.x, head.y);
+      ctx.rotate(head.angle);
+      ctx.scale(1, flipY);
+
+      // 5 Characteristic Gill Slits
+      ctx.strokeStyle = 'rgba(15, 40, 68, 0.55)';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      for (let g = 0; g < 5; g++) {
+        const gx = -4 - g * 5.2;
+        ctx.beginPath();
+        ctx.moveTo(gx, -4);
+        ctx.lineTo(gx - 1, 10);
+        ctx.stroke();
+      }
+
+      // Giant Wide Whale Shark Mouth!
+      if (shark.mouthOpen > 0.06) {
+        const mo = shark.mouthOpen;
+        ctx.fillStyle = '#881337';
+        ctx.beginPath();
+        ctx.ellipse(24, 6 + mo * 4, 12 + mo * 8, 5 + mo * 13, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+        // Cute pink tongue
+        ctx.fillStyle = '#fb7185';
+        ctx.beginPath();
+        ctx.ellipse(22, 10 + mo * 6, 7 + mo * 5, 3 + mo * 5, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Big happy gentle whale-shark smile!
+        ctx.strokeStyle = '#0f2942';
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(31, 9);
+        ctx.quadraticCurveTo(20, 16, 11, 11);
+        ctx.stroke();
+      }
+
+      // Rosy cute cheek
+      ctx.fillStyle = 'rgba(251, 113, 133, 0.36)';
+      ctx.beginPath();
+      ctx.ellipse(12, 4, 6.5, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Expressive Friendly Eye
+      if (shark.happyTimer > 0 && !shark.inAir) {
+        // Happy squinting smiling eye ^_^
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 3.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(17, -7, 6, Math.PI + 0.35, -0.35);
+        ctx.stroke();
+      } else {
+        // Big bright eye (extra wide when flying in the sky!)
+        const eyeR = shark.inAir ? 8.5 : 7;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(17, -7, eyeR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(19, -7, eyeR * 0.54, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(20.5, -9, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // ---- SILLY WEARABLE HATS! ----
+      const hatId = HATS[shark.hatIndex].id;
+      if (hatId === 'crown') {
+        ctx.fillStyle = '#facc15';
+        ctx.strokeStyle = '#b45309';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-4, -27);
+        ctx.lineTo(-8, -46);
+        ctx.lineTo(2, -37);
+        ctx.lineTo(9, -50);
+        ctx.lineTo(16, -37);
+        ctx.lineTo(25, -45);
+        ctx.lineTo(21, -27);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Gems
+        ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(9, -34, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(1, -33, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(17, -33, 2.5, 0, Math.PI * 2); ctx.fill();
+      } else if (hatId === 'pirate') {
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.moveTo(-14, -26);
+        ctx.quadraticCurveTo(8, -56, 30, -26);
+        ctx.quadraticCurveTo(8, -22, -14, -26);
+        ctx.fill();
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        // Mini white skull dot
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(8, -36, 4.5, 0, Math.PI * 2); ctx.fill();
+      } else if (hatId === 'party') {
+        ctx.fillStyle = '#ec4899';
+        ctx.beginPath();
+        ctx.moveTo(-2, -26);
+        ctx.lineTo(10, -56);
+        ctx.lineTo(22, -26);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.arc(10, -57, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.arc(7, -37, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(14, -33, 2.5, 0, Math.PI * 2); ctx.fill();
+      } else if (hatId === 'shades') {
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.roundRect(10, -14, 16, 12, 3);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(10, -10);
+        ctx.lineTo(-4, -12);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+        ctx.beginPath();
+        ctx.moveTo(14, -12); ctx.lineTo(18, -5);
+        ctx.stroke();
+      } else if (hatId === 'flower') {
+        const fCols = ['#fb7185', '#facc15', '#c084fc', '#38bdf8'];
+        fCols.forEach((col, fi) => {
+          const fx = -2 + fi * 8;
+          const fy = -29 - (fi === 1 || fi === 2 ? 4 : 0);
+          ctx.fillStyle = col;
+          for (let p = 0; p < 5; p++) {
+            const pa = (p / 5) * Math.PI * 2;
+            ctx.beginPath();
+            ctx.arc(fx + Math.cos(pa) * 4, fy + Math.sin(pa) * 4, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#fff';
+          ctx.beginPath(); ctx.arc(fx, fy, 2.4, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function drawParticles() {
+      for (const pt of particles) {
+        const alpha = clamp(pt.life / pt.maxLife, 0, 1);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        if (pt.kind === 'bubble') {
+          ctx.strokeStyle = pt.color;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (pt.kind === 'star') {
+          ctx.fillStyle = pt.color;
+          drawStarShape(pt.x, pt.y, pt.r, 5);
+        } else {
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawPointerRipple() {
+      if (!started || !pointer.active) return;
+      ctx.save();
+      ctx.strokeStyle = shark.gulping ? 'rgba(253, 224, 71, 0.7)' : 'rgba(255, 255, 255, 0.35)';
+      ctx.lineWidth = 3;
+      const r = 14 + Math.sin(time * 7) * 4 + (shark.gulping ? 8 : 0);
+      ctx.beginPath();
+      ctx.arc(pointer.x, pointer.y, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function render() {
+      const z = ZONES[zoneIndex];
+      ctx.save();
+      if (screenShake > 0.2) {
+        ctx.translate(rand(-screenShake, screenShake), rand(-screenShake, screenShake));
+      }
+
+      drawSkyAndWater(z);
+      drawBackgroundLife(z);
+      drawSnacks();
+      drawJellies();
+      drawPuffers();
+      drawPopBubbles();
+      drawBuddies();
+      drawWhaleShark();
+      drawParticles();
+      drawPointerRipple();
+
+      ctx.restore();
+    }
+
+    // =========================================================
+    // 60FPS GAME LOOP
+    // =========================================================
+    let lastTime = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      update(dt);
+      render();
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
+  </script>
+</body>
+</html>
